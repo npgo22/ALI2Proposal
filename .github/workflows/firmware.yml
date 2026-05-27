@@ -1,0 +1,120 @@
+name: Firmware
+
+on:
+  push:
+    paths:
+      - 'crates/**'
+      - '.github/workflows/firmware.yml'
+  pull_request:
+    paths:
+      - 'crates/**'
+      - '.github/workflows/firmware.yml'
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Check all crates compile for the embedded target
+  # ---------------------------------------------------------------------------
+  check:
+    name: cargo check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: thumbv8m.main-none-eabihf
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+
+      - run: cargo check --all --target thumbv8m.main-none-eabihf
+
+  # ---------------------------------------------------------------------------
+  # Unit tests for library crates (runs on host; firmware binaries excluded)
+  # ---------------------------------------------------------------------------
+  test:
+    name: cargo test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+
+      # Run tests for pure-logic crates only (no embedded runtime needed).
+      - run: >
+          cargo test
+          --target x86_64-unknown-linux-gnu
+          -p ads131a04
+          -p ads124s08
+          -p max31856
+          -p valve-fsm
+          -p ips4140hq
+
+  # ---------------------------------------------------------------------------
+  # Clippy — treat warnings as errors
+  # ---------------------------------------------------------------------------
+  clippy:
+    name: cargo clippy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: thumbv8m.main-none-eabihf
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+
+      - run: cargo clippy --all --target thumbv8m.main-none-eabihf -- -D warnings
+
+  # ---------------------------------------------------------------------------
+  # Fuzz valve-fsm for 60 s (nightly + libFuzzer)
+  # ---------------------------------------------------------------------------
+  fuzz:
+    name: fuzz valve-fsm
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates/valve-fsm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@nightly
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates/valve-fsm/fuzz -> crates/valve-fsm/fuzz/target
+
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+
+      - name: Run fuzz_fsm (60 s, fixed seed)
+        run: cargo fuzz run fuzz_fsm -- -max_total_time=60 -seed=1
+
+      - name: Upload crash artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crashes
+          path: crates/valve-fsm/fuzz/artifacts/

@@ -68,10 +68,10 @@ async fn main(_spawner: Spawner) {
 
         // TC1: DRDY asserts (low) when a new result is available.
         if drdy1.is_low() {
-            match tc1.thermocouple_temp_celsius() {
-                Ok(t) => {
-                    let cj = tc1.cold_junction_temp_celsius().unwrap_or(f32::NAN);
-                    info!("TC1  tc={=f32}C  cj={=f32}C", t, cj);
+            match tc1.thermocouple_temp_raw() {
+                Ok(tc) => {
+                    let cj = tc1.cold_junction_temp_raw().unwrap_or(0);
+                    info!("TC1  tc_raw={=i32}  cj_raw={=i16}", tc, cj);
                 }
                 Err(max31856::Error::Fault(f)) => warn!("TC1 fault: {=bool}", f.any()),
                 Err(_) => error!("TC1 SPI error"),
@@ -79,10 +79,10 @@ async fn main(_spawner: Spawner) {
         }
 
         if drdy2.is_low() {
-            match tc2.thermocouple_temp_celsius() {
-                Ok(t) => {
-                    let cj = tc2.cold_junction_temp_celsius().unwrap_or(f32::NAN);
-                    info!("TC2  tc={=f32}C  cj={=f32}C", t, cj);
+            match tc2.thermocouple_temp_raw() {
+                Ok(tc) => {
+                    let cj = tc2.cold_junction_temp_raw().unwrap_or(0);
+                    info!("TC2  tc_raw={=i32}  cj_raw={=i16}", tc, cj);
                 }
                 Err(max31856::Error::Fault(f)) => warn!("TC2 fault: {=bool}", f.any()),
                 Err(_) => error!("TC2 SPI error"),
