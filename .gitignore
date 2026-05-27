@@ -1,15 +1,22 @@
-firmware/target/
-hardware/**/__pycache__/
-hardware/**/Schematic/
-hardware/**/JLCPCB/
-hardware/**/Bom/
-hardware/**/Boardview/
-hardware/**/-backups/
-hardware/**/_restore_*/
-hardware/**/*.lck
-hardware/**/*.prl
+crates/target/
+
+# KiBot generated outputs (reproducible, not source)
+**/Schematic/
+**/JLCPCB/
+**/Bom/
+**/Boardview/
+
+# KiCad backup and lock files
+**/*-backups/
+**/_restore_*/
+**/*.lck
+**/*.prl
+
+# History directories from KiCad
+**/.history/
+
+# Misc
 *.xlsx
 *.csv
 *.~lock.*
-
-**/.history/
+__pycache__/

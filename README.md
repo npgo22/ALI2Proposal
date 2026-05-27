@@ -1,70 +1,91 @@
 # ALI2Proposal
 
-APRL ALI-2 instrumentation and control — hardware designs and firmware.
+APRL ALI-2 instrumentation and control monorepo — hardware, firmware, and drivers.
 
 ## Repository layout
 
 ```
-hardware/
-  valve-driver/    IPS4140HQ valve driver, STM32H563 — 12-ch pneumatic solenoid control
-  thermocouple/    MAX31856 TC board, STM32H563 — thermocouple DAQ
-  load-cell/       ADS124S08 LC board, STM32H563 — bridge load cell DAQ
-  pressure/        ADS131A04 PT board, STM32H563 — pressure transducer DAQ
-  thermoboard/     Legacy TC board (v1, reference only)
-  chickensticks/   Early prototype: thermocouple + LoRa, STM32L433
-  accel/           Accelerometer board
+crates/                                     Rust workspace (no_std drivers + firmware stubs)
+  valve-fsm/                                  Moore FSM for the valve driver
+  valve-driver/                               VD firmware binary (STM32H563)
+  thermocouple/                               TC firmware binary (STM32H563)
+  load-cell/                                  LC firmware binary (STM32H563)
+  pressure/                                   PT firmware binary (STM32H563)
+  max31856/                                   MAX31856 SPI driver library
+  ads131a04/                                  ADS131A04 SPI driver library
+  ads124s08/                                  ADS124S08 SPI driver library
 
-firmware/
-  valve-driver/    Binary crate — valve driver firmware
-  thermocouple/    Binary crate — thermocouple DAQ firmware
-  load-cell/       Binary crate — load cell DAQ firmware
-  pressure/        Binary crate — pressure transducer DAQ firmware
-  valve-fsm/       Library crate — no_std Moore FSM for the valve driver
-  max31856/        Library crate — MAX31856 SPI driver
-  ads131a04/       Library crate — ADS131A04 SPI driver
-  ads124s08/       Library crate — ADS124S08 SPI driver
+valve-driver-v1/                            IPS4140HQ valve driver board (STM32H563)
+ground-station-thermocouples-v1/            Legacy TC board (reference; git history preserved)
+ground-station-thermocouples-v2/            Current TC board — MAX31856 (STM32H563)
+ground-station-loadcells-v1/               Load cell DAQ — ADS124S08 (STM32H563)
+ground-station-pressure-transducers-v1/    Pressure transducer DAQ — ADS131A04 (STM32H563)
+flight-computer-gps-v1/                    Flight computer / GPS board
+chickenstick-locator-v1/                   Early TC + LoRa prototype — STM32L433 (git history preserved)
+injector-accelerometer-v1/                 Accelerometer / vibration board
+
+documents/                                 Datasheets and application notes
 ```
 
-## Hardware
-
-Each board directory contains:
-- KiCad project (`.kicad_pro`, `.kicad_sch`, `.kicad_pcb`)
-- KiBot config (`.kibot.yaml`) for automated DRC, gerber, BOM, iBOM generation
-- `README.md` with IC summary
-
-To run KiBot for a board:
+## Quick start
 
 ```sh
-cd hardware/<board>
-kibot -c <board>.kibot.yaml
+# Rust checks and tests
+make check
+make test
+
+# KiBot gerber/BOM output for one board
+make kibot-valve-driver
+
+# Run all KiBot jobs
+make kibot-all
+
+# Fuzz test the valve FSM
+make fuzz
+
+# Generate CHANGELOG.md (requires: cargo install git-cliff)
+make changelog
 ```
 
-## Firmware
+## Firmware / driver crates
 
-The firmware workspace is a standard Cargo workspace. Build from `firmware/`:
+All crates are `#![no_std]` and use `embedded-hal` 1.0 (`SpiDevice` trait).
+Binary crates target the STM32H563RIV6 (Cortex-M33, 250 MHz) and are stubs
+pending HAL bringup.
+
+| Crate | Type | Purpose |
+|---|---|---|
+| `valve-fsm` | library | Moore FSM — valve sequencing and safety interlocks |
+| `max31856` | library | MAX31856 thermocouple-to-digital converter driver |
+| `ads131a04` | library | ADS131A04 4-ch simultaneous ADC driver |
+| `ads124s08` | library | ADS124S08 12-ch precision ADC driver |
+| `valve-driver` | binary | Valve driver firmware |
+| `thermocouple` | binary | Thermocouple DAQ firmware |
+| `load-cell` | binary | Load cell DAQ firmware |
+| `pressure` | binary | Pressure transducer DAQ firmware |
+
+## Changelog
+
+Generated with [git-cliff](https://git-cliff.org/) from conventional commits.
 
 ```sh
-cd firmware
-cargo build         # all crates
-cargo test          # unit tests (including valve-fsm)
+cargo install git-cliff
+make changelog
 ```
 
-Driver crates are `#![no_std]` and built on `embedded-hal` 1.0 `SpiDevice`.
-Binary crates target the STM32H563RIV6 (Cortex-M33) and are currently stubs
-pending HAL and board bring-up.
+## Importing git histories from external repos
 
-### Fuzz testing (valve-fsm)
+For boards that were previously in their own repositories, use `git subtree pull`
+to bring in new commits:
 
 ```sh
-cargo install cargo-fuzz
-cd firmware/valve-fsm
-cargo fuzz run fuzz_fsm
+# One-time remote setup (only needed after a fresh clone)
+git remote add chickensticks-src /path/to/chickensticks
+git remote add thermoboard-src   /path/to/ThermoBoard
+
+# Pull latest commits
+make pull-chickensticks
+make pull-thermoboard
 ```
 
-## Chip summary
-
-| Driver crate | Chip | Board | Interface |
-|---|---|---|---|
-| `max31856` | MAX31856 | thermocouple | SPI Mode 3, up to 5 MHz |
-| `ads131a04` | ADS131A04 | pressure | SPI Mode 1, 24-bit frame words |
-| `ads124s08` | ADS124S08 | load-cell | SPI Mode 1, byte commands |
+The subtree prefixes are `chickenstick-locator-v1/` and `ground-station-thermocouples-v1/`.
