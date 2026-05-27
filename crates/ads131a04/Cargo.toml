@@ -1,0 +1,12 @@
+[package]
+name = "ads131a04"
+version = "0.1.0"
+edition = "2021"
+description = "Driver for the ADS131A04 4-channel 24-bit simultaneous-sampling delta-sigma ADC"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+embedded-hal = { workspace = true }
+
+[dev-dependencies]
+embedded-hal-mock = { version = "0.11", features = ["eh1"] }

@@ -1,0 +1,11 @@
+[package]
+name = "pressure"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "pressure"
+path = "src/main.rs"
+
+[dependencies]
+ads131a04 = { path = "../ads131a04" }

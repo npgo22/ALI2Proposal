@@ -1,0 +1,11 @@
+[package]
+name = "thermocouple"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "thermocouple"
+path = "src/main.rs"
+
+[dependencies]
+max31856 = { path = "../max31856" }

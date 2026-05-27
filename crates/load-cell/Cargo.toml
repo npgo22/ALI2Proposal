@@ -1,0 +1,11 @@
+[package]
+name = "load-cell"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "load-cell"
+path = "src/main.rs"
+
+[dependencies]
+ads124s08 = { path = "../ads124s08" }

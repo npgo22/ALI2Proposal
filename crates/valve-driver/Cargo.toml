@@ -1,0 +1,11 @@
+[package]
+name = "valve-driver"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "valve-driver"
+path = "src/main.rs"
+
+[dependencies]
+valve-fsm = { path = "../valve-fsm" }

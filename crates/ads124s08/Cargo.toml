@@ -1,0 +1,12 @@
+[package]
+name = "ads124s08"
+version = "0.1.0"
+edition = "2021"
+description = "Driver for the ADS124S08 12-channel 24-bit precision delta-sigma ADC"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+embedded-hal = { workspace = true }
+
+[dev-dependencies]
+embedded-hal-mock = { version = "0.11", features = ["eh1"] }
