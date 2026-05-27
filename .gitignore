@@ -11,3 +11,5 @@ hardware/**/*.prl
 *.xlsx
 *.csv
 *.~lock.*
+
+**/.history/
