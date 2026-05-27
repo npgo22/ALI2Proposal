@@ -123,6 +123,7 @@ pub enum Gain {
     G8   = 0b011,
     G16  = 0b100,
     G32  = 0b101,
+    G64  = 0b110,
     G128 = 0b111,
 }
 
@@ -253,8 +254,11 @@ impl Config {
     }
 
     fn ref_byte(&self) -> u8 {
-        // Enable internal reference always (bit 1), select reference source.
-        0b0000_0010 | ((self.reference as u8) << 2)
+        match self.reference {
+            Reference::External0 => (0b00 << 2) | 0b00, // REFSEL=00, REFCON=00
+            Reference::External1 => (0b01 << 2) | 0b00, // REFSEL=01, REFCON=00
+            Reference::Internal  => (0b10 << 2) | 0b10, // REFSEL=10, REFCON=10 (always on)
+        }
     }
 }
 

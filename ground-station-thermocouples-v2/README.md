@@ -1,26 +1,5 @@
-# Thermocouple DAQ (TC)
+# Thermocouple DAQ (Ground Station)
+Measures thermocouple temperatures across the engine and propellant system.
 
-4-layer PCB. Measures thermocouple temperatures across the engine and propellant system.
-
-## Microcontroller
-
-**STM32H563RIV6** — Cortex-M33, 250 MHz, 2 MB flash, 640 KB SRAM, VFQFPN68 package.
-
-## Key ICs
-
-| Ref | Part | Function |
-|-----|------|----------|
-| — | MAX31856 | Thermocouple-to-digital converter with cold-junction compensation |
-
-The MAX31856 supports K, J, T, E, N, S, R, B thermocouple types (configurable per channel).
-SPI Mode 1 or 3. Up to 5 MHz clock. 19-bit thermocouple temperature resolution (1/128 °C).
-
-## Firmware
-
-`firmware/thermocouple` — uses `max31856` driver crate.
-
-## KiBot
-
-```sh
-kibot -c thermocouple.kibot.yaml
-```
+This is an incremental improvement over v1. It features fixed ethernet routing, and an isolated 5V power supply
+as to not require the original external wall wort to get it working properly. 

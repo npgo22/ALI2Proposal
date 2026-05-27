@@ -1,6 +1,16 @@
+# Rust build artifacts
 crates/target/
+crates/valve-fsm/fuzz/target/
 
-# KiBot generated outputs (reproducible, not source)
+# Fuzz corpus and crash artifacts (committed separately if needed)
+crates/valve-fsm/fuzz/corpus/
+crates/valve-fsm/fuzz/artifacts/
+
+# Coverage
+*.profraw
+lcov.info
+
+# KiBot generated outputs
 **/Schematic/
 **/JLCPCB/
 **/Bom/
@@ -12,11 +22,21 @@ crates/target/
 **/*.lck
 **/*.prl
 
-# History directories from KiCad
+# History directories created by KiCad
 **/.history/
+
+# KiBot temporary files
+**/.kibot/
+
+# VSCode user-specific settings (extensions.json is intentionally committed)
+.vscode/settings.json
+.vscode/launch.json
+.vscode/*.code-workspace
 
 # Misc
 *.xlsx
 *.csv
 *.~lock.*
 __pycache__/
+*.pyc
+.python-version

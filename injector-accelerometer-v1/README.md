@@ -1,7 +1,5 @@
-# Accelerometer (accel)
+# Accelerometer
 
-Vibration / shock measurement board. Check the schematic for the accelerometer IC in use.
+Unfinished. We will need 2 which attach to the nearest module: one on the injector, the other near the flight computer
 
-## KiBot
-
-No KiBot config present. Add one if JLCPCB manufacture is needed.
+Vibration / shock measurement board.

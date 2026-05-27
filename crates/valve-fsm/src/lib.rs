@@ -1,6 +1,10 @@
 #![no_std]
 #![doc = include_str!("../README.md")]
 
+// Test harness on host requires std's panic handler.
+#[cfg(test)]
+extern crate std;
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -33,11 +37,11 @@ pub enum Command {
     Pressurize,
     /// Begin ignition sequence (Armed → Ignition).
     Fire,
-    /// Emergency stop — freezes all outputs to zero (Safe) from any fire or Armed state.
+    /// Emergency stop - freezes all outputs to zero (Safe) from any fire or Armed state.
     /// Does NOT vent: approaching a pressurised system immediately after an abort may be unsafe.
     /// Use `Depressurize` for a controlled vent once the area is confirmed clear.
     Abort,
-    /// Controlled vent — transitions to Purge from Safe/Armed.
+    /// Controlled vent - transitions to Purge from Safe/Armed.
     Depressurize,
     /// Enter Manual override mode.
     Full,
@@ -57,7 +61,7 @@ pub enum Command {
 #[derive(Debug, Clone, Copy)]
 pub struct Input {
     /// Monotonic millisecond timestamp provided by the caller.
-    /// No timer dependency in this crate — the caller owns the clock.
+    /// No timer dependency in this crate - the caller owns the clock.
     pub now_ms: u32,
     /// Bus power health from optocoupler (LOW = false = bus lost → force Safe).
     pub buss_status: bool,
@@ -113,7 +117,7 @@ pub enum State {
     /// Loading Kero propellant into K4 from external ground source (G3=1, K3=1).
     KeroLoad,
     /// Pressurant circuit open; system pressurising / ready to fire.
-    /// (Merged from separate Pressurize + Armed — see module docs for rationale.)
+    /// (Merged from separate Pressurize + Armed - see module docs for rationale.)
     Armed,
     /// Igniter relay energised. Waiting for break-wire to confirm ignition (≤ timeout).
     Ignition,
@@ -139,7 +143,7 @@ pub enum State {
 /// of `Manual` where they are tracked in [`ValveFsm::manual_outputs`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ValveOutputs {
-    /// Ground actuation master — must be true for any pneumatic valve to move.
+    /// Ground actuation master - must be true for any pneumatic valve to move.
     pub g3: bool,
     pub g5: bool,
     pub a2: bool,
@@ -252,7 +256,7 @@ impl ValveFsm {
                 self.transition_to(next, input.now_ms);
             }
             None => {
-                // No state transition — apply Toggle commands while in Manual.
+                // No state transition - apply Toggle commands while in Manual.
                 if self.state == State::Manual {
                     if let Command::Toggle(ch) = input.command {
                         self.toggle(ch);
@@ -848,7 +852,7 @@ mod tests {
         let mut fsm = default_fsm();
         fsm.update(cmd(0, Command::Full)); // enter Manual seeded from Safe (all 0)
 
-        // Toggle L5 open — Pressurize should be blocked.
+        // Toggle L5 open - Pressurize should be blocked.
         fsm.update(cmd(10, Command::Toggle(Channel::L5)));
         assert!(fsm.outputs().l5);
 

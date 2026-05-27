@@ -1,0 +1,12 @@
+[package]
+name = "ips4140hq"
+version = "0.1.0"
+edition = "2021"
+description = "Driver for the STMicroelectronics IPS4140HQ quad intelligent high-side switch"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+embedded-hal = { workspace = true }
+
+[dev-dependencies]
+embedded-hal-mock = { workspace = true }

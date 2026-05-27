@@ -3,9 +3,7 @@ name = "lr2021"
 version = "0.13.1"
 edition = "2024"
 license = "MIT"
-description = "Driver for Semtech LR2021"
-repository = "https://github.com/TheClams/lr2021"
-readme = "Readme.md"
+description = "Driver for Semtech LR2021 (APRL internal fork)"
 categories = ["embedded", "no-std"]
 keywords = ["driver", "LR2021", "transceiver"]
 
@@ -13,17 +11,15 @@ keywords = ["driver", "LR2021", "transceiver"]
 defmt = ["dep:defmt"]
 
 [dependencies]
+embassy-embedded-hal = { workspace = true }
+embassy-time         = { workspace = true, features = ["defmt", "defmt-timestamp-uptime"] }
+embedded-hal         = { workspace = true }
+embedded-hal-async   = { workspace = true }
+defmt                = { workspace = true, optional = true }
 
-embassy-time = { version = "0.5.0", features = ["defmt", "defmt-timestamp-uptime", "tick-hz-32_768", ] }
-embassy-embedded-hal = { version = "0.5.0" }
-
-embedded-hal = "1.0.0"
-embedded-hal-async = "1.0"
-
-defmt = { version = "1.0.1", optional = true }
-
-# Disable test when running all target to avoid issue with rust-analyzer
+# Disable test/doctest/bench for this crate — the upstream disables them too
+# to avoid issues with rust-analyzer on the embedded target.
 [lib]
-test = false
-doctest = false
-bench = false
+test     = false
+doctest  = false
+bench    = false

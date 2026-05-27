@@ -1,15 +1,40 @@
 [workspace]
 members = [
+    # Firmware binaries
     "valve-driver",
     "thermocouple",
     "load-cell",
     "pressure",
+    # Logic / FSM
     "valve-fsm",
-    "max31856",
-    "ads131a04",
+    # Driver libraries
     "ads124s08",
+    "ads131a04",
+    "ips4140hq",
+    "lan8742a",
+    "lr2021",
+    "max31856",
 ]
 resolver = "2"
 
 [workspace.dependencies]
-embedded-hal = "1.0"
+# embedded-hal ecosystem
+embedded-hal       = "1.0.0"
+embedded-hal-async = "1.0.0"
+embedded-hal-bus   = "0.3.0"
+embedded-hal-mock  = { version = "0.11", features = ["eh1"] }
+
+# Embassy - all firmware crates target STM32H563RIVx (Cortex-M33, 250 MHz)
+embassy-embedded-hal = { version = "0.5.0" }
+embassy-executor     = { version = "0.10.0", default-features = false }
+embassy-stm32        = { version = "0.6.0",  default-features = false }
+embassy-time         = { version = "0.5.1",  default-features = false }
+
+# Cortex-M support
+cortex-m    = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.5"
+
+# Logging via RTT/defmt
+defmt       = "1.1.0"
+defmt-rtt   = "1.2.0"
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }

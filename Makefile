@@ -1,39 +1,43 @@
-# ALI2Proposal — top-level build and check targets
+# ALI2Proposal - top-level build and check targets
 #
-# Requires: cargo, kibot, git-cliff (cargo install git-cliff)
+# Requires: cargo (stable + nightly), kibot, git-cliff (cargo install git-cliff)
 
 CARGO = cd crates && cargo
 KIBOT = kibot
+# Shared KiBot config; boards are always run from their own directory so that
+# output paths (Schematic/, JLCPCB/, etc.) land inside the board folder.
+KIBOT_CFG = ../kibot.yaml
 
 # ---------------------------------------------------------------------------
 # Rust / firmware
 # ---------------------------------------------------------------------------
 
-.PHONY: check test build doc fuzz clean
+.PHONY: check test build doc fuzz clippy clean
 
 check:
-	$(CARGO) check --all
+	$(CARGO) check --all --target thumbv8m.main-none-eabihf
 
 test:
-	$(CARGO) test --all
+	cd crates && cargo test --target x86_64-unknown-linux-gnu \
+	    -p ads131a04 -p ads124s08 -p max31856 -p valve-fsm
 
 build:
-	$(CARGO) build --all
+	$(CARGO) build --all --target thumbv8m.main-none-eabihf
 
 doc:
 	$(CARGO) doc --no-deps --open
 
 fuzz:
-	cd crates/valve-fsm && cargo fuzz run fuzz_fsm
+	cd crates/valve-fsm && cargo +nightly fuzz run fuzz_fsm
 
 clippy:
-	$(CARGO) clippy --all -- -D warnings
+	$(CARGO) clippy --all --target thumbv8m.main-none-eabihf -- -D warnings
 
 clean:
 	$(CARGO) clean
 
 # ---------------------------------------------------------------------------
-# Hardware — KiBot outputs
+# Hardware - KiBot outputs (uses shared kibot.yaml at repo root)
 # ---------------------------------------------------------------------------
 
 .PHONY: kibot-all kibot-valve-driver kibot-thermocouple \
@@ -42,32 +46,38 @@ clean:
 kibot-all: kibot-valve-driver kibot-thermocouple kibot-load-cell kibot-pressure kibot-gps
 
 kibot-valve-driver:
-	$(KIBOT) -c valve-driver-v1/valve-driver.kibot.yaml \
-	          -e valve-driver-v1/valve-driver.kicad_sch \
-	          -b valve-driver-v1/valve-driver.kicad_pcb
+	cd valve-driver-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	    -e valve-driver.kicad_sch -b valve-driver.kicad_pcb
 
 kibot-thermocouple:
-	$(KIBOT) -c ground-station-thermocouples-v2/thermocouple.kibot.yaml \
-	          -e ground-station-thermocouples-v2/thermocouple.kicad_sch \
-	          -b ground-station-thermocouples-v2/thermocouple.kicad_pcb
+	cd ground-station-thermocouples-v2 && $(KIBOT) -c $(KIBOT_CFG) \
+	    -e thermocouple.kicad_sch -b thermocouple.kicad_pcb
 
 kibot-load-cell:
-	$(KIBOT) -c ground-station-loadcells-v1/load-cell.kibot.yaml \
-	          -e ground-station-loadcells-v1/load-cell.kicad_sch \
-	          -b ground-station-loadcells-v1/load-cell.kicad_pcb
+	cd ground-station-loadcells-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	    -e load-cell.kicad_sch -b load-cell.kicad_pcb
 
 kibot-pressure:
-	$(KIBOT) -c ground-station-pressure-transducers-v1/pressure.kibot.yaml \
-	          -e ground-station-pressure-transducers-v1/pressure.kicad_sch \
-	          -b ground-station-pressure-transducers-v1/pressure.kicad_pcb
+	cd ground-station-pressure-transducers-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	    -e pressure.kicad_sch -b pressure.kicad_pcb
 
 kibot-gps:
-	$(KIBOT) -c flight-computer-gps-v1/flight-computer-gps-v1.kibot.yaml \
-	          -e flight-computer-gps-v1/flight-computer-gps-v1.kicad_sch \
-	          -b flight-computer-gps-v1/flight-computer-gps-v1.kicad_pcb
+	cd flight-computer-gps-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	    -e flight-computer-gps-v1.kicad_sch -b flight-computer-gps-v1.kicad_pcb
+
+# Subtree boards keep their own configs (external repos).
+.PHONY: kibot-chickensticks kibot-thermoboard-v1
+
+kibot-chickensticks:
+	cd chickenstick-locator-v1 && $(KIBOT) -c chickensticks.kibot.yaml \
+	    -e chickensticks.kicad_sch -b chickensticks.kicad_pcb
+
+kibot-thermoboard-v1:
+	cd ground-station-thermocouples-v1 && $(KIBOT) -c ThermoBoard.kibot.yaml \
+	    -e ThermoBoard.kicad_sch -b ThermoBoard.kicad_pcb
 
 # ---------------------------------------------------------------------------
-# Subtree pull — update boards imported from external repos
+# Subtree pull - update boards imported from external repos
 # ---------------------------------------------------------------------------
 
 .PHONY: pull-chickensticks pull-thermoboard
