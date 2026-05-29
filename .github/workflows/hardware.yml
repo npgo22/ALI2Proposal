@@ -1,0 +1,74 @@
+name: Hardware
+
+on:
+  push:
+    paths:
+      - '**/*.kicad_sch'
+      - '**/*.kicad_pcb'
+      - '**/*.kicad_pro'
+      - 'kibot.yaml'
+      - '.github/workflows/hardware.yml'
+  pull_request:
+    paths:
+      - '**/*.kicad_sch'
+      - '**/*.kicad_pcb'
+      - '**/*.kicad_pro'
+      - 'kibot.yaml'
+      - '.github/workflows/hardware.yml'
+
+jobs:
+  kibot:
+    name: KiBot — ${{ matrix.name }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false   # run all boards even if one fails
+      matrix:
+        include:
+          - name: valve-driver
+            dir:  valve-driver-v1
+            sch:  valve-driver.kicad_sch
+            pcb:  valve-driver.kicad_pcb
+
+          - name: thermocouple
+            dir:  ground-station-thermocouples-v2
+            sch:  thermocouple.kicad_sch
+            pcb:  thermocouple.kicad_pcb
+
+          - name: load-cell
+            dir:  ground-station-loadcells-v1
+            sch:  load-cell.kicad_sch
+            pcb:  load-cell.kicad_pcb
+
+          - name: pressure
+            dir:  ground-station-pressure-transducers-v1
+            sch:  pressure.kicad_sch
+            pcb:  pressure.kicad_pcb
+
+          - name: gps
+            dir:  flight-computer-gps-v1
+            sch:  flight-computer-gps-v1.kicad_sch
+            pcb:  flight-computer-gps-v1.kicad_pcb
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so `git log` in set_text_variables works
+          fetch-depth: 0
+
+      - name: Run KiBot
+        uses: INTI-CMNB/KiBot@v2_k9
+        with:
+          config:  kibot.yaml
+          schema:  ${{ matrix.dir }}/${{ matrix.sch }}
+          board:   ${{ matrix.dir }}/${{ matrix.pcb }}
+          dir:     outputs/${{ matrix.name }}
+          verbose: 0
+
+      - name: Upload outputs
+        uses: actions/upload-artifact@v4
+        if: always()   # upload even on ERC/DRC failure so errors are visible
+        with:
+          name: kibot-${{ matrix.name }}
+          path: outputs/${{ matrix.name }}/
+          if-no-files-found: warn

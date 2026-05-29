@@ -289,7 +289,7 @@ async fn main(_spawner: Spawner) {
         // --- 5. Fault telemetry (every ~1 s = 100 ticks) ---
 
         fault_log_ctr = fault_log_ctr.wrapping_add(1);
-        if fault_log_ctr % 100 == 0 {
+        if fault_log_ctr.is_multiple_of(100) {
             valve_pins.log_faults();
         }
 

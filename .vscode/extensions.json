@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "rust-lang.rust-analyzer",
+    "tamasfe.even-better-toml",
+    "serayuzgur.crates",
+    "probe-rs.probe-rs-debugger",
+    "eamodio.gitlens",
+    "EditorConfig.EditorConfig",
+    "fill-labs.dependi",
+    "tomoki1207.pdf"
+  ]
+}

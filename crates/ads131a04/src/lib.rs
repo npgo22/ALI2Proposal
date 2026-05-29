@@ -36,7 +36,7 @@
 //! // samples.ch[0..4] are i32 values, full-scale ±(V_REF / gain)
 //! ```
 
-#![no_std]
+#![cfg_attr(not(test), no_std)]
 #![deny(unsafe_code)]
 
 use embedded_hal::spi::SpiDevice;
@@ -339,4 +339,70 @@ fn sign_extend_24(v: u32) -> i32 {
 /// Register address constants for raw access via [`Ads131a04::read_reg`] / [`Ads131a04::write_reg`].
 pub mod regs {
     pub use super::reg::*;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use embedded_hal_mock::eh1::spi::{Mock, Transaction as T};
+
+    #[test]
+    fn reset_issues_reset_null_unlock() {
+        let spi = Mock::new(&[
+            T::transfer_in_place(vec![0x00, 0x11, 0x00], vec![0xFF, 0xDD, 0x00]),
+            T::transfer_in_place(vec![0x00, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x06, 0x55, 0x00], vec![0x02, 0x55, 0x00]),
+        ]);
+        let mut adc = Ads131a04::new(spi);
+        adc.reset().unwrap();
+        adc.release().done();
+    }
+
+    #[test]
+    fn configure_writes_correct_registers() {
+        let cfg = Config { osr: Osr::Osr400, channels: [ChannelConfig { gain: Gain::G1 }; 4] };
+        // D_SYS_CFG: wreg(0x0C, 0x3E)
+        // CLK2:      wreg(0x0E, 0x80 | 6)
+        // ADC_ENA:   wreg(0x0F, 0x0F)
+        // ADC1..4:   wreg(0x11..0x14, 0)
+        let spi = Mock::new(&[
+            T::transfer_in_place(vec![0x4C, 0x3E, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x4E, 0x86, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x4F, 0x0F, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x51, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x52, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x53, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
+            T::transfer_in_place(vec![0x54, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
+        ]);
+        let mut adc = Ads131a04::new(spi);
+        adc.configure(cfg).unwrap();
+        adc.release().done();
+    }
+
+    #[test]
+    fn read_all_parses_four_channels_correctly() {
+        // RX frame: [status(3)] [ch1=0x7FFFFF] [ch2=0x800000] [ch3=0x000001] [ch4=0xFFFFFE] [crc(3)]
+        let mut rx = vec![0u8; 18];
+        rx[3..6].copy_from_slice(&[0x7F, 0xFF, 0xFF]);  // ch1 = +8388607
+        rx[6..9].copy_from_slice(&[0x80, 0x00, 0x00]);  // ch2 = -8388608
+        rx[9..12].copy_from_slice(&[0x00, 0x00, 0x01]); // ch3 = +1
+        rx[12..15].copy_from_slice(&[0xFF, 0xFF, 0xFE]); // ch4 = -2
+        let spi = Mock::new(&[T::transfer_in_place(vec![0u8; 18], rx)]);
+        let mut adc = Ads131a04::new(spi);
+        let s = adc.read_all().unwrap();
+        assert_eq!(s.ch[0],  8_388_607);
+        assert_eq!(s.ch[1], -8_388_608);
+        assert_eq!(s.ch[2],  1);
+        assert_eq!(s.ch[3], -2);
+        adc.release().done();
+    }
+
+    #[test]
+    fn read_all_all_zero_samples() {
+        let spi = Mock::new(&[T::transfer_in_place(vec![0u8; 18], vec![0u8; 18])]);
+        let mut adc = Ads131a04::new(spi);
+        let s = adc.read_all().unwrap();
+        assert_eq!(s.ch, [0, 0, 0, 0]);
+        adc.release().done();
+    }
 }

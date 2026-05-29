@@ -158,8 +158,8 @@ where
     /// `true` at index *i* means a fault is present on channel *i*.
     pub fn faults(&mut self) -> Result<[bool; 4], STAT::Error> {
         let mut out = [false; 4];
-        for i in 0..4 {
-            out[i] = self.ch[i].1.is_low()?;
+        for (i, ch) in self.ch.iter_mut().enumerate() {
+            out[i] = ch.1.is_low()?;
         }
         Ok(out)
     }

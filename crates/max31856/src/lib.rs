@@ -387,3 +387,85 @@ pub mod regs {
         CR0_R, CR1_R, MASK_R, CJTH_R, LTCBH_R, SR_R,
     };
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use embedded_hal_mock::eh1::spi::{Mock, Transaction as T};
+
+    fn automatic_k_config() -> Config {
+        Config::default()
+            .thermocouple_type(ThermocoupleType::K)
+            .conversion_mode(ConversionMode::Automatic)
+            .noise_filter(NoiseFilter::Hz60)
+    }
+
+    #[test]
+    fn configure_writes_cr0_cr1() {
+        // Automatic(1) → cr0 bit7=1, OCD=0, Hz60=0 → 0x80
+        // K(3), Single(0)                           → 0x03
+        let spi = Mock::new(&[T::write(vec![0x80, 0x80, 0x03])]);
+        let mut tc = Max31856::new(spi);
+        tc.configure(automatic_k_config()).unwrap();
+        tc.release().done();
+    }
+
+    #[test]
+    fn thermocouple_temp_raw_positive_25c() {
+        // 25 °C × 128 LSB/°C = 3200; raw = 3200 << 13 = 0x01900000
+        // buf[1..3] = [0x01, 0x90, 0x00]
+        let spi = Mock::new(&[
+            T::write(vec![0x80, 0x80, 0x03]),                              // configure
+            T::transfer_in_place(vec![0x0C, 0x00, 0x00, 0x00],            // LTCBH_R
+                                  vec![0x00, 0x01, 0x90, 0x00]),
+        ]);
+        let mut tc = Max31856::new(spi);
+        tc.configure(automatic_k_config()).unwrap();
+        assert_eq!(tc.thermocouple_temp_raw().unwrap(), 3200);
+        tc.release().done();
+    }
+
+    #[test]
+    fn thermocouple_temp_raw_negative_10c() {
+        // -10 °C × 128 = -1280; raw = -1280 << 13 = 0xFF600000 as i32
+        // buf[1..3] = [0xFF, 0x60, 0x00]
+        let spi = Mock::new(&[
+            T::write(vec![0x80, 0x80, 0x03]),
+            T::transfer_in_place(vec![0x0C, 0x00, 0x00, 0x00],
+                                  vec![0x00, 0xFF, 0x60, 0x00]),
+        ]);
+        let mut tc = Max31856::new(spi);
+        tc.configure(automatic_k_config()).unwrap();
+        assert_eq!(tc.thermocouple_temp_raw().unwrap(), -1280);
+        tc.release().done();
+    }
+
+    #[test]
+    fn cold_junction_temp_raw_25c() {
+        // 25 °C × 64 LSB/°C = 1600; stored as 14-bit in upper bits:
+        // raw (i16) = 1600 << 2 = 6400 = 0x1900
+        let spi = Mock::new(&[T::transfer_in_place(
+            vec![0x0A, 0x00, 0x00],
+            vec![0x00, 0x19, 0x00],
+        )]);
+        let mut tc = Max31856::new(spi);
+        assert_eq!(tc.cold_junction_temp_raw().unwrap(), 1600);
+        tc.release().done();
+    }
+
+    #[test]
+    fn faults_decodes_bits_correctly() {
+        // SR byte 0b00000110 = open_circuit + tc_low
+        let spi = Mock::new(&[T::transfer_in_place(
+            vec![0x0F, 0x00],
+            vec![0x00, 0b00000110],
+        )]);
+        let mut tc = Max31856::new(spi);
+        let f = tc.faults().unwrap();
+        assert!(f.open_circuit);
+        assert!(f.tc_low);
+        assert!(!f.ovuv);
+        assert!(f.any());
+        tc.release().done();
+    }
+}

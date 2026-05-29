@@ -255,8 +255,8 @@ impl Config {
 
     fn ref_byte(&self) -> u8 {
         match self.reference {
-            Reference::External0 => (0b00 << 2) | 0b00, // REFSEL=00, REFCON=00
-            Reference::External1 => (0b01 << 2) | 0b00, // REFSEL=01, REFCON=00
+            Reference::External0 => 0b00_00,         // REFSEL=00, REFCON=00
+            Reference::External1 => 0b01_00,         // REFSEL=01, REFCON=00
             Reference::Internal  => (0b10 << 2) | 0b10, // REFSEL=10, REFCON=10 (always on)
         }
     }
@@ -471,4 +471,64 @@ fn sign_extend_24(v: u32) -> i32 {
 
 pub mod regs {
     pub use super::reg::*;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use embedded_hal_mock::eh1::spi::{Mock, Transaction as T};
+
+    #[test]
+    fn reset_sends_reset_byte() {
+        let spi = Mock::new(&[T::write(vec![0x06])]);
+        let mut adc = Ads124s08::new(spi);
+        adc.reset().unwrap();
+        adc.release().done();
+    }
+
+    #[test]
+    fn start_sends_start_byte() {
+        let spi = Mock::new(&[T::write(vec![0x08])]);
+        let mut adc = Ads124s08::new(spi);
+        adc.start().unwrap();
+        adc.release().done();
+    }
+
+    #[test]
+    fn configure_sends_burst_write() {
+        // Default config: Ain0+/Aincom-, G1, Sps20, Continuous, External0
+        // inpmux = (0x0 << 4) | 0xC = 0x0C
+        // pga    = (0b01 << 3) | 0 = 0x08   (bypass=false, G1=0)
+        // drate  = (0 << 4) | 4 = 0x04       (Continuous=0, Sps20=4)
+        // ref    = 0x00                        (External0)
+        let cfg = Config::default(); // Ain0+, Aincom-, G1, Sps20, External0
+        let spi = Mock::new(&[T::write(vec![0x42, 0x03, 0x0C, 0x08, 0x04, 0x00])]);
+        let mut adc = Ads124s08::new(spi);
+        adc.configure(&cfg).unwrap();
+        adc.release().done();
+    }
+
+    #[test]
+    fn read_data_positive_value() {
+        // +100 = 0x000064
+        let spi = Mock::new(&[T::transfer_in_place(
+            vec![0x12, 0x00, 0x00, 0x00],
+            vec![0x00, 0x00, 0x00, 0x64],
+        )]);
+        let mut adc = Ads124s08::new(spi);
+        assert_eq!(adc.read_data().unwrap(), 100);
+        adc.release().done();
+    }
+
+    #[test]
+    fn read_data_negative_sign_extends() {
+        // -1 = 0xFFFFFF (24-bit) → sign-extended to -1i32
+        let spi = Mock::new(&[T::transfer_in_place(
+            vec![0x12, 0x00, 0x00, 0x00],
+            vec![0x00, 0xFF, 0xFF, 0xFF],
+        )]);
+        let mut adc = Ads124s08::new(spi);
+        assert_eq!(adc.read_data().unwrap(), -1);
+        adc.release().done();
+    }
 }
