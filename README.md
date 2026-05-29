@@ -35,22 +35,26 @@ On the ground station, we are planning to use Ethernet instead of CANBUS. While 
 Each of the modules will have a CAN transceiver anyway available for testing.
 
 ### Board Statuses
+#### Built
+<!-- oh no -->
+
+#### Pending (Awaiting Review, etc.)
+`chickenstick-locator-1A`
+`flight-computer-gps-1A`
+`ground-station-pressure-transducers-1B`
+`injector-accelerometer-1A`
+`ground-station-thermocouples-2A`
+
+#### Under Development
+`flight-BMS-1A`
+`flight-accelerometer-1A`
+
 #### On ALI
 `ground-station-thermocouples-1A` - Currently hot glued
 
 #### Will Not Be Manufactured
 `ground-station-thermocouples-1B` - Not cost effective/superseded by `ground-station-thermocouples-2A`
 `ground-station-pressure-transducers-1A` - 4 PT design for testing was unsuitable. Superseded by `ground-station-pressure-transducers-1B`
-
-#### Pending
-`chickenstick-locator-1A`
-`flight-computer-gps-1A`
-`ground-station-pressure-transducers-1B`
-`injector-accelerometer-1A`
-
-#### Under Development
-`ground-station-thermocouples-2A`
-`flight-BMS-1A`
 
 ## Repository layout
 

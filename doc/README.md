@@ -5,10 +5,7 @@ Each of the projects will have project-specific notes, but we wanted a place to 
 
 | Document | Description |
 |----------|-------------|
-| [stm32cube-and-embassy-v2.md](stm32cube-and-embassy-v2.md) | Updated toolchain comparison: STM32Cube vs Embassy vs RTIC 2 + Embassy. Corrects the v1 performance claims (the cited benchmark pre-dates RTIC 2), adds RTIC 2's resource model and PTP advantages, and documents PTP limitations on STM32H5 with pure Embassy. |
-| [stm32cube-and-embassy-v1.md](stm32cube-and-embassy-v1.md) | Original comparison doc — kept for reference. |
-| [rtic-embassy-architecture.md](rtic-embassy-architecture.md) | Architecture plan for migrating from pure Embassy to RTIC 2 + Embassy. Covers priority structure, resource model, PTP timestamp capture pattern, migration phases, and open questions. Status: **design / not yet implemented**. |
-| [networking-ptp-and-batching.md](networking-ptp-and-batching.md) | How to run a PTP grandmaster alongside OpenC3 (`ptp4l` + `phc2sys`); packet batching strategy for high-rate ADC data to avoid OpenC3 decommutation bottlenecks. |
+| [stm32cube-and-embassy-v1.md](stm32cube-and-embassy-v1.md) | Original comparison doc - kept for reference. |
 
 ## STM32G431
 The G431 is just a nice cheap microcontroller which is somewhat modern. It's the favorite of several members in the club and people adjacent to the club, which is why we chose it to power our actual flight hardware. It also supports CAN-FD, which is critical for our use case.
