@@ -36,7 +36,6 @@ use embedded_hal_async::spi::SpiBus;
 pub use super::cmd::cmd_wmbus::*;
 use super::{BusyPin, Lr2021, Lr2021Error, RxBw};
 
-
 #[derive(Debug, Clone)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 /// W-MBus Packet parameters
@@ -47,7 +46,7 @@ pub struct WmbusPacketParams {
     addr_filt_en: bool,
     pld_len: u8,
     pbl_len_tx: u16,
-    pbl_len_detect: u8
+    pbl_len_detect: u8,
 }
 
 impl WmbusPacketParams {
@@ -58,18 +57,14 @@ impl WmbusPacketParams {
             WmbusMode::ModeR2 => 78,
             WmbusMode::ModeF2 => 78,
             // Mode T
-            WmbusMode::ModeT1 |
-            WmbusMode::ModeT2O2m |
-            WmbusMode::ModeT2M2o =>38,
+            WmbusMode::ModeT1 | WmbusMode::ModeT2O2m | WmbusMode::ModeT2M2o => 38,
             // Mode C
-            WmbusMode::ModeC1 |
-            WmbusMode::ModeC2O2m |
-            WmbusMode::ModeC2M2o => 32,
+            WmbusMode::ModeC1 | WmbusMode::ModeC2O2m | WmbusMode::ModeC2M2o => 32,
             // Mode N
-            WmbusMode::ModeN4p8 |
-            WmbusMode::ModeN2p4 |
-            WmbusMode::ModeN6p4 |
-            WmbusMode::ModeN19p2 => 16,
+            WmbusMode::ModeN4p8
+            | WmbusMode::ModeN2p4
+            | WmbusMode::ModeN6p4
+            | WmbusMode::ModeN19p2 => 16,
         };
         Self {
             mode,
@@ -92,20 +87,27 @@ impl WmbusPacketParams {
 
     /// Use custom preamble length
     pub fn with_pbl_len(self, pbl_len_tx: u16) -> Self {
-        Self {
-            pbl_len_tx,
-            ..self
-        }
+        Self { pbl_len_tx, ..self }
     }
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set Wmbus packet parameters: preamble, Bandwidth, Payload length, Address filtering
     pub async fn set_wmbus_packet(&mut self, params: WmbusPacketParams) -> Result<(), Lr2021Error> {
-        let req = set_wmbus_params_cmd(params.mode, params.rx_bw, params.pkt_format_tx, params.addr_filt_en, params.pld_len, params.pbl_len_tx, params.pbl_len_detect);
+        let req = set_wmbus_params_cmd(
+            params.mode,
+            params.rx_bw,
+            params.pkt_format_tx,
+            params.addr_filt_en,
+            params.pld_len,
+            params.pbl_len_tx,
+            params.pbl_len_detect,
+        );
         self.cmd_wr(&req).await
     }
 
@@ -130,5 +132,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_rd(&req, rsp.as_mut()).await?;
         Ok(rsp)
     }
-
 }

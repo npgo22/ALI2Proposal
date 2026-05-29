@@ -191,7 +191,12 @@ pub enum BitOrder {
 }
 
 /// Sets the modulation parameters for FSK packets. FW configures respective modem registers. Will return CMD_FAIL in the status of the next command, if the packet type is not FSK
-pub fn set_fsk_modulation_params_cmd(bitrate: u32, pulse_shape: PulseShape, rx_bw: RxBw, fdev: u32) -> [u8; 11] {
+pub fn set_fsk_modulation_params_cmd(
+    bitrate: u32,
+    pulse_shape: PulseShape,
+    rx_bw: RxBw,
+    fdev: u32,
+) -> [u8; 11] {
     let mut cmd = [0u8; 11];
     cmd[0] = 0x02;
     cmd[1] = 0x40;
@@ -210,7 +215,17 @@ pub fn set_fsk_modulation_params_cmd(bitrate: u32, pulse_shape: PulseShape, rx_b
 
 #[allow(clippy::too_many_arguments)]
 /// Sets the packet parameters for FSK packets.. Command will fail if packet type is not FSK
-pub fn set_fsk_packet_params_cmd(pbl_len_tx: u16, pbl_len_detect: PblLenDetect, pbl_long: bool, pld_len_unit: PldLenUnit, addr_comp: AddrComp, fsk_pkt_format: FskPktFormat, pld_len: u16, crc: Crc, dc_free: bool) -> [u8; 9] {
+pub fn set_fsk_packet_params_cmd(
+    pbl_len_tx: u16,
+    pbl_len_detect: PblLenDetect,
+    pbl_long: bool,
+    pld_len_unit: PldLenUnit,
+    addr_comp: AddrComp,
+    fsk_pkt_format: FskPktFormat,
+    pld_len: u16,
+    crc: Crc,
+    dc_free: bool,
+) -> [u8; 9] {
     let mut cmd = [0u8; 9];
     cmd[0] = 0x02;
     cmd[1] = 0x41;
@@ -218,14 +233,18 @@ pub fn set_fsk_packet_params_cmd(pbl_len_tx: u16, pbl_len_detect: PblLenDetect, 
     cmd[2] |= ((pbl_len_tx >> 8) & 0xFF) as u8;
     cmd[3] |= (pbl_len_tx & 0xFF) as u8;
     cmd[4] |= pbl_len_detect as u8;
-    if pbl_long { cmd[5] |= 16; }
+    if pbl_long {
+        cmd[5] |= 16;
+    }
     cmd[5] |= ((pld_len_unit as u8) & 0x1) << 4;
     cmd[5] |= ((addr_comp as u8) & 0x3) << 2;
     cmd[5] |= (fsk_pkt_format as u8) & 0x3;
     cmd[6] |= ((pld_len >> 8) & 0xFF) as u8;
     cmd[7] |= (pld_len & 0xFF) as u8;
     cmd[8] |= ((crc as u8) & 0xF) << 4;
-    if dc_free { cmd[8] |= 1; }
+    if dc_free {
+        cmd[8] |= 1;
+    }
     cmd
 }
 
@@ -317,44 +336,37 @@ impl FskRxStatsRsp {
 
     /// Total number of received packets
     pub fn pkt_rx(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Number of received packets with a CRC error
     pub fn crc_error(&self) -> u16 {
-        (self.0[5] as u16) |
-        ((self.0[4] as u16) << 8)
+        (self.0[5] as u16) | ((self.0[4] as u16) << 8)
     }
 
     /// Number of packets with a length error
     pub fn len_error(&self) -> u16 {
-        (self.0[7] as u16) |
-        ((self.0[6] as u16) << 8)
+        (self.0[7] as u16) | ((self.0[6] as u16) << 8)
     }
 
     /// Number of detections
     pub fn pbl_det(&self) -> u16 {
-        (self.0[9] as u16) |
-        ((self.0[8] as u16) << 8)
+        (self.0[9] as u16) | ((self.0[8] as u16) << 8)
     }
 
     /// Number of good found syncword
     pub fn sync_ok(&self) -> u16 {
-        (self.0[11] as u16) |
-        ((self.0[10] as u16) << 8)
+        (self.0[11] as u16) | ((self.0[10] as u16) << 8)
     }
 
     /// Number of failed syncword
     pub fn sync_fail(&self) -> u16 {
-        (self.0[13] as u16) |
-        ((self.0[12] as u16) << 8)
+        (self.0[13] as u16) | ((self.0[12] as u16) << 8)
     }
 
     /// Number of RTC timeouts
     pub fn timeout(&self) -> u16 {
-        (self.0[15] as u16) |
-        ((self.0[14] as u16) << 8)
+        (self.0[15] as u16) | ((self.0[14] as u16) << 8)
     }
 }
 
@@ -381,20 +393,17 @@ impl FskPacketStatusRsp {
 
     /// Length of the last received packet in bytes (including optional data added in the FIFO, crc, ...)
     pub fn pkt_len(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Average over last packet received of RSSI. Actual signal power is –rssi_avg/2 (dBm)
     pub fn rssi_avg(&self) -> u16 {
-        (((self.0[6] >> 2) & 0x1) as u16) |
-        ((self.0[4] as u16) << 1)
+        (((self.0[6] >> 2) & 0x1) as u16) | ((self.0[4] as u16) << 1)
     }
 
     /// Latch RSSI value after syncword detection. Actual signal power is –rssi_sync/2 (dBm)
     pub fn rssi_sync(&self) -> u16 {
-        ((self.0[6] & 0x1) as u16) |
-        ((self.0[5] as u16) << 1)
+        ((self.0[6] & 0x1) as u16) | ((self.0[5] as u16) << 1)
     }
 
     /// Indicates if the last packet received matched the broadcast address

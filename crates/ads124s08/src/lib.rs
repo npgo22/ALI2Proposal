@@ -1,39 +1,4 @@
-//! Driver for the ADS124S08 12-channel, 24-bit precision delta-sigma ADC.
-//!
-//! Datasheet: <https://www.ti.com/lit/ds/symlink/ads124s08.pdf> (Rev. C, SBAS633)
-//!
-//! # SPI protocol
-//!
-//! Uses SPI Mode 1 (CPOL=0, CPHA=1). Commands are single bytes. RREG and WREG
-//! take two command bytes followed by data.
-//!
-//! Conversion data is read with the RDATA command (0x12), which returns 3 bytes
-//! of 24-bit 2's complement data. An optional STATUS byte is prepended when
-//! STATUS_EN is set in the SYS register.
-//!
-//! # Quick start
-//!
-//! ```no_run
-//! # use embedded_hal_mock::eh1::spi::{Mock as SpiMock, Transaction};
-//! # let spi = SpiMock::new(&[]);
-//! use ads124s08::{Ads124s08, Config, Gain, Input, DataRate};
-//!
-//! let mut adc = Ads124s08::new(spi);
-//! adc.reset().unwrap();
-//!
-//! let cfg = Config::default()
-//!     .mux(Input::Ain0, Input::Aincom)
-//!     .gain(Gain::G1)
-//!     .data_rate(DataRate::Sps20);
-//! adc.configure(&cfg).unwrap();
-//! adc.start().unwrap();
-//!
-//! // Poll DRDY externally, then:
-//! let raw = adc.read_data().unwrap();
-//! // raw is a signed 24-bit value (i32); convert to voltage:
-//! // V = (raw as f32 / 8_388_607.0) * v_ref / gain
-//! ```
-
+#![doc = include_str!("../README.md")]
 #![no_std]
 #![deny(unsafe_code)]
 
@@ -52,16 +17,16 @@ pub use embedded_hal::spi::MODE_1 as MODE;
 
 #[allow(dead_code)]
 mod cmd {
-    pub const NOP:       u8 = 0x00;
-    pub const WAKEUP:    u8 = 0x02;
+    pub const NOP: u8 = 0x00;
+    pub const WAKEUP: u8 = 0x02;
     pub const POWERDOWN: u8 = 0x04;
-    pub const RESET:     u8 = 0x06;
-    pub const START:     u8 = 0x08;
-    pub const STOP:      u8 = 0x0A;
-    pub const SYOCAL:    u8 = 0x16;
-    pub const SYGCAL:    u8 = 0x17;
-    pub const SFOCAL:    u8 = 0x19;
-    pub const RDATA:     u8 = 0x12;
+    pub const RESET: u8 = 0x06;
+    pub const START: u8 = 0x08;
+    pub const STOP: u8 = 0x0A;
+    pub const SYOCAL: u8 = 0x16;
+    pub const SYGCAL: u8 = 0x17;
+    pub const SFOCAL: u8 = 0x19;
+    pub const RDATA: u8 = 0x12;
     /// RREG base: OR with register address. Follow with (n−1) byte.
     pub const RREG_BASE: u8 = 0x20;
     /// WREG base: OR with register address. Follow with (n−1) byte, then data.
@@ -73,16 +38,16 @@ mod cmd {
 // ---------------------------------------------------------------------------
 
 mod reg {
-    pub const ID:      u8 = 0x00;
-    pub const STATUS:  u8 = 0x01;
-    pub const INPMUX:  u8 = 0x02;
-    pub const PGA:     u8 = 0x03;
+    pub const ID: u8 = 0x00;
+    pub const STATUS: u8 = 0x01;
+    pub const INPMUX: u8 = 0x02;
+    pub const PGA: u8 = 0x03;
     pub const DATARATE: u8 = 0x04;
-    pub const REF:     u8 = 0x05;
+    pub const REF: u8 = 0x05;
     pub const IDACMAG: u8 = 0x06;
     pub const IDACMUX: u8 = 0x07;
-    pub const VBIAS:   u8 = 0x08;
-    pub const SYS:     u8 = 0x09;
+    pub const VBIAS: u8 = 0x08;
+    pub const SYS: u8 = 0x09;
 }
 
 // ---------------------------------------------------------------------------
@@ -93,37 +58,37 @@ mod reg {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum Input {
-    Ain0   = 0x0,
-    Ain1   = 0x1,
-    Ain2   = 0x2,
-    Ain3   = 0x3,
-    Ain4   = 0x4,
-    Ain5   = 0x5,
-    Ain6   = 0x6,
-    Ain7   = 0x7,
-    Ain8   = 0x8,
-    Ain9   = 0x9,
-    Ain10  = 0xA,
-    Ain11  = 0xB,
+    Ain0 = 0x0,
+    Ain1 = 0x1,
+    Ain2 = 0x2,
+    Ain3 = 0x3,
+    Ain4 = 0x4,
+    Ain5 = 0x5,
+    Ain6 = 0x6,
+    Ain7 = 0x7,
+    Ain8 = 0x8,
+    Ain9 = 0x9,
+    Ain10 = 0xA,
+    Ain11 = 0xB,
     /// Common analog input (connected to AGND through on-chip switch).
     Aincom = 0xC,
 }
 
 // ---------------------------------------------------------------------------
-// PGA gain (PGA register bits [2:0])
+// PGA gain (PGA register bits \[2:0\])
 // ---------------------------------------------------------------------------
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum Gain {
     #[default]
-    G1   = 0b000,
-    G2   = 0b001,
-    G4   = 0b010,
-    G8   = 0b011,
-    G16  = 0b100,
-    G32  = 0b101,
-    G64  = 0b110,
+    G1 = 0b000,
+    G2 = 0b001,
+    G4 = 0b010,
+    G8 = 0b011,
+    G16 = 0b100,
+    G32 = 0b101,
+    G64 = 0b110,
     G128 = 0b111,
 }
 
@@ -135,18 +100,18 @@ pub enum Gain {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum DataRate {
-    Sps2_5  = 0x0,
-    Sps5    = 0x1,
-    Sps10   = 0x2,
+    Sps2_5 = 0x0,
+    Sps5 = 0x1,
+    Sps10 = 0x2,
     Sps16_6 = 0x3,
     #[default]
-    Sps20   = 0x4,
-    Sps50   = 0x5,
-    Sps60   = 0x6,
-    Sps100  = 0x7,
-    Sps200  = 0x8,
-    Sps400  = 0x9,
-    Sps800  = 0xA,
+    Sps20 = 0x4,
+    Sps50 = 0x5,
+    Sps60 = 0x6,
+    Sps100 = 0x7,
+    Sps200 = 0x8,
+    Sps400 = 0x9,
+    Sps800 = 0xA,
     Sps1000 = 0xB,
     Sps2000 = 0xC,
     Sps4000 = 0xD,
@@ -163,7 +128,7 @@ pub enum ConversionMode {
     SingleShot = 1,
 }
 
-/// Reference source (REF register bits [3:2]).
+/// Reference source (REF register bits \[3:2\]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum Reference {
@@ -173,7 +138,7 @@ pub enum Reference {
     /// External reference on REFP1/REFN1 pins.
     External1 = 0b01,
     /// Internal 2.5 V reference.
-    Internal  = 0b10,
+    Internal = 0b10,
 }
 
 // ---------------------------------------------------------------------------
@@ -255,9 +220,9 @@ impl Config {
 
     fn ref_byte(&self) -> u8 {
         match self.reference {
-            Reference::External0 => 0b00_00,         // REFSEL=00, REFCON=00
-            Reference::External1 => 0b01_00,         // REFSEL=01, REFCON=00
-            Reference::Internal  => (0b10 << 2) | 0b10, // REFSEL=10, REFCON=10 (always on)
+            Reference::External0 => 0b00_00,           // REFSEL=00, REFCON=00
+            Reference::External1 => 0b01_00,           // REFSEL=01, REFCON=00
+            Reference::Internal => (0b10 << 2) | 0b10, // REFSEL=10, REFCON=10 (always on)
         }
     }
 }
@@ -290,14 +255,14 @@ pub struct Status {
 impl Status {
     fn from_byte(b: u8) -> Self {
         Self {
-            fl_por:     b & (1 << 7) != 0,
-            not_rdy:    b & (1 << 6) != 0,
+            fl_por: b & (1 << 7) != 0,
+            not_rdy: b & (1 << 6) != 0,
             fl_p_railp: b & (1 << 5) != 0,
             fl_p_railn: b & (1 << 4) != 0,
             fl_n_railp: b & (1 << 3) != 0,
             fl_n_railn: b & (1 << 2) != 0,
-            fl_ref_l1:  b & (1 << 1) != 0,
-            fl_ref_l0:  b & (1 << 0) != 0,
+            fl_ref_l1: b & (1 << 1) != 0,
+            fl_ref_l0: b & (1 << 0) != 0,
         }
     }
 }
@@ -476,22 +441,92 @@ pub mod regs {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use embedded_hal_mock::eh1::spi::{Mock, Transaction as T};
+    use core::convert::Infallible;
+    use embedded_hal::spi::{ErrorType, Operation, SpiDevice};
+    use heapless::Vec;
+
+    struct TestSpi<const N: usize> {
+        captured: Vec<u8, N>,
+        response: Vec<u8, N>,
+        rx_pos: usize,
+    }
+
+    impl<const N: usize> TestSpi<N> {
+        fn responding(data: &[u8]) -> Self {
+            let mut r = Vec::new();
+            for &b in data {
+                r.push(b).ok();
+            }
+            Self {
+                captured: Vec::new(),
+                response: r,
+                rx_pos: 0,
+            }
+        }
+        fn silent() -> Self {
+            Self::responding(&[])
+        }
+        fn captured(&self) -> &[u8] {
+            &self.captured
+        }
+    }
+
+    impl<const N: usize> ErrorType for TestSpi<N> {
+        type Error = Infallible;
+    }
+
+    impl<const N: usize> SpiDevice for TestSpi<N> {
+        fn transaction(&mut self, ops: &mut [Operation<'_, u8>]) -> Result<(), Infallible> {
+            for op in ops.iter_mut() {
+                match op {
+                    Operation::Write(buf) => {
+                        for &b in buf.iter() {
+                            self.captured.push(b).ok();
+                        }
+                    }
+                    Operation::TransferInPlace(buf) => {
+                        for b in buf.iter_mut() {
+                            self.captured.push(*b).ok();
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::Transfer(read, write) => {
+                        for &b in write.iter() {
+                            self.captured.push(b).ok();
+                        }
+                        for b in read.iter_mut() {
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::Read(buf) => {
+                        for b in buf.iter_mut() {
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::DelayNs(_) => {}
+                }
+            }
+            Ok(())
+        }
+    }
 
     #[test]
     fn reset_sends_reset_byte() {
-        let spi = Mock::new(&[T::write(vec![0x06])]);
-        let mut adc = Ads124s08::new(spi);
+        let mut spi = TestSpi::<4>::silent();
+        let mut adc = Ads124s08::new(&mut spi);
         adc.reset().unwrap();
-        adc.release().done();
+        assert_eq!(spi.captured(), &[0x06]);
     }
 
     #[test]
     fn start_sends_start_byte() {
-        let spi = Mock::new(&[T::write(vec![0x08])]);
-        let mut adc = Ads124s08::new(spi);
+        let mut spi = TestSpi::<4>::silent();
+        let mut adc = Ads124s08::new(&mut spi);
         adc.start().unwrap();
-        adc.release().done();
+        assert_eq!(spi.captured(), &[0x08]);
     }
 
     #[test]
@@ -501,34 +536,26 @@ mod tests {
         // pga    = (0b01 << 3) | 0 = 0x08   (bypass=false, G1=0)
         // drate  = (0 << 4) | 4 = 0x04       (Continuous=0, Sps20=4)
         // ref    = 0x00                        (External0)
-        let cfg = Config::default(); // Ain0+, Aincom-, G1, Sps20, External0
-        let spi = Mock::new(&[T::write(vec![0x42, 0x03, 0x0C, 0x08, 0x04, 0x00])]);
-        let mut adc = Ads124s08::new(spi);
+        let cfg = Config::default();
+        let mut spi = TestSpi::<16>::silent();
+        let mut adc = Ads124s08::new(&mut spi);
         adc.configure(&cfg).unwrap();
-        adc.release().done();
+        assert_eq!(spi.captured(), &[0x42, 0x03, 0x0C, 0x08, 0x04, 0x00]);
     }
 
     #[test]
     fn read_data_positive_value() {
-        // +100 = 0x000064
-        let spi = Mock::new(&[T::transfer_in_place(
-            vec![0x12, 0x00, 0x00, 0x00],
-            vec![0x00, 0x00, 0x00, 0x64],
-        )]);
-        let mut adc = Ads124s08::new(spi);
+        // +100 = 0x000064; RDATA clocks out [cmd, b1, b2, b3] with RX bytes in positions 1..3
+        let mut spi = TestSpi::<8>::responding(&[0x00, 0x00, 0x00, 0x64]);
+        let mut adc = Ads124s08::new(&mut spi);
         assert_eq!(adc.read_data().unwrap(), 100);
-        adc.release().done();
     }
 
     #[test]
     fn read_data_negative_sign_extends() {
         // -1 = 0xFFFFFF (24-bit) → sign-extended to -1i32
-        let spi = Mock::new(&[T::transfer_in_place(
-            vec![0x12, 0x00, 0x00, 0x00],
-            vec![0x00, 0xFF, 0xFF, 0xFF],
-        )]);
-        let mut adc = Ads124s08::new(spi);
+        let mut spi = TestSpi::<8>::responding(&[0x00, 0xFF, 0xFF, 0xFF]);
+        let mut adc = Ads124s08::new(&mut spi);
         assert_eq!(adc.read_data().unwrap(), -1);
-        adc.release().done();
     }
 }

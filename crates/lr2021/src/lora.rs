@@ -97,18 +97,19 @@ pub struct LoraModulationParams {
 impl LoraModulationParams {
     /// Modulation with default coderate (4/5) and LDRO based on SF/BW
     pub fn basic(sf: Sf, bw: LoraBw) -> Self {
-        let ldro_en = (sf==Sf::Sf12 && !matches!(bw,LoraBw::Bw1000|LoraBw::Bw500))
-                    || (sf==Sf::Sf11 && !matches!(bw,LoraBw::Bw1000|LoraBw::Bw500|LoraBw::Bw250) );
+        let ldro_en = (sf == Sf::Sf12 && !matches!(bw, LoraBw::Bw1000 | LoraBw::Bw500))
+            || (sf == Sf::Sf11 && !matches!(bw, LoraBw::Bw1000 | LoraBw::Bw500 | LoraBw::Bw250));
         Self {
-            sf, bw,
+            sf,
+            bw,
             cr: LoraCr::Cr1Ham45Si,
-            ldro: if ldro_en {Ldro::On} else {Ldro::Off},
+            ldro: if ldro_en { Ldro::On } else { Ldro::Off },
         }
     }
 
     /// Modulation with default coderate (4/5) and LDRO based on SF/BW
     pub fn new(sf: Sf, bw: LoraBw, cr: LoraCr, ldro: Ldro) -> Self {
-        Self {sf, bw, cr, ldro}
+        Self { sf, bw, cr, ldro }
     }
 }
 
@@ -132,17 +133,29 @@ impl LoraPacketParams {
     /// Default Packet parameters (Explicit header with CRC and standard direction)
     pub fn basic(payload_len: u8, modulation: &LoraModulationParams) -> Self {
         Self {
-            pbl_len: if modulation.sf < Sf::Sf7 {12} else {8},
+            pbl_len: if modulation.sf < Sf::Sf7 { 12 } else { 8 },
             payload_len,
             header_type: HeaderType::Explicit,
             crc_en: true,
-            invert_iq: false
+            invert_iq: false,
         }
     }
 
     /// Modulation with default coderate (4/5) and LDRO based on SF/BW
-    pub fn new(pbl_len: u16, payload_len: u8, header_type: HeaderType, crc_en: bool, invert_iq: bool) -> Self {
-        Self {pbl_len, payload_len, header_type, crc_en, invert_iq}
+    pub fn new(
+        pbl_len: u16,
+        payload_len: u8,
+        header_type: HeaderType,
+        crc_en: bool,
+        invert_iq: bool,
+    ) -> Self {
+        Self {
+            pbl_len,
+            payload_len,
+            header_type,
+            crc_en,
+            invert_iq,
+        }
     }
 }
 
@@ -153,7 +166,7 @@ pub struct LoraCadParams {
     /// Number of symbols (1 to 15)
     nb_symbols: u8,
     /// Configure CAD to detect only preamble rather than any LoRa symbols
-    pub preamble_only: bool ,
+    pub preamble_only: bool,
     /// Exit Mode: Idle, RX (low power detect on long preamble) or TX (for Listen-Before-Talk)
     pub exit_mode: ExitMode,
     /// timeout for the following RX or TX if exit mode is not CAD_ONLY
@@ -170,7 +183,7 @@ pub fn lora_cad_thr(sf: Sf, nb_symbols: u8) -> u8 {
         0 | 1 => 60,
         2 => 56,
         3 => 52,
-        _ => 51
+        _ => 51,
     };
     let offset_sf = match sf {
         Sf::Sf5 => 0,
@@ -186,58 +199,67 @@ pub fn lora_cad_thr(sf: Sf, nb_symbols: u8) -> u8 {
 }
 
 impl LoraCadParams {
-
     /// Create CAD parameter for a CAD only operation
     pub fn new_cad_only(sf: Sf, nb_symbols: u8, fast: bool) -> Self {
-        let nb_symbols = nb_symbols.clamp(1,15);
+        let nb_symbols = nb_symbols.clamp(1, 15);
         let thr = lora_cad_thr(sf, nb_symbols);
         LoraCadParams {
             nb_symbols,
             preamble_only: false,
             exit_mode: ExitMode::CadOnly,
             timeout: 0,
-            delta: if fast {8} else {0},
-            thr
+            delta: if fast { 8 } else { 0 },
+            thr,
         }
     }
 
     /// Create CAD parameter with automatic detection threshold
     pub fn new_auto(sf: Sf, nb_symbols: u8, exit_mode: ExitMode, timeout: u32, fast: bool) -> Self {
-        let nb_symbols = nb_symbols.clamp(1,15);
+        let nb_symbols = nb_symbols.clamp(1, 15);
         let thr = lora_cad_thr(sf, nb_symbols);
-        let delta = if fast {8} else {0};
-        let preamble_only = exit_mode==ExitMode::CadRx;
-        LoraCadParams {nb_symbols, preamble_only, exit_mode, timeout, thr, delta}
+        let delta = if fast { 8 } else { 0 };
+        let preamble_only = exit_mode == ExitMode::CadRx;
+        LoraCadParams {
+            nb_symbols,
+            preamble_only,
+            exit_mode,
+            timeout,
+            thr,
+            delta,
+        }
     }
 
     /// Create CAD parameter with manual detection threshold
     pub fn new(nb_symbols: u8, thr: u8, exit_mode: ExitMode, timeout: u32, delta: u8) -> Self {
-        let nb_symbols = nb_symbols.clamp(1,15);
-        let delta = delta&0xF;
-        let preamble_only = exit_mode==ExitMode::CadRx;
-        LoraCadParams {nb_symbols, preamble_only, exit_mode, timeout, thr, delta}
+        let nb_symbols = nb_symbols.clamp(1, 15);
+        let delta = delta & 0xF;
+        let preamble_only = exit_mode == ExitMode::CadRx;
+        LoraCadParams {
+            nb_symbols,
+            preamble_only,
+            exit_mode,
+            timeout,
+            thr,
+            delta,
+        }
     }
 }
 
 // Recommneded delay for ranging
 // One line per bandwidth: 1000, 812, 500, 406, 250, 203, 125
-const RANGING_DELAY : [u32; 56] = [
-    21711, 21729, 21733, 21715, 21669, 21577, 21391, 21016,
-    25547, 25596, 25599, 25652, 25683, 25765, 25918, 26283,
-    20616, 20607, 20567, 20480, 20307, 19959, 19258, 17860,
-    24460, 24548, 24547, 24624, 24936, 25264, 26084, 27689,
-    20149, 20141, 20100, 20013, 19837, 19486, 18787, 17386,
-    23975, 24087, 24089, 24191, 24356, 24806, 25560, 27153,
-    19688, 19649, 19560, 19387, 19043, 18350, 16967, 14191,
+const RANGING_DELAY: [u32; 56] = [
+    21711, 21729, 21733, 21715, 21669, 21577, 21391, 21016, 25547, 25596, 25599, 25652, 25683,
+    25765, 25918, 26283, 20616, 20607, 20567, 20480, 20307, 19959, 19258, 17860, 24460, 24548,
+    24547, 24624, 24936, 25264, 26084, 27689, 20149, 20141, 20100, 20013, 19837, 19486, 18787,
+    17386, 23975, 24087, 24089, 24191, 24356, 24806, 25560, 27153, 19688, 19649, 19560, 19387,
+    19043, 18350, 16967, 14191,
 ];
 
 #[derive(Debug, Clone, Copy)]
 pub struct SidedetCfg(u8);
 impl SidedetCfg {
-    pub fn new(sf: Sf, ldro: Ldro, inv: bool) -> Self{
-        let b = ((sf as u8) << 4) |
-            (ldro as u8) << 2 |
-            if inv {1} else {0};
+    pub fn new(sf: Sf, ldro: Ldro, inv: bool) -> Self {
+        let b = ((sf as u8) << 4) | (ldro as u8) << 2 | if inv { 1 } else { 0 };
         Self(b)
     }
 
@@ -251,7 +273,7 @@ impl SidedetCfg {
 /// LoRa Blanking configuration
 pub struct BlankingCfg {
     /// Threshold on SNR margin (0.5dB) to enable symbol domain blanking (0-15)
-    pub snr_thr     : u8,
+    pub snr_thr: u8,
     /// Gain (0-3) to adapt threshold based on average SNR
     pub thr_gain: u8,
     /// Symbol domain blanking coefficient (0 to 3, with 0 being hard-blanking)
@@ -259,18 +281,17 @@ pub struct BlankingCfg {
     /// Threshold on RSSI (0.5dB) for time domain blanking (0-15)
     pub rssi_thr: u8,
     /// Enable Time domain blanking during detection
-    pub detect  : bool,
+    pub detect: bool,
 }
 
 impl BlankingCfg {
-
     /// Blanking disabled
     pub fn off() -> Self {
         Self {
             thr_gain: 0,
-            snr_thr : 0,
+            snr_thr: 0,
             symb_gain: 0,
-            detect  : false,
+            detect: false,
             rssi_thr: 0,
         }
     }
@@ -279,9 +300,9 @@ impl BlankingCfg {
     pub fn symbol() -> Self {
         Self {
             thr_gain: 2,
-            snr_thr : 8,
+            snr_thr: 8,
             symb_gain: 2,
-            detect  : false,
+            detect: false,
             rssi_thr: 0,
         }
     }
@@ -290,9 +311,9 @@ impl BlankingCfg {
     pub fn td_symb() -> Self {
         Self {
             thr_gain: 2,
-            snr_thr : 8,
+            snr_thr: 8,
             symb_gain: 2,
-            detect  : false,
+            detect: false,
             rssi_thr: 7,
         }
     }
@@ -301,9 +322,9 @@ impl BlankingCfg {
     pub fn full() -> Self {
         Self {
             thr_gain: 2,
-            snr_thr : 8,
+            snr_thr: 8,
             symb_gain: 2,
-            detect  : true,
+            detect: true,
             rssi_thr: 7,
         }
     }
@@ -319,17 +340,24 @@ pub struct RangingFei {
     pub fei2: i32,
 }
 
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 /// Define duration of the TimingSync pulse of the responder
 pub enum TimingSyncPulseWidth {
-    W1 = 0, W5 = 1, W52 = 2, W520 = 3, W5200 = 4, W52k = 5, W260k = 6, W1024k = 7
+    W1 = 0,
+    W5 = 1,
+    W52 = 2,
+    W520 = 3,
+    W5200 = 4,
+    W52k = 5,
+    W260k = 6,
+    W1024k = 7,
 }
 
 #[derive(Debug, Clone, Copy, Default)]
 /// Define Frequency range toelrated by detector
-pub enum FreqRange {#[default]
+pub enum FreqRange {
+    #[default]
     /// +/- Bandwidth/4
     Narrow = 0,
     /// +/- Bandwidth/3
@@ -338,30 +366,52 @@ pub enum FreqRange {#[default]
     Wide = 2,
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set LoRa Modulation parameters
-    pub async fn set_lora_modulation(&mut self, params: &LoraModulationParams) -> Result<(), Lr2021Error> {
-        let req = set_lora_modulation_params_cmd(params.sf, params.bw, params.cr, params.ldro, LoraFilter::Auto);
+    pub async fn set_lora_modulation(
+        &mut self,
+        params: &LoraModulationParams,
+    ) -> Result<(), Lr2021Error> {
+        let req = set_lora_modulation_params_cmd(
+            params.sf,
+            params.bw,
+            params.cr,
+            params.ldro,
+            LoraFilter::Auto,
+        );
         self.cmd_wr(&req).await
     }
 
     /// Set LoRa Modulation parameters for ranging operation
-    pub async fn set_ranging_modulation(&mut self, params: &LoraModulationParams, is_initiator: bool) -> Result<(), Lr2021Error> {
-        let filter = match (params.bw.is_fractional(),is_initiator) {
+    pub async fn set_ranging_modulation(
+        &mut self,
+        params: &LoraModulationParams,
+        is_initiator: bool,
+    ) -> Result<(), Lr2021Error> {
+        let filter = match (params.bw.is_fractional(), is_initiator) {
             (true, true) => LoraFilter::Dcc,
             (true, false) => LoraFilter::DccF,
             _ => LoraFilter::Auto,
         };
-        let req = set_lora_modulation_params_cmd(params.sf, params.bw, params.cr, params.ldro, filter);
+        let req =
+            set_lora_modulation_params_cmd(params.sf, params.bw, params.cr, params.ldro, filter);
         self.cmd_wr(&req).await
     }
 
     /// Set LoRa Packet parameters
     pub async fn set_lora_packet(&mut self, params: &LoraPacketParams) -> Result<(), Lr2021Error> {
-        let req = set_lora_packet_params_cmd(params.pbl_len, params.payload_len, params.header_type, params.crc_en, params.invert_iq);
+        let req = set_lora_packet_params_cmd(
+            params.pbl_len,
+            params.payload_len,
+            params.header_type,
+            params.crc_en,
+            params.invert_iq,
+        );
         self.cmd_wr(&req).await
     }
 
@@ -374,13 +424,17 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Set LoRa Syncword, using 2B notation (2 values on 5b signed each)
     /// Public network is (6,8) and private network is (2,4)
     pub async fn set_lora_syncword_ext(&mut self, s1: i8, s2: i8) -> Result<(), Lr2021Error> {
-        let req = set_lora_syncword_extended_cmd((s1&0x1F) as u8, (s2&0x1F) as u8);
+        let req = set_lora_syncword_extended_cmd((s1 & 0x1F) as u8, (s2 & 0x1F) as u8);
         self.cmd_wr(&req).await
     }
 
     /// Set synchronisation timeout
     /// Timeout is given in number of symbol: either the direct value or with mantissa/exponent (like SX126x)
-    pub async fn set_lora_synch_timeout(&mut self, timeout: u8, format: TimeoutFormat) -> Result<(), Lr2021Error> {
+    pub async fn set_lora_synch_timeout(
+        &mut self,
+        timeout: u8,
+        format: TimeoutFormat,
+    ) -> Result<(), Lr2021Error> {
         let req = set_lora_synch_timeout_cmd(timeout, format);
         self.cmd_wr(&req).await
     }
@@ -388,7 +442,12 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Set address for address filtering
     /// Length is the address length in number of byte 0 (no address filtering, default) up to 8
     /// Pos is the first byte in the payload the address appears
-    pub async fn set_lora_address(&mut self, len: AddrLen, pos: u8, addr: u64) -> Result<(), Lr2021Error> {
+    pub async fn set_lora_address(
+        &mut self,
+        len: AddrLen,
+        pos: u8,
+        addr: u64,
+    ) -> Result<(), Lr2021Error> {
         let req = set_lora_address_cmd(len, pos, addr);
         let len = 2 + (len as usize);
         self.cmd_wr(&req[..len]).await
@@ -412,7 +471,14 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
 
     /// Set LoRa Channel Activity Detection parameters
     pub async fn set_lora_cad_params(&mut self, params: &LoraCadParams) -> Result<(), Lr2021Error> {
-        let req = set_lora_cad_params_cmd(params.nb_symbols, params.preamble_only, params.delta, params.exit_mode, params.timeout, params.thr);
+        let req = set_lora_cad_params_cmd(
+            params.nb_symbols,
+            params.preamble_only,
+            params.delta,
+            params.exit_mode,
+            params.timeout,
+            params.thr,
+        );
         self.cmd_wr(&req).await
     }
 
@@ -426,22 +492,32 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// When enabled, use `set_lora_syncword_ext` to configure syncword with only even value in the range 0..30
     /// Must be called after each SetLoraModulation
     /// The retention enable allows to define a register slot to save this compatibility mode in retention
-    pub async fn comp_sx127x_sf6_sw(&mut self, en: bool, ret_en: Option<u8>) -> Result<(), Lr2021Error> {
-        let value = if en {2} else {0};
+    pub async fn comp_sx127x_sf6_sw(
+        &mut self,
+        en: bool,
+        ret_en: Option<u8>,
+    ) -> Result<(), Lr2021Error> {
+        let value = if en { 2 } else { 0 };
         self.wr_field(ADDR_LORA_PARAM, value, 18, 2).await?;
         if let Some(slot) = ret_en {
-            self.add_register_to_retention(slot,ADDR_LORA_PARAM).await?;
+            self.add_register_to_retention(slot, ADDR_LORA_PARAM)
+                .await?;
         }
         Ok(())
     }
 
     /// Enable compatibility with SX127x for frequency hopping communication
     /// The retention enable allows to define a register slot to save this compatibility mode in retention
-    pub async fn comp_sx127x_hopping(&mut self, en: bool, ret_en: Option<u8>) -> Result<(), Lr2021Error> {
-        let value = if en {1} else {0};
+    pub async fn comp_sx127x_hopping(
+        &mut self,
+        en: bool,
+        ret_en: Option<u8>,
+    ) -> Result<(), Lr2021Error> {
+        let value = if en { 1 } else { 0 };
         self.wr_field(ADDR_LORA_TX_CFG1, value, 18, 1).await?;
         if let Some(slot) = ret_en {
-            self.add_register_to_retention(slot,ADDR_LORA_TX_CFG1).await?;
+            self.add_register_to_retention(slot, ADDR_LORA_TX_CFG1)
+                .await?;
         }
         Ok(())
     }
@@ -452,7 +528,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// If cfg is an empty slice, this disabled all side-detector
     pub async fn set_lora_sidedet_cfg(&mut self, cfg: &[SidedetCfg]) -> Result<(), Lr2021Error> {
         let req = [
-            0x02, 0x24,
+            0x02,
+            0x24,
             cfg.get(0).map(|c| c.to_byte()).unwrap_or(0),
             cfg.get(1).map(|c| c.to_byte()).unwrap_or(0),
             cfg.get(2).map(|c| c.to_byte()).unwrap_or(0),
@@ -465,7 +542,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Configure Side-Detector Syncword using basic syncword format
     pub async fn set_lora_sidedet_syncword(&mut self, sw: &[u8]) -> Result<(), Lr2021Error> {
         let req = [
-            0x02, 0x25,
+            0x02,
+            0x25,
             sw.get(0).copied().unwrap_or(0x24),
             sw.get(1).copied().unwrap_or(0x24),
             sw.get(2).copied().unwrap_or(0x24),
@@ -482,7 +560,13 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
 
     /// Long preamble can be modulated in phase in order to provide information about how many symbols are left
     /// This allows a receiver to go back to sleep if beginning of the frame starts in a long time
-    pub async fn set_lora_preamble_modulation(&mut self, en: bool, dram_ret: u8, wakeup_time: u16, min_sleep_time: u32) -> Result<(), Lr2021Error> {
+    pub async fn set_lora_preamble_modulation(
+        &mut self,
+        en: bool,
+        dram_ret: u8,
+        wakeup_time: u16,
+        min_sleep_time: u32,
+    ) -> Result<(), Lr2021Error> {
         let req = config_lora_preamble_modulation_cmd(en, dram_ret, wakeup_time, min_sleep_time);
         self.cmd_wr(&req).await
     }
@@ -490,26 +574,40 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Configure blanking (algorithm to reduce impact of interferers)
     /// Works best when long interleaving is enabled (i.e. any CR > 4)
     pub async fn set_lora_blanking(&mut self, cfg: BlankingCfg) -> Result<(), Lr2021Error> {
-        let req = set_lora_blanking_cmd(cfg.thr_gain, cfg.snr_thr, cfg.symb_gain, cfg.detect, cfg.rssi_thr);
+        let req = set_lora_blanking_cmd(
+            cfg.thr_gain,
+            cfg.snr_thr,
+            cfg.symb_gain,
+            cfg.detect,
+            cfg.rssi_thr,
+        );
         self.cmd_wr(&req).await
     }
 
     /// Configure intra-packet frequency hopping
     /// Provide an empty slice of hops to disable hopping
     /// Max number of hops if 40
-    pub async fn set_lora_hopping(&mut self, period: u16, freq_hops: &[u32]) -> Result<(), Lr2021Error> {
+    pub async fn set_lora_hopping(
+        &mut self,
+        period: u16,
+        freq_hops: &[u32],
+    ) -> Result<(), Lr2021Error> {
         let buffer = self.buffer.as_mut();
         buffer[0] = 0x02;
         buffer[1] = 0x2C;
-        buffer[2] = if freq_hops.is_empty() {0} else {0x40 | ((period>>8) as u8 & 0x1F)};
+        buffer[2] = if freq_hops.is_empty() {
+            0
+        } else {
+            0x40 | ((period >> 8) as u8 & 0x1F)
+        };
         buffer[3] = (period & 0xFF) as u8;
         for (i, f) in freq_hops.iter().enumerate() {
-            buffer[4+4*i] = ((f >> 24) & 0xFF) as u8;
-            buffer[5+4*i] = ((f >> 16) & 0xFF) as u8;
-            buffer[6+4*i] = ((f >>  8) & 0xFF) as u8;
-            buffer[7+4*i] = ( f        & 0xFF) as u8;
+            buffer[4 + 4 * i] = ((f >> 24) & 0xFF) as u8;
+            buffer[5 + 4 * i] = ((f >> 16) & 0xFF) as u8;
+            buffer[6 + 4 * i] = ((f >> 8) & 0xFF) as u8;
+            buffer[7 + 4 * i] = (f & 0xFF) as u8;
         }
-        let len = 3 + 4*freq_hops.len();
+        let len = 3 + 4 * freq_hops.len();
         self.cmd_buf_wr(len).await
     }
 
@@ -523,22 +621,26 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Set the device address for ranging operation
     /// The device will answer to ranging request only if the request address matches the device address
     /// The length allows to define how many bytes from the address are checked (starting from LSB)
-    pub async fn set_ranging_dev_addr(&mut self, addr: u32, length: Option<CheckLength>) -> Result<(), Lr2021Error> {
-         let req = set_ranging_addr_cmd(addr, length.unwrap_or(CheckLength::Addr32b));
+    pub async fn set_ranging_dev_addr(
+        &mut self,
+        addr: u32,
+        length: Option<CheckLength>,
+    ) -> Result<(), Lr2021Error> {
+        let req = set_ranging_addr_cmd(addr, length.unwrap_or(CheckLength::Addr32b));
         self.cmd_wr(&req).await
-   }
+    }
 
     /// Set the request address for ranging operation
     pub async fn set_ranging_req_addr(&mut self, addr: u32) -> Result<(), Lr2021Error> {
-         let req = set_ranging_req_addr_cmd(addr);
+        let req = set_ranging_req_addr_cmd(addr);
         self.cmd_wr(&req).await
     }
 
     /// Set the ranging calibration value
     pub async fn set_ranging_txrx_delay(&mut self, delay: u32) -> Result<(), Lr2021Error> {
-         let req = set_ranging_tx_rx_delay_cmd(delay);
+        let req = set_ranging_tx_rx_delay_cmd(delay);
         self.cmd_wr(&req).await
-   }
+    }
 
     /// Get the base delay for ranging depdending on bandwidth and SF
     /// Delay was calibrated only for bandwidth 125kHz and higher.
@@ -547,32 +649,40 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// but might vary with bandwidth.
     pub fn get_ranging_base_delay(&self, modulation: &LoraModulationParams) -> u32 {
         let offset = match modulation.bw {
-            LoraBw::Bw1000 =>  0,
-            LoraBw::Bw812  =>  8,
-            LoraBw::Bw500  => 16,
-            LoraBw::Bw406  => 24,
-            LoraBw::Bw250  => 32,
-            LoraBw::Bw203  => 40,
-            LoraBw::Bw125  => 48,
-            _              => 56
+            LoraBw::Bw1000 => 0,
+            LoraBw::Bw812 => 8,
+            LoraBw::Bw500 => 16,
+            LoraBw::Bw406 => 24,
+            LoraBw::Bw250 => 32,
+            LoraBw::Bw203 => 40,
+            LoraBw::Bw125 => 48,
+            _ => 56,
         };
         let idx = offset + (modulation.sf as usize - 5);
-        RANGING_DELAY.get(idx).copied().unwrap_or(18000 - (5600 >> (12 - modulation.sf as u32)))
+        RANGING_DELAY
+            .get(idx)
+            .copied()
+            .unwrap_or(18000 - (5600 >> (12 - modulation.sf as u32)))
     }
 
     /// Set the ranging parameters: Extended/Spy and number of symbols
     /// Extended mode initiate a second exchange with an inverted direction to improve accuracy and provide some relative speed indication
     /// Spy mode allows to estimate distance between two device while they are performing a ranging exchange.
     /// Number of symbols should typically be between 8 to 16 symbols, with 12 being close to optimal performances
-    pub async fn set_ranging_params(&mut self, extended: bool, spy_mode: bool, nb_symbols: u8) -> Result<(), Lr2021Error> {
-         let req = set_ranging_params_cmd(extended, spy_mode, nb_symbols);
+    pub async fn set_ranging_params(
+        &mut self,
+        extended: bool,
+        spy_mode: bool,
+        nb_symbols: u8,
+    ) -> Result<(), Lr2021Error> {
+        let req = set_ranging_params_cmd(extended, spy_mode, nb_symbols);
         self.cmd_wr(&req).await?;
         // Fix a bad default setting
         if extended {
             self.wr_field(ADDR_LORA_RANGING_EXTRA, 0, 24, 3).await?;
         }
         Ok(())
-   }
+    }
 
     /// Return the result of last ranging exchange (round-trip time of flight and RSSI)
     /// The distance is provided
@@ -614,23 +724,30 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     pub async fn get_ranging_rssi_offset(&mut self) -> Result<i16, Lr2021Error> {
         let gmax = (self.rd_reg(0xF301A4).await? & 0x3FF) as i16; // u10.2b
         let pwr_offset = (self.rd_reg(0xF30128).await? >> 6) & 0x3F;
-        let pwr_offset = pwr_offset as i16 - if (pwr_offset&0x20) !=0 {64} else {0}; // s6.1b
-        let offset = 104 + ((gmax + 2*pwr_offset + 2) >> 2);
+        let pwr_offset = pwr_offset as i16 - if (pwr_offset & 0x20) != 0 { 64 } else { 0 }; // s6.1b
+        let offset = 104 + ((gmax + 2 * pwr_offset + 2) >> 2);
         Ok(-offset)
     }
 
     /// Set Lora in Timing Synchronisation mode
     /// The initiator sends a special frame when the dio is asserted
     /// The responder is in reception mode and will assert the DIO a known delay after reception of the TimingSync packet
-    pub async fn set_lora_timing_sync(&mut self, mode: TimingSyncMode, dio_num: DioNum) -> Result<(), Lr2021Error> {
+    pub async fn set_lora_timing_sync(
+        &mut self,
+        mode: TimingSyncMode,
+        dio_num: DioNum,
+    ) -> Result<(), Lr2021Error> {
         let req = set_lora_tx_sync_cmd(mode, dio_num);
         self.cmd_wr(&req).await
     }
 
     /// Configure the LoRa TimingSync Pulse for the initiator (delay and width)
-    pub async fn set_lora_timing_sync_pulse(&mut self, delay: u32, width: TimingSyncPulseWidth) -> Result<(), Lr2021Error> {
+    pub async fn set_lora_timing_sync_pulse(
+        &mut self,
+        delay: u32,
+        width: TimingSyncPulseWidth,
+    ) -> Result<(), Lr2021Error> {
         let value = ((width as u32) << 29) | (delay & 0x7FF_FFFF) | 0x0800_0000;
         self.wr_reg(ADDR_LORA_TIMING_SYNC, value).await
     }
-
 }

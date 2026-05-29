@@ -18,7 +18,7 @@ on:
 
 jobs:
   kibot:
-    name: KiBot — ${{ matrix.name }}
+    name: KiBot - ${{ matrix.name }}
     runs-on: ubuntu-latest
 
     strategy:
@@ -26,29 +26,29 @@ jobs:
       matrix:
         include:
           - name: valve-driver
-            dir:  valve-driver-v1
+            dir:  ground-station-valve-driver-1A
             sch:  valve-driver.kicad_sch
             pcb:  valve-driver.kicad_pcb
 
-          - name: thermocouple
-            dir:  ground-station-thermocouples-v2
+          - name: thermocouple-2A
+            dir:  ground-station-thermocouples-2A
             sch:  thermocouple.kicad_sch
             pcb:  thermocouple.kicad_pcb
 
           - name: load-cell
-            dir:  ground-station-loadcells-v1
+            dir:  ground-station-loadcells-1A
             sch:  load-cell.kicad_sch
             pcb:  load-cell.kicad_pcb
 
-          - name: pressure
-            dir:  ground-station-pressure-transducers-v1
+          - name: pressure-1B
+            dir:  ground-station-pressure-transducers-1B
             sch:  pressure.kicad_sch
             pcb:  pressure.kicad_pcb
 
           - name: gps
-            dir:  flight-computer-gps-v1
-            sch:  flight-computer-gps-v1.kicad_sch
-            pcb:  flight-computer-gps-v1.kicad_pcb
+            dir:  flight-computer-gps-1A
+            sch:  flight-computer-gps-1A.kicad_sch
+            pcb:  flight-computer-gps-1A.kicad_pcb
 
     steps:
       - uses: actions/checkout@v4

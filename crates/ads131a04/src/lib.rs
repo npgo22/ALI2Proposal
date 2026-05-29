@@ -1,42 +1,5 @@
-//! Driver for the ADS131A04 4-channel, 24-bit, simultaneous-sampling delta-sigma ADC.
-//!
-//! Datasheet: <https://www.ti.com/lit/ds/symlink/ads131a04.pdf> (Rev. E, SBAS590E)
-//!
-//! # SPI protocol
-//!
-//! CPOL=0, CPHA=1 (Mode 1). Commands are 16-bit words packed into the two MSBs of each
-//! 24-bit device word (M1 pin tied to GND → 24-bit word length). The LSByte is zero padding.
-//!
-//! Every SPI transaction is one complete data frame under a single CS assertion. The frame
-//! width depends on the FIXED bit in D_SYS_CFG. This driver sets FIXED=1 (6-word fixed frame):
-//!
-//! ```text
-//! TX: [command (3 B)] [zero (3 B)] [zero (3 B)] [zero (3 B)] [zero (3 B)] [zero (3 B)]
-//! RX: [status  (3 B)] [CH1   (3 B)] [CH2  (3 B)] [CH3  (3 B)] [CH4  (3 B)] [CRC  (3 B)]
-//! ```
-//!
-//! CRC is disabled by default; the last word is ignored.
-//!
-//! # Startup sequence
-//!
-//! After power-on the device is in a locked state (READY response = 0xFFdd). Call
-//! [`reset`](Ads131a04::reset), which issues RESET → NULL → UNLOCK before any register writes.
-//!
-//! # Quick start
-//!
-//! ```no_run
-//! # use embedded_hal_mock::eh1::spi::{Mock as SpiMock, Transaction};
-//! # let spi = SpiMock::new(&[]);
-//! use ads131a04::{Ads131a04, Config, Gain, Osr};
-//!
-//! let mut adc = Ads131a04::new(spi);
-//! adc.reset().unwrap();
-//! adc.configure(Config::default()).unwrap();
-//! let samples = adc.read_all().unwrap();
-//! // samples.ch[0..4] are i32 values, full-scale ±(V_REF / gain)
-//! ```
-
-#![cfg_attr(not(test), no_std)]
+#![doc = include_str!("../README.md")]
+#![no_std]
 #![deny(unsafe_code)]
 
 use embedded_hal::spi::SpiDevice;
@@ -54,21 +17,21 @@ pub use embedded_hal::spi::MODE_1 as MODE;
 
 mod reg {
     // Read-only status / ID registers
-    pub const ID_MSB:    u8 = 0x00;
-    pub const ID_LSB:    u8 = 0x01;
-    pub const STAT_1:    u8 = 0x02;
-    pub const STAT_P:    u8 = 0x03;
-    pub const STAT_N:    u8 = 0x04;
-    pub const STAT_S:    u8 = 0x05;
+    pub const ID_MSB: u8 = 0x00;
+    pub const ID_LSB: u8 = 0x01;
+    pub const STAT_1: u8 = 0x02;
+    pub const STAT_P: u8 = 0x03;
+    pub const STAT_N: u8 = 0x04;
+    pub const STAT_S: u8 = 0x05;
     pub const ERROR_CNT: u8 = 0x06;
-    pub const STAT_M2:   u8 = 0x07;
+    pub const STAT_M2: u8 = 0x07;
 
     // Read/write configuration registers
     pub const A_SYS_CFG: u8 = 0x0B;
     pub const D_SYS_CFG: u8 = 0x0C;
-    pub const CLK1:      u8 = 0x0D;
-    pub const CLK2:      u8 = 0x0E;
-    pub const ADC_ENA:   u8 = 0x0F;
+    pub const CLK1: u8 = 0x0D;
+    pub const CLK2: u8 = 0x0E;
+    pub const ADC_ENA: u8 = 0x0F;
 
     // Per-channel gain configuration (ADCx, §9.6.2, Table 33)
     pub const ADC1: u8 = 0x11;
@@ -88,12 +51,12 @@ mod reg {
 
 #[allow(dead_code)]
 mod cmd {
-    pub const NULL:    [u8; 3] = [0x00, 0x00, 0x00];
-    pub const RESET:   [u8; 3] = [0x00, 0x11, 0x00];
+    pub const NULL: [u8; 3] = [0x00, 0x00, 0x00];
+    pub const RESET: [u8; 3] = [0x00, 0x11, 0x00];
     pub const STANDBY: [u8; 3] = [0x00, 0x22, 0x00];
-    pub const WAKEUP:  [u8; 3] = [0x00, 0x33, 0x00];
-    pub const LOCK:    [u8; 3] = [0x05, 0x55, 0x00];
-    pub const UNLOCK:  [u8; 3] = [0x06, 0x55, 0x00];
+    pub const WAKEUP: [u8; 3] = [0x00, 0x33, 0x00];
+    pub const LOCK: [u8; 3] = [0x05, 0x55, 0x00];
+    pub const UNLOCK: [u8; 3] = [0x06, 0x55, 0x00];
 
     /// RREG command word for a single register at `addr`.
     pub fn rreg(addr: u8) -> [u8; 3] {
@@ -110,21 +73,21 @@ mod cmd {
 // Configuration types
 // ---------------------------------------------------------------------------
 
-/// Digital gain applied per ADC channel (ADCx register bits [2:0], Table 33).
+/// Digital gain applied per ADC channel (ADCx register bits \[2:0\], Table 33).
 ///
 /// Values 0b101–0b111 are reserved; maximum is G16.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum Gain {
     #[default]
-    G1  = 0b000,
-    G2  = 0b001,
-    G4  = 0b010,
-    G8  = 0b011,
+    G1 = 0b000,
+    G2 = 0b001,
+    G4 = 0b010,
+    G8 = 0b011,
     G16 = 0b100,
 }
 
-/// Oversampling ratio (CLK2 register OSR[3:0] field, Table 29 / Table 30).
+/// Oversampling ratio (CLK2 register OSR\[3:0\] field, Table 29 / Table 30).
 ///
 /// Actual data rate = f_MOD / OSR. f_MOD is determined by the external clock and
 /// the CLK1/CLK2 divider settings; the driver preserves the reset-default dividers
@@ -136,21 +99,21 @@ pub enum Osr {
     Osr4096 = 0b0000,
     Osr2048 = 0b0001,
     Osr1024 = 0b0010,
-    Osr800  = 0b0011,
-    Osr768  = 0b0100,
-    Osr512  = 0b0101,
+    Osr800 = 0b0011,
+    Osr768 = 0b0100,
+    Osr512 = 0b0101,
     /// Reset default (f_DATA = f_MOD / 400).
     #[default]
-    Osr400  = 0b0110,
-    Osr384  = 0b0111,
-    Osr256  = 0b1000,
-    Osr200  = 0b1001,
-    Osr192  = 0b1010,
-    Osr128  = 0b1011,
-    Osr96   = 0b1100,
-    Osr64   = 0b1101,
-    Osr48   = 0b1110,
-    Osr32   = 0b1111,
+    Osr400 = 0b0110,
+    Osr384 = 0b0111,
+    Osr256 = 0b1000,
+    Osr200 = 0b1001,
+    Osr192 = 0b1010,
+    Osr128 = 0b1011,
+    Osr96 = 0b1100,
+    Osr64 = 0b1101,
+    Osr48 = 0b1110,
+    Osr32 = 0b1111,
 }
 
 /// Per-channel configuration.
@@ -249,7 +212,7 @@ impl<SPI: SpiDevice> Ads131a04<SPI> {
         // This keeps: WDT_EN=0, CRC_MODE=0, DNDLY=11, HZDLY=11, CRC_EN=0.
         self.write_reg(reg::D_SYS_CFG, 0x3E)?;
 
-        // CLK2: preserve default ICLK_DIV=100 (bits 7:5 = 0x80) and set OSR[3:0].
+        // CLK2: preserve default ICLK_DIV=100 (bits 7:5 = 0x80) and set OSR\[3:0\].
         self.write_reg(reg::CLK2, 0x80 | (cfg.osr as u8))?;
 
         // ADC_ENA: only 0x00 (all off) or 0x0F (all on) are valid per Table 31.
@@ -281,7 +244,9 @@ impl<SPI: SpiDevice> Ads131a04<SPI> {
         let ch3 = sign_extend_24(u24_from_bytes(&frame[9..12]));
         let ch4 = sign_extend_24(u24_from_bytes(&frame[12..15]));
 
-        Ok(Sample { ch: [ch1, ch2, ch3, ch4] })
+        Ok(Sample {
+            ch: [ch1, ch2, ch3, ch4],
+        })
     }
 
     // -----------------------------------------------------------------------
@@ -344,65 +309,130 @@ pub mod regs {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use embedded_hal_mock::eh1::spi::{Mock, Transaction as T};
+    use core::convert::Infallible;
+    use embedded_hal::spi::{ErrorType, Operation, SpiDevice};
+    use heapless::Vec;
+
+    /// Minimal no_std SPI spy.  Pre-loads RX bytes; captures all TX bytes for assertions.
+    /// Works on both host (x86) and embedded target.
+    struct TestSpi<const N: usize> {
+        captured: Vec<u8, N>,
+        response: Vec<u8, N>,
+        rx_pos: usize,
+    }
+
+    impl<const N: usize> TestSpi<N> {
+        fn responding(data: &[u8]) -> Self {
+            let mut response = Vec::new();
+            for &b in data {
+                response.push(b).unwrap();
+            }
+            Self {
+                captured: Vec::new(),
+                response,
+                rx_pos: 0,
+            }
+        }
+
+        fn silent() -> Self {
+            Self::responding(&[])
+        }
+        fn captured(&self) -> &[u8] {
+            &self.captured
+        }
+    }
+
+    impl<const N: usize> ErrorType for TestSpi<N> {
+        type Error = Infallible;
+    }
+
+    impl<const N: usize> SpiDevice for TestSpi<N> {
+        fn transaction(&mut self, ops: &mut [Operation<'_, u8>]) -> Result<(), Infallible> {
+            for op in ops.iter_mut() {
+                match op {
+                    Operation::Write(buf) => {
+                        for &b in *buf {
+                            self.captured.push(b).unwrap();
+                        }
+                    }
+                    Operation::TransferInPlace(buf) => {
+                        for b in buf.iter_mut() {
+                            self.captured.push(*b).unwrap();
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::Transfer(read, write) => {
+                        for &b in *write {
+                            self.captured.push(b).unwrap();
+                        }
+                        for (i, r) in read.iter_mut().enumerate() {
+                            let _ = i;
+                            *r = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::Read(buf) => {
+                        for r in buf.iter_mut() {
+                            *r = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::DelayNs(_) => {}
+                }
+            }
+            Ok(())
+        }
+    }
 
     #[test]
     fn reset_issues_reset_null_unlock() {
-        let spi = Mock::new(&[
-            T::transfer_in_place(vec![0x00, 0x11, 0x00], vec![0xFF, 0xDD, 0x00]),
-            T::transfer_in_place(vec![0x00, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x06, 0x55, 0x00], vec![0x02, 0x55, 0x00]),
-        ]);
-        let mut adc = Ads131a04::new(spi);
-        adc.reset().unwrap();
-        adc.release().done();
+        // RESET=[0x00,0x11,0x00]  NULL=[0x00,0x00,0x00]  UNLOCK=[0x06,0x55,0x00]
+        let mut spi = TestSpi::<9>::silent();
+        Ads131a04::new(&mut spi).reset().unwrap();
+        assert_eq!(
+            spi.captured(),
+            &[0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x06, 0x55, 0x00]
+        );
     }
 
     #[test]
     fn configure_writes_correct_registers() {
-        let cfg = Config { osr: Osr::Osr400, channels: [ChannelConfig { gain: Gain::G1 }; 4] };
-        // D_SYS_CFG: wreg(0x0C, 0x3E)
-        // CLK2:      wreg(0x0E, 0x80 | 6)
-        // ADC_ENA:   wreg(0x0F, 0x0F)
-        // ADC1..4:   wreg(0x11..0x14, 0)
-        let spi = Mock::new(&[
-            T::transfer_in_place(vec![0x4C, 0x3E, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x4E, 0x86, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x4F, 0x0F, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x51, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x52, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x53, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
-            T::transfer_in_place(vec![0x54, 0x00, 0x00], vec![0x00, 0x00, 0x00]),
-        ]);
-        let mut adc = Ads131a04::new(spi);
-        adc.configure(cfg).unwrap();
-        adc.release().done();
+        // D_SYS_CFG wreg(0x0C,0x3E), CLK2 wreg(0x0E,0x86), ADC_ENA wreg(0x0F,0x0F),
+        // ADC1-4 wreg(0x11-0x14, 0x00)
+        let expected: &[u8] = &[
+            0x4C, 0x3E, 0x00, 0x4E, 0x86, 0x00, 0x4F, 0x0F, 0x00, 0x51, 0x00, 0x00, 0x52, 0x00,
+            0x00, 0x53, 0x00, 0x00, 0x54, 0x00, 0x00,
+        ];
+        let cfg = Config {
+            osr: Osr::Osr400,
+            channels: [ChannelConfig { gain: Gain::G1 }; 4],
+        };
+        let mut spi = TestSpi::<21>::silent();
+        Ads131a04::new(&mut spi).configure(cfg).unwrap();
+        assert_eq!(spi.captured(), expected);
     }
 
     #[test]
     fn read_all_parses_four_channels_correctly() {
-        // RX frame: [status(3)] [ch1=0x7FFFFF] [ch2=0x800000] [ch3=0x000001] [ch4=0xFFFFFE] [crc(3)]
-        let mut rx = vec![0u8; 18];
-        rx[3..6].copy_from_slice(&[0x7F, 0xFF, 0xFF]);  // ch1 = +8388607
-        rx[6..9].copy_from_slice(&[0x80, 0x00, 0x00]);  // ch2 = -8388608
-        rx[9..12].copy_from_slice(&[0x00, 0x00, 0x01]); // ch3 = +1
-        rx[12..15].copy_from_slice(&[0xFF, 0xFF, 0xFE]); // ch4 = -2
-        let spi = Mock::new(&[T::transfer_in_place(vec![0u8; 18], rx)]);
-        let mut adc = Ads131a04::new(spi);
-        let s = adc.read_all().unwrap();
-        assert_eq!(s.ch[0],  8_388_607);
+        // RX: [status(3)] [ch1=0x7FFFFF] [ch2=0x800000] [ch3=0x000001] [ch4=0xFFFFFE] [crc(3)]
+        let mut rx = [0u8; 18];
+        rx[3..6].copy_from_slice(&[0x7F, 0xFF, 0xFF]);
+        rx[6..9].copy_from_slice(&[0x80, 0x00, 0x00]);
+        rx[9..12].copy_from_slice(&[0x00, 0x00, 0x01]);
+        rx[12..15].copy_from_slice(&[0xFF, 0xFF, 0xFE]);
+        let mut spi = TestSpi::<18>::responding(&rx);
+        let s = Ads131a04::new(&mut spi).read_all().unwrap();
+        assert_eq!(s.ch[0], 8_388_607);
         assert_eq!(s.ch[1], -8_388_608);
-        assert_eq!(s.ch[2],  1);
+        assert_eq!(s.ch[2], 1);
         assert_eq!(s.ch[3], -2);
-        adc.release().done();
     }
 
     #[test]
-    fn read_all_all_zero_samples() {
-        let spi = Mock::new(&[T::transfer_in_place(vec![0u8; 18], vec![0u8; 18])]);
-        let mut adc = Ads131a04::new(spi);
-        let s = adc.read_all().unwrap();
+    fn read_all_zero_samples() {
+        let mut spi = TestSpi::<18>::responding(&[0u8; 18]);
+        let s = Ads131a04::new(&mut spi).read_all().unwrap();
         assert_eq!(s.ch, [0, 0, 0, 0]);
-        adc.release().done();
     }
 }

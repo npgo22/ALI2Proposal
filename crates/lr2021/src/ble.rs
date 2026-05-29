@@ -52,14 +52,17 @@ use super::{BusyPin, Lr2021, Lr2021Error};
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 /// Sampling period of Angle of Arrival data
 pub enum AoaSampling {
-    Cte1us = 0, Cte2us = 1
+    Cte1us = 0,
+    Cte2us = 1,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 /// Constant Tone Extension kind from last received header
 pub enum CteKind {
-    AoA = 0, AoD1us = 1, AoD2us = 2
+    AoA = 0,
+    AoD1us = 1,
+    AoD2us = 2,
 }
 
 impl From<u8> for CteKind {
@@ -82,10 +85,12 @@ pub struct CteInfo {
     pub kind: CteKind,
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set BLE Mode (1M, 2M, 500k, 125k)
     pub async fn set_ble_modulation(&mut self, mode: BleMode) -> Result<(), Lr2021Error> {
         let req = set_ble_modulation_params_cmd(mode);
@@ -95,8 +100,9 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
             BleMode::Le1mb => {}
             // Fix preamble length for 2Mb/s
             BleMode::Le2mb => {
-                self.cmd_wr(&[0x02,0x30,0x01,0x21,0x00,0x07,0x00]).await?;
-            },
+                self.cmd_wr(&[0x02, 0x30, 0x01, 0x21, 0x00, 0x07, 0x00])
+                    .await?;
+            }
             // Coded mode
             BleMode::LeCoded500k | BleMode::LeCoded125k => {
                 self.patch_ble_coded(None).await?;
@@ -107,8 +113,16 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
 
     /// Set BLE parameters: Channel type (advertising, Header16/24b), Whitening & CRC init, SyncWord/AccessCode
     /// Call before `set_ble_modulation` to ensure BLE coded settings are not overwritten
-    pub async fn set_ble_params(&mut self, crc_in_fifo: bool, channel_type: ChannelType, whit_init: u8, crc_init: u32, syncword: u32) -> Result<(), Lr2021Error> {
-        let req = set_ble_channel_params_cmd(crc_in_fifo, channel_type, whit_init, crc_init, syncword);
+    pub async fn set_ble_params(
+        &mut self,
+        crc_in_fifo: bool,
+        channel_type: ChannelType,
+        whit_init: u8,
+        crc_init: u32,
+        syncword: u32,
+    ) -> Result<(), Lr2021Error> {
+        let req =
+            set_ble_channel_params_cmd(crc_in_fifo, channel_type, whit_init, crc_init, syncword);
         self.cmd_wr(&req).await
     }
 
@@ -149,15 +163,17 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     pub async fn patch_ble_coded(&mut self, ret_en: Option<u8>) -> Result<(), Lr2021Error> {
         //
         if let Some(slot) = ret_en {
-            self.add_register_to_retention(slot,ADDR_CPFSK_DEMOD).await?;
-            self.add_register_to_retention(slot+1,ADDR_CPFSK_DETECT).await?;
+            self.add_register_to_retention(slot, ADDR_CPFSK_DEMOD)
+                .await?;
+            self.add_register_to_retention(slot + 1, ADDR_CPFSK_DETECT)
+                .await?;
         }
         // Fix preamble polarity
-        self.cmd_wr(&[0x02,0x30,0x01,0x20,0x00,0x09,0x00]).await?;
+        self.cmd_wr(&[0x02, 0x30, 0x01, 0x20, 0x00, 0x09, 0x00])
+            .await?;
         // Change tracking to support Dirty TX certification
         self.wr_reg_mask(ADDR_CPFSK_DEMOD, 0x0020, 0x00).await?;
         // Change detection settings to pass blocking certification
         self.wr_reg_mask(ADDR_CPFSK_DETECT, 0x007F, 0x7C).await
     }
-
 }

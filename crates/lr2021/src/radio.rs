@@ -1,6 +1,6 @@
 //! # Radio control and RF management API
 //!
-//! This module provides APIs for controlling the LR2021 chip's radio functionality, including RF channel 
+//! This module provides APIs for controlling the LR2021 chip's radio functionality, including RF channel
 //! configuration, power amplifier setup, antenna signal measurement, and transmission/reception control.
 //! These are the core radio functions needed to configure the RF characteristics and manage wireless
 //! communication across all supported protocols.
@@ -54,7 +54,6 @@
 //! - [`set_stop_timeout`](Lr2021::set_stop_timeout) - Set whether the RX timeout stops when preamble is detected or when the synchronization is confirmed
 //!
 
-
 use embassy_time::{Duration, Timer};
 use embedded_hal::digital::OutputPin;
 use embedded_hal_async::spi::SpiBus;
@@ -66,13 +65,16 @@ use super::{BusyPin, Lr2021, Lr2021Error};
 
 #[derive(Clone, Copy)]
 pub enum PaLfOcpThr {
-    Default = 55, Low900Mhz = 41,
+    Default = 55,
+    Low900Mhz = 41,
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set the RF channel (in Hz)
     pub async fn set_rf(&mut self, freq: u32) -> Result<(), Lr2021Error> {
         let req = set_rf_frequency_cmd(freq);
@@ -87,7 +89,11 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     }
 
     /// Set the RX Path (LF/HF)
-    pub async fn set_rx_path(&mut self, rx_path: RxPath, rx_boost: RxBoost) -> Result<(), Lr2021Error> {
+    pub async fn set_rx_path(
+        &mut self,
+        rx_path: RxPath,
+        rx_boost: RxBoost,
+    ) -> Result<(), Lr2021Error> {
         let req = set_rx_path_adv_cmd(rx_path, rx_boost);
         self.cmd_wr(&req).await
     }
@@ -101,13 +107,22 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Set Tx power and ramp time
     /// TX Power in given in half-dB unit. Range is -19..44 for LF Path and -39..24 for HF path
     /// Ramp-time is important to reduce Out-of-band emission. A safe rule of thumb is to set it to around 4/Bandwidth.
-    pub async fn set_tx_params(&mut self, tx_power: i8, ramp_time: RampTime) -> Result<(), Lr2021Error> {
+    pub async fn set_tx_params(
+        &mut self,
+        tx_power: i8,
+        ramp_time: RampTime,
+    ) -> Result<(), Lr2021Error> {
         let req = set_tx_params_cmd(tx_power, ramp_time);
         self.cmd_wr(&req).await
     }
 
     /// Configure LF Power Amplifier
-    pub async fn set_pa_lf(&mut self, pa_lf_mode: PaLfMode, pa_lf_duty_cycle: u8, pa_lf_slices: u8) -> Result<(), Lr2021Error> {
+    pub async fn set_pa_lf(
+        &mut self,
+        pa_lf_mode: PaLfMode,
+        pa_lf_duty_cycle: u8,
+        pa_lf_slices: u8,
+    ) -> Result<(), Lr2021Error> {
         let req = set_pa_config_cmd(PaSel::LfPa, pa_lf_mode, pa_lf_duty_cycle, pa_lf_slices);
         self.cmd_wr(&req).await
     }
@@ -164,7 +179,7 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
 
     /// Set RX in continuous mode
     pub async fn set_rx_continous(&mut self) -> Result<(), Lr2021Error> {
-        self.set_rx(0xFFFFFF,true).await
+        self.set_rx(0xFFFFFF, true).await
     }
 
     /// Start periodic RX
@@ -172,7 +187,13 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Repeat operation every `cycle_time` (which must be bigger than rx_max_time)
     /// The `use_lora_cad` is only valid if packet type was set to LoRa and performs a CAD instead of a standard reception.
     /// In this case the exit mode of the CAD is performed, i.e. it can start a TX if configured as Listen-Before-Talk
-    pub async fn set_rx_duty_cycle(&mut self, listen_time: u32, cycle_time: u32, use_lora_cad: bool, dram_ret: u8) -> Result<(), Lr2021Error> {
+    pub async fn set_rx_duty_cycle(
+        &mut self,
+        listen_time: u32,
+        cycle_time: u32,
+        use_lora_cad: bool,
+        dram_ret: u8,
+    ) -> Result<(), Lr2021Error> {
         let req = set_rx_duty_cycle_cmd(listen_time, cycle_time, use_lora_cad, dram_ret);
         self.cmd_wr(&req).await
     }
@@ -180,7 +201,13 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Configure automatic Transmission/reception after RxDone/TxDone
     /// This mode triggers only once and must re-enabled.
     /// When clear is set, the auto_txrx is cleared even on RX timeout.
-    pub async fn set_auto_rxtx(&mut self, clear: bool, mode: AutoTxrxMode, timeout: u32, delay: u32) -> Result<(), Lr2021Error> {
+    pub async fn set_auto_rxtx(
+        &mut self,
+        clear: bool,
+        mode: AutoTxrxMode,
+        timeout: u32,
+        delay: u32,
+    ) -> Result<(), Lr2021Error> {
         let req = set_auto_rx_tx_cmd(clear, mode, timeout, delay);
         self.cmd_wr(&req).await
     }
@@ -190,7 +217,13 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     ///  - Threshold in -dBm to determine if a signal is present
     ///  - Exit Mode: controls what happens after CAD (nothing, TX if nothing, RX if something)
     ///  - TRX Timeout is the timeout used in case the exit_mode triggers a TX or RX
-    pub async fn set_cad_params(&mut self, cad_timeout: u32, threshold: u8, exit_mode: ExitMode, trx_timeout: u32) -> Result<(), Lr2021Error> {
+    pub async fn set_cad_params(
+        &mut self,
+        cad_timeout: u32,
+        threshold: u8,
+        exit_mode: ExitMode,
+        trx_timeout: u32,
+    ) -> Result<(), Lr2021Error> {
         let req = set_cad_params_cmd(cad_timeout, threshold, exit_mode, trx_timeout);
         self.cmd_wr(&req).await
     }
@@ -205,7 +238,7 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Note: Chip must be standby or FS before issuing the command
     pub async fn set_cca(&mut self, duration: u32, gain: Option<u8>) -> Result<(), Lr2021Error> {
         let req = set_cca_adv_cmd(duration, gain.unwrap_or(0));
-        let len = req.len() - if gain.is_none() {1} else {0};
+        let len = req.len() - if gain.is_none() { 1 } else { 0 };
         self.cmd_wr(&req[..len]).await
     }
 
@@ -219,12 +252,16 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
 
     /// Run a Clear Channel Assesment for duration (31.25ns) and retrieve the result
     /// Note: Chip must be standby or FS before issuing the command
-    pub async fn set_and_get_cca(&mut self, duration: u32, gain: Option<u8>) -> Result<CcaResultRsp, Lr2021Error> {
+    pub async fn set_and_get_cca(
+        &mut self,
+        duration: u32,
+        gain: Option<u8>,
+    ) -> Result<CcaResultRsp, Lr2021Error> {
         let req = set_cca_adv_cmd(duration, gain.unwrap_or(0));
-        let len = req.len() - if gain.is_none() {1} else {0};
+        let len = req.len() - if gain.is_none() { 1 } else { 0 };
         self.cmd_wr(&req[..len]).await?;
         // Approximate duration using 32ns for the LF clock period to avoid multiplication
-        let dur_ns = (duration as u64 ) << 5;
+        let dur_ns = (duration as u64) << 5;
         Timer::after_nanos(dur_ns).await;
         self.get_cca_result().await
     }
@@ -271,7 +308,7 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         for _ in 0..nb_meas {
             rssi += self.get_rssi_inst().await?;
         }
-        Ok((rssi + (nb_meas>>1)) / nb_meas)
+        Ok((rssi + (nb_meas >> 1)) / nb_meas)
     }
 
     /// Set default timeout for TX/RX operation
@@ -288,7 +325,11 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     }
 
     /// Set source for a timestamp (up to 3 configurable)
-    pub async fn set_timestamp_source(&mut self, index: TimestampIndex, source: TimestampSource) -> Result<(), Lr2021Error> {
+    pub async fn set_timestamp_source(
+        &mut self,
+        index: TimestampIndex,
+        source: TimestampSource,
+    ) -> Result<(), Lr2021Error> {
         let req = set_timestamp_source_cmd(index, source);
         self.cmd_wr(&req).await
     }
@@ -300,5 +341,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_rd(&req, rsp.as_mut()).await?;
         Ok(rsp.timestamp())
     }
-
 }

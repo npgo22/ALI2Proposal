@@ -59,19 +59,25 @@ impl ZigbeePacketParams {
     }
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set Zigbee packet parameters: preamble, Bandwidth, Payload length, Address filtering, FCS handling (software/Hardware)
-    pub async fn set_zigbee_packet(&mut self, params: &ZigbeePacketParams) -> Result<(), Lr2021Error> {
+    pub async fn set_zigbee_packet(
+        &mut self,
+        params: &ZigbeePacketParams,
+    ) -> Result<(), Lr2021Error> {
         let req = set_zigbee_params_cmd(
             params.mode,
             params.rx_bw,
             params.pld_len,
             params.pbl_len_tx,
             params.addr_filt_en,
-            params.fcs_mode);
+            params.fcs_mode,
+        );
         self.cmd_wr(&req).await
     }
 
@@ -86,7 +92,13 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     /// Frames that don't match the addresses raise an address error IRQ and reception is aborted.
     /// When a packet is received, the destination address and PAN ID are both checked.
     /// Multi-cast is not supported or filtered and must be handled by the host
-    pub async fn set_zigbee_address(&mut self, long_dest_addr: u64, short_dest_addr: u16, pan_id: u16, trans_id: u8) -> Result<(), Lr2021Error> {
+    pub async fn set_zigbee_address(
+        &mut self,
+        long_dest_addr: u64,
+        short_dest_addr: u16,
+        pan_id: u16,
+        trans_id: u8,
+    ) -> Result<(), Lr2021Error> {
         let req = set_zigbee_address_cmd(long_dest_addr, short_dest_addr, pan_id, trans_id);
         self.cmd_wr(&req).await
     }
@@ -106,5 +118,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_rd(&req, rsp.as_mut()).await?;
         Ok(rsp)
     }
-
 }

@@ -17,7 +17,7 @@ embedded-hal         = { workspace = true }
 embedded-hal-async   = { workspace = true }
 defmt                = { workspace = true, optional = true }
 
-# Disable test/doctest/bench for this crate — the upstream disables them too
+# Disable test/doctest/bench for this crate - the upstream disables them too
 # to avoid issues with rust-analyzer on the embedded target.
 [lib]
 test     = false

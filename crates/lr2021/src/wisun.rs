@@ -46,7 +46,7 @@ pub struct WisunPacketParams {
     pub fec_tx: WisunFec,
     pub frame_len_tx: u16,
     pub pbl_len_tx: u8,
-    pub pbl_detect: u8
+    pub pbl_detect: u8,
 }
 
 impl WisunPacketParams {
@@ -65,10 +65,7 @@ impl WisunPacketParams {
 
     /// Use custom preamble length
     pub fn with_pbl_len(self, pbl_len_tx: u8) -> Self {
-        Self {
-            pbl_len_tx,
-            ..self
-        }
+        Self { pbl_len_tx, ..self }
     }
 
     pub fn new_mode_switch() -> Self {
@@ -85,19 +82,34 @@ impl WisunPacketParams {
     }
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set Wisun packet parameters: preamble, Bandwidth, Payload length, Address filtering
-    pub async fn set_wisun_modulation(&mut self, mode: WisunMode, rx_bw: RxBw) -> Result<(), Lr2021Error> {
+    pub async fn set_wisun_modulation(
+        &mut self,
+        mode: WisunMode,
+        rx_bw: RxBw,
+    ) -> Result<(), Lr2021Error> {
         let req = set_wisun_mode_cmd(mode, rx_bw);
         self.cmd_wr(&req).await
     }
 
     /// Set Wisun packet parameters: preamble, Bandwidth, Payload length, Address filtering
     pub async fn set_wisun_packet(&mut self, params: WisunPacketParams) -> Result<(), Lr2021Error> {
-        let req = set_wisun_packet_params_cmd(params.tx_crc, params.whitening, params.crc_hw, params.mode_switch_tx, params.fec_tx, params.frame_len_tx, params.pbl_len_tx, params.pbl_detect);
+        let req = set_wisun_packet_params_cmd(
+            params.tx_crc,
+            params.whitening,
+            params.crc_hw,
+            params.mode_switch_tx,
+            params.fec_tx,
+            params.frame_len_tx,
+            params.pbl_len_tx,
+            params.pbl_detect,
+        );
         self.cmd_wr(&req).await
     }
 
@@ -116,5 +128,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_rd(&req, rsp.as_mut()).await?;
         Ok(rsp)
     }
-
 }

@@ -1,22 +1,4 @@
-//! Driver for the MAX31856 Precision Thermocouple-to-Digital Converter.
-//!
-//! Datasheet: <https://www.analog.com/media/en/technical-documentation/data-sheets/MAX31856.pdf>
-//!
-//! The MAX31856 communicates over SPI Mode 1 or Mode 3 (CPOL=0/CPHA=1 or CPOL=1/CPHA=1).
-//! Use [`MODE`] exported from this crate with your SPI bus configuration.
-//!
-//! # Quick start
-//!
-//! ```no_run
-//! # use embedded_hal_mock::eh1::spi::{Mock as SpiMock, Transaction};
-//! # let spi = SpiMock::new(&[]);
-//! use max31856::{Config, Max31856, ThermocoupleType};
-//!
-//! let mut tc = Max31856::new(spi);
-//! tc.configure(Config::default().thermocouple_type(ThermocoupleType::K)).unwrap();
-//! let temp_c = tc.thermocouple_temp_celsius().unwrap();
-//! ```
-
+#![doc = include_str!("../README.md")]
 #![no_std]
 #![deny(unsafe_code)]
 
@@ -59,7 +41,7 @@ mod reg {
 // Configuration types
 // ---------------------------------------------------------------------------
 
-/// Thermocouple type selection (CR1 register bits [3:0]).
+/// Thermocouple type selection (CR1 register bits \[3:0\]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum ThermocoupleType {
@@ -78,7 +60,7 @@ pub enum ThermocoupleType {
     VoltageGain32 = 0b1100,
 }
 
-/// Number of samples averaged per conversion (CR1 bits [6:4]).
+/// Number of samples averaged per conversion (CR1 bits \[6:4\]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum Averaging {
@@ -101,7 +83,7 @@ pub enum ConversionMode {
     Automatic = 1,
 }
 
-/// Mains noise rejection frequency (CR0 bits [1:0]).
+/// Mains noise rejection frequency (CR0 bits \[1:0\]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum NoiseFilter {
@@ -117,7 +99,7 @@ pub struct Config {
     averaging: Averaging,
     conv_mode: ConversionMode,
     filter: NoiseFilter,
-    /// Open-circuit detection: 0 = disabled, 1–3 = increasing sensitivity (CR0 bits [5:4]).
+    /// Open-circuit detection: 0 = disabled, 1–3 = increasing sensitivity (CR0 bits \[5:4\]).
     open_circuit_detection: u8,
 }
 
@@ -202,21 +184,27 @@ pub struct Faults {
 impl Faults {
     fn from_byte(sr: u8) -> Self {
         Self {
-            cj_range:     sr & (1 << 7) != 0,
-            tc_range:     sr & (1 << 6) != 0,
-            cj_high:      sr & (1 << 5) != 0,
-            cj_low:       sr & (1 << 4) != 0,
-            tc_high:      sr & (1 << 3) != 0,
-            tc_low:       sr & (1 << 2) != 0,
+            cj_range: sr & (1 << 7) != 0,
+            tc_range: sr & (1 << 6) != 0,
+            cj_high: sr & (1 << 5) != 0,
+            cj_low: sr & (1 << 4) != 0,
+            tc_high: sr & (1 << 3) != 0,
+            tc_low: sr & (1 << 2) != 0,
             open_circuit: sr & (1 << 1) != 0,
-            ovuv:         sr & (1 << 0) != 0,
+            ovuv: sr & (1 << 0) != 0,
         }
     }
 
     /// True if any fault flag is set.
     pub fn any(&self) -> bool {
-        self.cj_range || self.tc_range || self.cj_high || self.cj_low
-            || self.tc_high || self.tc_low || self.open_circuit || self.ovuv
+        self.cj_range
+            || self.tc_range
+            || self.cj_high
+            || self.cj_low
+            || self.tc_high
+            || self.tc_low
+            || self.open_circuit
+            || self.ovuv
     }
 }
 
@@ -255,7 +243,10 @@ pub struct Max31856<SPI> {
 impl<SPI: SpiDevice> Max31856<SPI> {
     /// Create a new driver instance. No SPI transaction is issued.
     pub fn new(spi: SPI) -> Self {
-        Self { spi, conv_mode: ConversionMode::NormallyOff }
+        Self {
+            spi,
+            conv_mode: ConversionMode::NormallyOff,
+        }
     }
 
     /// Consume the driver and return the inner SPI device.
@@ -291,9 +282,9 @@ impl<SPI: SpiDevice> Max31856<SPI> {
         }
         let mut buf = [reg::LTCBH_R, 0, 0, 0];
         self.spi.transfer_in_place(&mut buf).map_err(Error::Spi)?;
-        let raw = ((buf[1] as i32) << 24) | ((buf[2] as i32) << 16) | ((buf[3] as i32) << 8);
-        // Arithmetic right shift by 13 aligns the 19-bit value into i32.
-        Ok(raw >> 13)
+        // Assemble via u32 to avoid i32 shift overflow, then arithmetic right-shift.
+        let raw = ((buf[1] as u32) << 24) | ((buf[2] as u32) << 16) | ((buf[3] as u32) << 8);
+        Ok((raw as i32) >> 13)
     }
 
     /// Read the thermocouple temperature as degrees Celsius.
@@ -308,9 +299,9 @@ impl<SPI: SpiDevice> Max31856<SPI> {
     pub fn cold_junction_temp_raw(&mut self) -> Result<i16, Error<SPI::Error>> {
         let mut buf = [reg::CJTH_R, 0, 0];
         self.spi.transfer_in_place(&mut buf).map_err(Error::Spi)?;
-        let raw = ((buf[1] as i16) << 8) | (buf[2] as i16);
-        // Arithmetic right shift by 2 aligns the 14-bit value.
-        Ok(raw >> 2)
+        // Assemble via u16 to avoid i16 shift overflow, then arithmetic right-shift.
+        let raw = ((buf[1] as u16) << 8) | (buf[2] as u16);
+        Ok((raw as i16) >> 2)
     }
 
     /// Read the cold-junction temperature as degrees Celsius.
@@ -332,7 +323,11 @@ impl<SPI: SpiDevice> Max31856<SPI> {
     /// Read faults and return `Err(Error::Fault)` if any flag is set.
     pub fn check_faults(&mut self) -> Result<(), Error<SPI::Error>> {
         let f = self.faults()?;
-        if f.any() { Err(Error::Fault(f)) } else { Ok(()) }
+        if f.any() {
+            Err(Error::Fault(f))
+        } else {
+            Ok(())
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -377,21 +372,87 @@ impl<SPI: SpiDevice> Max31856<SPI> {
 /// Raw register write addresses (bit 7 set).
 pub mod regs {
     pub use super::reg::{
-        CR0_W as CR0, CR1_W as CR1, MASK_W as MASK,
-        CJHF_W as CJHF, CJLF_W as CJLF,
-        LTHFTH_W as LTHFTH, LTHFTL_W as LTHFTL,
-        LTLFTH_W as LTLFTH, LTLFTL_W as LTLFTL,
-        CJTO_W as CJTO,
+        CJHF_W as CJHF, CJLF_W as CJLF, CJTO_W as CJTO, CR0_W as CR0, CR1_W as CR1,
+        LTHFTH_W as LTHFTH, LTHFTL_W as LTHFTL, LTLFTH_W as LTLFTH, LTLFTL_W as LTLFTL,
+        MASK_W as MASK,
     };
-    pub use super::reg::{
-        CR0_R, CR1_R, MASK_R, CJTH_R, LTCBH_R, SR_R,
-    };
+    pub use super::reg::{CJTH_R, CR0_R, CR1_R, LTCBH_R, MASK_R, SR_R};
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use embedded_hal_mock::eh1::spi::{Mock, Transaction as T};
+    use core::convert::Infallible;
+    use embedded_hal::spi::{ErrorType, Operation, SpiDevice};
+    use heapless::Vec;
+
+    struct TestSpi<const N: usize> {
+        captured: Vec<u8, N>,
+        response: Vec<u8, N>,
+        rx_pos: usize,
+    }
+
+    impl<const N: usize> TestSpi<N> {
+        fn responding(data: &[u8]) -> Self {
+            let mut r = Vec::new();
+            for &b in data {
+                r.push(b).ok();
+            }
+            Self {
+                captured: Vec::new(),
+                response: r,
+                rx_pos: 0,
+            }
+        }
+        fn silent() -> Self {
+            Self::responding(&[])
+        }
+        fn captured(&self) -> &[u8] {
+            &self.captured
+        }
+    }
+
+    impl<const N: usize> ErrorType for TestSpi<N> {
+        type Error = Infallible;
+    }
+
+    impl<const N: usize> SpiDevice for TestSpi<N> {
+        fn transaction(&mut self, ops: &mut [Operation<'_, u8>]) -> Result<(), Infallible> {
+            for op in ops.iter_mut() {
+                match op {
+                    Operation::Write(buf) => {
+                        for &b in buf.iter() {
+                            self.captured.push(b).ok();
+                        }
+                    }
+                    Operation::TransferInPlace(buf) => {
+                        for b in buf.iter_mut() {
+                            self.captured.push(*b).ok();
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::Transfer(read, write) => {
+                        for &b in write.iter() {
+                            self.captured.push(b).ok();
+                        }
+                        for b in read.iter_mut() {
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::Read(buf) => {
+                        for b in buf.iter_mut() {
+                            *b = self.response.get(self.rx_pos).copied().unwrap_or(0);
+                            self.rx_pos += 1;
+                        }
+                    }
+                    Operation::DelayNs(_) => {}
+                }
+            }
+            Ok(())
+        }
+    }
 
     fn automatic_k_config() -> Config {
         Config::default()
@@ -404,68 +465,48 @@ mod tests {
     fn configure_writes_cr0_cr1() {
         // Automatic(1) → cr0 bit7=1, OCD=0, Hz60=0 → 0x80
         // K(3), Single(0)                           → 0x03
-        let spi = Mock::new(&[T::write(vec![0x80, 0x80, 0x03])]);
-        let mut tc = Max31856::new(spi);
+        let mut spi = TestSpi::<8>::silent();
+        let mut tc = Max31856::new(&mut spi);
         tc.configure(automatic_k_config()).unwrap();
-        tc.release().done();
+        assert_eq!(spi.captured(), &[0x80, 0x80, 0x03]);
     }
 
     #[test]
     fn thermocouple_temp_raw_positive_25c() {
-        // 25 °C × 128 LSB/°C = 3200; raw = 3200 << 13 = 0x01900000
-        // buf[1..3] = [0x01, 0x90, 0x00]
-        let spi = Mock::new(&[
-            T::write(vec![0x80, 0x80, 0x03]),                              // configure
-            T::transfer_in_place(vec![0x0C, 0x00, 0x00, 0x00],            // LTCBH_R
-                                  vec![0x00, 0x01, 0x90, 0x00]),
-        ]);
-        let mut tc = Max31856::new(spi);
+        // 25 °C × 128 LSB/°C = 3200; register bytes = 0x01, 0x90, 0x00
+        // configure TX consumes no response bytes (write op); read response follows
+        let mut spi = TestSpi::<16>::responding(&[0x00, 0x01, 0x90, 0x00]);
+        let mut tc = Max31856::new(&mut spi);
         tc.configure(automatic_k_config()).unwrap();
         assert_eq!(tc.thermocouple_temp_raw().unwrap(), 3200);
-        tc.release().done();
     }
 
     #[test]
     fn thermocouple_temp_raw_negative_10c() {
-        // -10 °C × 128 = -1280; raw = -1280 << 13 = 0xFF600000 as i32
-        // buf[1..3] = [0xFF, 0x60, 0x00]
-        let spi = Mock::new(&[
-            T::write(vec![0x80, 0x80, 0x03]),
-            T::transfer_in_place(vec![0x0C, 0x00, 0x00, 0x00],
-                                  vec![0x00, 0xFF, 0x60, 0x00]),
-        ]);
-        let mut tc = Max31856::new(spi);
+        // -10 °C × 128 = -1280; register bytes = 0xFF, 0x60, 0x00 (u32 path: 0xFF600000 >> 13)
+        let mut spi = TestSpi::<16>::responding(&[0x00, 0xFF, 0x60, 0x00]);
+        let mut tc = Max31856::new(&mut spi);
         tc.configure(automatic_k_config()).unwrap();
         assert_eq!(tc.thermocouple_temp_raw().unwrap(), -1280);
-        tc.release().done();
     }
 
     #[test]
     fn cold_junction_temp_raw_25c() {
-        // 25 °C × 64 LSB/°C = 1600; stored as 14-bit in upper bits:
-        // raw (i16) = 1600 << 2 = 6400 = 0x1900
-        let spi = Mock::new(&[T::transfer_in_place(
-            vec![0x0A, 0x00, 0x00],
-            vec![0x00, 0x19, 0x00],
-        )]);
-        let mut tc = Max31856::new(spi);
+        // 25 °C × 64 LSB/°C = 1600; 14-bit left-shifted: 0x1900 >> 2 = 1600
+        let mut spi = TestSpi::<8>::responding(&[0x00, 0x19, 0x00]);
+        let mut tc = Max31856::new(&mut spi);
         assert_eq!(tc.cold_junction_temp_raw().unwrap(), 1600);
-        tc.release().done();
     }
 
     #[test]
     fn faults_decodes_bits_correctly() {
-        // SR byte 0b00000110 = open_circuit + tc_low
-        let spi = Mock::new(&[T::transfer_in_place(
-            vec![0x0F, 0x00],
-            vec![0x00, 0b00000110],
-        )]);
-        let mut tc = Max31856::new(spi);
+        // SR = 0b00000110 → open_circuit (bit 1) + tc_low (bit 2)
+        let mut spi = TestSpi::<8>::responding(&[0x00, 0b0000_0110]);
+        let mut tc = Max31856::new(&mut spi);
         let f = tc.faults().unwrap();
         assert!(f.open_circuit);
         assert!(f.tc_low);
         assert!(!f.ovuv);
         assert!(f.any());
-        tc.release().done();
     }
 }

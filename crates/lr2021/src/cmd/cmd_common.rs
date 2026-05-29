@@ -176,7 +176,12 @@ pub fn set_rx_path_adv_cmd(rx_path: RxPath, rx_boost: RxBoost) -> [u8; 4] {
 }
 
 /// Chooses which PA to use and sets the parameters of the PA
-pub fn set_pa_config_cmd(pa_sel: PaSel, pa_lf_mode: PaLfMode, pa_lf_duty_cycle: u8, pa_lf_slices: u8) -> [u8; 4] {
+pub fn set_pa_config_cmd(
+    pa_sel: PaSel,
+    pa_lf_mode: PaLfMode,
+    pa_lf_duty_cycle: u8,
+    pa_lf_slices: u8,
+) -> [u8; 4] {
     let mut cmd = [0u8; 4];
     cmd[0] = 0x02;
     cmd[1] = 0x02;
@@ -189,7 +194,13 @@ pub fn set_pa_config_cmd(pa_sel: PaSel, pa_lf_mode: PaLfMode, pa_lf_duty_cycle: 
 }
 
 /// Chooses which PA to use and sets the parameters of the PA
-pub fn set_pa_config_adv_cmd(pa_sel: PaSel, pa_lf_mode: PaLfMode, pa_lf_duty_cycle: u8, pa_lf_slices: u8, pa_hf_duty_cycle: u8) -> [u8; 5] {
+pub fn set_pa_config_adv_cmd(
+    pa_sel: PaSel,
+    pa_lf_mode: PaLfMode,
+    pa_lf_duty_cycle: u8,
+    pa_lf_slices: u8,
+    pa_hf_duty_cycle: u8,
+) -> [u8; 5] {
     let mut cmd = [0u8; 5];
     cmd[0] = 0x02;
     cmd[1] = 0x02;
@@ -244,7 +255,9 @@ pub fn set_stop_timeout_cmd(stop_on_preamble: bool) -> [u8; 3] {
     cmd[0] = 0x02;
     cmd[1] = 0x09;
 
-    if stop_on_preamble { cmd[2] |= 1; }
+    if stop_on_preamble {
+        cmd[2] |= 1;
+    }
     cmd
 }
 
@@ -313,7 +326,12 @@ pub fn sel_pa_cmd(pa_sel: PaSel) -> [u8; 3] {
 }
 
 /// Start reception every cycle_time and listen for rx_max_time
-pub fn set_rx_duty_cycle_cmd(rx_max_time: u32, cycle_time: u32, use_lora_cad: bool, dram_ret: u8) -> [u8; 9] {
+pub fn set_rx_duty_cycle_cmd(
+    rx_max_time: u32,
+    cycle_time: u32,
+    use_lora_cad: bool,
+    dram_ret: u8,
+) -> [u8; 9] {
     let mut cmd = [0u8; 9];
     cmd[0] = 0x02;
     cmd[1] = 0x10;
@@ -324,18 +342,27 @@ pub fn set_rx_duty_cycle_cmd(rx_max_time: u32, cycle_time: u32, use_lora_cad: bo
     cmd[5] |= ((cycle_time >> 16) & 0xFF) as u8;
     cmd[6] |= ((cycle_time >> 8) & 0xFF) as u8;
     cmd[7] |= (cycle_time & 0xFF) as u8;
-    if use_lora_cad { cmd[8] |= 16; }
+    if use_lora_cad {
+        cmd[8] |= 16;
+    }
     cmd[8] |= dram_ret & 0x7;
     cmd
 }
 
 /// Activate or deactivate the auto TX/auto RX mode. In auto RX mode, chip automatically goes from TX to RX after TxDone. In auto TX mode, chip automatically goes from RX to TX after RxDone
-pub fn set_auto_rx_tx_cmd(clear: bool, auto_txrx_mode: AutoTxrxMode, timeout: u32, delay: u32) -> [u8; 10] {
+pub fn set_auto_rx_tx_cmd(
+    clear: bool,
+    auto_txrx_mode: AutoTxrxMode,
+    timeout: u32,
+    delay: u32,
+) -> [u8; 10] {
     let mut cmd = [0u8; 10];
     cmd[0] = 0x02;
     cmd[1] = 0x11;
 
-    if clear { cmd[2] |= 128; }
+    if clear {
+        cmd[2] |= 128;
+    }
     cmd[2] |= (auto_txrx_mode as u8) & 0x3;
     cmd[3] |= ((timeout >> 16) & 0xFF) as u8;
     cmd[4] |= ((timeout >> 8) & 0xFF) as u8;
@@ -378,7 +405,10 @@ pub fn set_default_rx_tx_timeout_cmd(rx_timeout: u32, tx_timeout: u32) -> [u8; 8
 }
 
 /// Sets the source event for time-stamping different radio events. 3 sources can be configured in parallel
-pub fn set_timestamp_source_cmd(timestamp_index: TimestampIndex, timestamp_source: TimestampSource) -> [u8; 3] {
+pub fn set_timestamp_source_cmd(
+    timestamp_index: TimestampIndex,
+    timestamp_source: TimestampSource,
+) -> [u8; 3] {
     let mut cmd = [0u8; 3];
     cmd[0] = 0x02;
     cmd[1] = 0x16;
@@ -439,7 +469,12 @@ pub fn set_agc_gain_manual_cmd(gain_step: u8) -> [u8; 3] {
 }
 
 /// Set the CAD parameters for the Channel Activity Detect for packet types other than LoRa. This CAD is based on the measured RSSI
-pub fn set_cad_params_cmd(cad_timeout: u32, threshold: u8, exit_mode: ExitMode, trx_timeout: u32) -> [u8; 10] {
+pub fn set_cad_params_cmd(
+    cad_timeout: u32,
+    threshold: u8,
+    exit_mode: ExitMode,
+    trx_timeout: u32,
+) -> [u8; 10] {
     let mut cmd = [0u8; 10];
     cmd[0] = 0x02;
     cmd[1] = 0x1B;
@@ -506,8 +541,7 @@ impl RssiInstRsp {
 
     /// Instantaneous RSSI value. Actual signal power is -rssi/2 (dBm). If only 1 dBm resolution is wanted, reading the fractional bit is optional
     pub fn rssi(&self) -> u16 {
-        ((self.0[3] & 0x1) as u16) |
-        ((self.0[2] as u16) << 1)
+        ((self.0[3] & 0x1) as u16) | ((self.0[2] as u16) << 1)
     }
 }
 
@@ -534,8 +568,7 @@ impl RxPktLengthRsp {
 
     /// Length of the last received packet in bytes
     pub fn pkt_length(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 }
 
@@ -562,10 +595,10 @@ impl TimestampValueRsp {
 
     /// Timestamp value in HF clock ticks
     pub fn timestamp(&self) -> u32 {
-        (self.0[5] as u32) |
-        ((self.0[4] as u32) << 8) |
-        ((self.0[3] as u32) << 16) |
-        ((self.0[2] as u32) << 24)
+        (self.0[5] as u32)
+            | ((self.0[4] as u32) << 8)
+            | ((self.0[3] as u32) << 16)
+            | ((self.0[2] as u32) << 24)
     }
 }
 
@@ -592,20 +625,17 @@ impl CcaResultRsp {
 
     /// Minimum RSSI value measured during CCA. Actual value is -rssi_min/2 (dBm)
     pub fn rssi_min(&self) -> u16 {
-        (((self.0[5] >> 2) & 0x1) as u16) |
-        ((self.0[2] as u16) << 1)
+        (((self.0[5] >> 2) & 0x1) as u16) | ((self.0[2] as u16) << 1)
     }
 
     /// Maximum RSSI value measured during CCA. Actual value is -rssi_max/2 (dBm)
     pub fn rssi_max(&self) -> u16 {
-        (((self.0[5] >> 1) & 0x1) as u16) |
-        ((self.0[3] as u16) << 1)
+        (((self.0[5] >> 1) & 0x1) as u16) | ((self.0[3] as u16) << 1)
     }
 
     /// Average RSSI value measured during CCA. Actual value is -rssi_avg/2 (dBm)
     pub fn rssi_avg(&self) -> u16 {
-        ((self.0[5] & 0x1) as u16) |
-        ((self.0[4] as u16) << 1)
+        ((self.0[5] & 0x1) as u16) | ((self.0[4] as u16) << 1)
     }
 }
 

@@ -9,7 +9,6 @@ path = "src/main.rs"
 
 [dependencies]
 valve-fsm  = { path = "../valve-fsm" }
-ads131a04  = { path = "../ads131a04" }
 
 embassy-stm32    = { workspace = true, features = [
     "stm32h563ri", "memory-x", "time-driver-any", "exti",

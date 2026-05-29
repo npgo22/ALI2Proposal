@@ -1,7 +1,7 @@
 // Ble commands API
 
-use crate::status::Status;
 use super::RxBw;
+use crate::status::Status;
 
 /// BLE PHY mode selection
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -44,12 +44,20 @@ pub fn set_ble_modulation_params_adv_cmd(ble_mode: BleMode, rx_bw: RxBw) -> [u8;
 }
 
 /// Sets the BLE channel/packet dependent parameters
-pub fn set_ble_channel_params_cmd(crc_in_fifo: bool, channel_type: ChannelType, whit_init: u8, crc_init: u32, syncword: u32) -> [u8; 11] {
+pub fn set_ble_channel_params_cmd(
+    crc_in_fifo: bool,
+    channel_type: ChannelType,
+    whit_init: u8,
+    crc_init: u32,
+    syncword: u32,
+) -> [u8; 11] {
     let mut cmd = [0u8; 11];
     cmd[0] = 0x02;
     cmd[1] = 0x61;
 
-    if crc_in_fifo { cmd[2] |= 16; }
+    if crc_in_fifo {
+        cmd[2] |= 16;
+    }
     cmd[2] |= (channel_type as u8) & 0xF;
     cmd[3] |= whit_init;
     cmd[4] |= ((crc_init >> 16) & 0xFF) as u8;
@@ -111,20 +119,17 @@ impl BlePacketStatusRsp {
 
     /// Length of the last received packet in bytes (including optional data added in the FIFO, crc, ...)
     pub fn pkt_len(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Average over last packet received of RSSI. Actual signal power is –rssi_avg/2 (dBm)
     pub fn rssi_avg(&self) -> u16 {
-        (((self.0[6] >> 2) & 0x1) as u16) |
-        ((self.0[4] as u16) << 1)
+        (((self.0[6] >> 2) & 0x1) as u16) | ((self.0[4] as u16) << 1)
     }
 
     /// Latch RSSI value after syncword detection. Actual signal power is –rssi_sync/2 (dBm)
     pub fn rssi_sync(&self) -> u16 {
-        ((self.0[6] & 0x1) as u16) |
-        ((self.0[5] as u16) << 1)
+        ((self.0[6] & 0x1) as u16) | ((self.0[5] as u16) << 1)
     }
 
     /// Link quality indicator (0.25dB)
@@ -156,20 +161,17 @@ impl BleRxStatsRsp {
 
     /// Total number of received packets
     pub fn pkt_rx(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Number of received packets with a CRC error
     pub fn crc_error(&self) -> u16 {
-        (self.0[5] as u16) |
-        ((self.0[4] as u16) << 8)
+        (self.0[5] as u16) | ((self.0[4] as u16) << 8)
     }
 
     /// Number of packets with a length error
     pub fn len_error(&self) -> u16 {
-        (self.0[7] as u16) |
-        ((self.0[6] as u16) << 8)
+        (self.0[7] as u16) | ((self.0[6] as u16) << 8)
     }
 }
 

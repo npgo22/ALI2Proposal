@@ -69,10 +69,10 @@ impl ReadRegMem32Rsp {
 
     /// Variable length array of 32-bit data words read from memory (len words, each 4 bytes)
     pub fn value(&self) -> u32 {
-        (self.0[5] as u32) |
-        ((self.0[4] as u32) << 8) |
-        ((self.0[3] as u32) << 16) |
-        ((self.0[2] as u32) << 24)
+        (self.0[5] as u32)
+            | ((self.0[4] as u32) << 8)
+            | ((self.0[3] as u32) << 16)
+            | ((self.0[2] as u32) << 24)
     }
 }
 

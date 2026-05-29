@@ -19,7 +19,7 @@ jobs:
   # Check all crates compile for the embedded target
   # ---------------------------------------------------------------------------
   check:
-    name: cargo check
+    name: cargo check (embedded)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -38,10 +38,10 @@ jobs:
       - run: cargo check --all --target thumbv8m.main-none-eabihf
 
   # ---------------------------------------------------------------------------
-  # Unit tests for library crates (runs on host; firmware binaries excluded)
+  # Unit + doc tests for library crates (host target)
   # ---------------------------------------------------------------------------
   test:
-    name: cargo test
+    name: cargo test (host)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -55,9 +55,49 @@ jobs:
         with:
           workspaces: crates
 
-      # Run tests for pure-logic crates only (no embedded runtime needed).
+      # --lib skips valve-fsm/tests/embedded.rs which needs real hardware.
+      - name: Unit tests
+        run: >
+          cargo test --lib
+          --target x86_64-unknown-linux-gnu
+          -p ads131a04
+          -p ads124s08
+          -p max31856
+          -p valve-fsm
+          -p ips4140hq
+
+      # Doc-tests: examples in README.md files included via include_str!
+      - name: Doc tests
+        run: >
+          cargo test --doc
+          --target x86_64-unknown-linux-gnu
+          -p ads131a04
+          -p ads124s08
+          -p max31856
+          -p ips4140hq
+
+  # ---------------------------------------------------------------------------
+  # Rustdoc — zero warnings
+  # ---------------------------------------------------------------------------
+  doc:
+    name: cargo doc
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates
+    env:
+      RUSTDOCFLAGS: "--html-in-header ${{ github.workspace }}/crates/mermaid-init.html -D warnings"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+
       - run: >
-          cargo test
+          cargo doc --no-deps
           --target x86_64-unknown-linux-gnu
           -p ads131a04
           -p ads124s08

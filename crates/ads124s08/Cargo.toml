@@ -9,4 +9,4 @@ license = "MIT OR Apache-2.0"
 embedded-hal = { workspace = true }
 
 [dev-dependencies]
-embedded-hal-mock = { version = "0.11", features = ["eh1"] }
+heapless = { workspace = true }

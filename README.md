@@ -34,6 +34,24 @@ On the ground station, we are planning to use Ethernet instead of CANBUS. While 
 
 Each of the modules will have a CAN transceiver anyway available for testing.
 
+### Board Statuses
+#### On ALI
+`ground-station-thermocouples-1A` - Currently hot glued
+
+#### Will Not Be Manufactured
+`ground-station-thermocouples-1B` - Not cost effective/superseded by `ground-station-thermocouples-2A`
+`ground-station-pressure-transducers-1A` - 4 PT design for testing was unsuitable. Superseded by `ground-station-pressure-transducers-1B`
+
+#### Pending
+`chickenstick-locator-1A`
+`flight-computer-gps-1A`
+`ground-station-pressure-transducers-1B`
+`injector-accelerometer-1A`
+
+#### Under Development
+`ground-station-thermocouples-2A`
+`flight-BMS-1A`
+
 ## Repository layout
 
 ```
@@ -47,14 +65,14 @@ crates/                                     Rust workspace (no_std drivers + fir
   ads131a04/                                  ADS131A04 SPI driver library
   ads124s08/                                  ADS124S08 SPI driver library
 
-valve-driver-v1/                            IPS4140HQ valve driver board
-ground-station-thermocouples-v1/            Legacy TC board (the hot glued one)
-ground-station-thermocouples-v2/            TC board
-ground-station-loadcells-v1/               Load cell DAQ 
-ground-station-pressure-transducers-v1/    Pressure transducer DAQ
-flight-computer-gps-v1/                    FC GPS add-on board
-chickenstick-locator-v1/                   Early LoRa locator prototype
-injector-accelerometer-v1/                 Accelerometer / vibration board (incomplete)
+ground-station-valve-driver-1A/             IPS4140HQ valve driver board
+ground-station-thermocouples-1A/            Legacy TC board (the hot glued one)
+ground-station-thermocouples-2A/            TC board
+ground-station-loadcells-1A/               Load cell DAQ
+ground-station-pressure-transducers-1B/    Pressure transducer DAQ
+flight-computer-gps-1A/                    FC GPS add-on board
+chickenstick-locator-1A/                   Early LoRa locator prototype
+injector-accelerometer-1A/                 Accelerometer / vibration board (incomplete)
 
 documents/                                 Datasheets and application notes
 ```
@@ -71,6 +89,9 @@ make kibot-valve-driver
 
 # Run all KiBot jobs
 make kibot-all
+
+# Generate rustdocs with mermaid diagram rendering
+make doc
 
 # Fuzz test the valve FSM
 make fuzz
@@ -111,3 +132,15 @@ make changelog
 - Clean up per-project layouts
 - Standardize kicad layouts
 - Import APRLPrints to repo
+- Generally clean things up
+- CAD models for the actual enclosure
+- Calculations (especially regarding caps)
+- Documentation for standard components
+- Documentation in general for each part
+- Fixing the Moore FSM (is way too complex atm) for the valve drivers
+- Import prototype sources
+
+## What's not in this repo
+- Old code (incl thermocouple 1A's CubeMX and Embassy variants)
+- Prototypes (pending ordering)
+- ALI ADC hardware (pending import)

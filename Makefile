@@ -8,6 +8,9 @@ KIBOT = kibot
 # output paths (Schematic/, JLCPCB/, etc.) land inside the board folder.
 KIBOT_CFG = ../kibot.yaml
 
+# Absolute path to the mermaid loader so rustdoc can find it regardless of cwd.
+MERMAID_HTML = $(abspath crates/mermaid-init.html)
+
 # ---------------------------------------------------------------------------
 # Rust / firmware
 # ---------------------------------------------------------------------------
@@ -25,7 +28,8 @@ build:
 	$(CARGO) build --all --target thumbv8m.main-none-eabihf
 
 doc:
-	$(CARGO) doc --no-deps --open
+	RUSTDOCFLAGS="--html-in-header $(MERMAID_HTML)" \
+	    $(CARGO) doc --no-deps --open
 
 fuzz:
 	cd crates/valve-fsm && cargo +nightly fuzz run fuzz_fsm
@@ -46,34 +50,34 @@ clean:
 kibot-all: kibot-valve-driver kibot-thermocouple kibot-load-cell kibot-pressure kibot-gps
 
 kibot-valve-driver:
-	cd valve-driver-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	cd ground-station-valve-driver-1A && $(KIBOT) -c $(KIBOT_CFG) \
 	    -e valve-driver.kicad_sch -b valve-driver.kicad_pcb
 
 kibot-thermocouple:
-	cd ground-station-thermocouples-v2 && $(KIBOT) -c $(KIBOT_CFG) \
+	cd ground-station-thermocouples-2A && $(KIBOT) -c $(KIBOT_CFG) \
 	    -e thermocouple.kicad_sch -b thermocouple.kicad_pcb
 
 kibot-load-cell:
-	cd ground-station-loadcells-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	cd ground-station-loadcells-1A && $(KIBOT) -c $(KIBOT_CFG) \
 	    -e load-cell.kicad_sch -b load-cell.kicad_pcb
 
 kibot-pressure:
-	cd ground-station-pressure-transducers-v1 && $(KIBOT) -c $(KIBOT_CFG) \
+	cd ground-station-pressure-transducers-1B && $(KIBOT) -c $(KIBOT_CFG) \
 	    -e pressure.kicad_sch -b pressure.kicad_pcb
 
 kibot-gps:
-	cd flight-computer-gps-v1 && $(KIBOT) -c $(KIBOT_CFG) \
-	    -e flight-computer-gps-v1.kicad_sch -b flight-computer-gps-v1.kicad_pcb
+	cd flight-computer-gps-1A && $(KIBOT) -c $(KIBOT_CFG) \
+	    -e flight-computer-gps-1A.kicad_sch -b flight-computer-gps-1A.kicad_pcb
 
 # Subtree boards keep their own configs (external repos).
-.PHONY: kibot-chickensticks kibot-thermoboard-v1
+.PHONY: kibot-chickensticks kibot-thermoboard-1A
 
 kibot-chickensticks:
 	cd chickenstick-locator-v1 && $(KIBOT) -c chickensticks.kibot.yaml \
 	    -e chickensticks.kicad_sch -b chickensticks.kicad_pcb
 
-kibot-thermoboard-v1:
-	cd ground-station-thermocouples-v1 && $(KIBOT) -c ThermoBoard.kibot.yaml \
+kibot-thermoboard-1A:
+	cd ground-station-thermocouples-1A && $(KIBOT) -c ThermoBoard.kibot.yaml \
 	    -e ThermoBoard.kicad_sch -b ThermoBoard.kicad_pcb
 
 # ---------------------------------------------------------------------------
@@ -86,7 +90,7 @@ pull-chickensticks:
 	git subtree pull --prefix=chickenstick-locator-v1 chickensticks-src main --squash
 
 pull-thermoboard:
-	git subtree pull --prefix=ground-station-thermocouples-v1 thermoboard-src main --squash
+	git subtree pull --prefix=ground-station-thermocouples-1A thermoboard-src main --squash
 
 # ---------------------------------------------------------------------------
 # Changelog

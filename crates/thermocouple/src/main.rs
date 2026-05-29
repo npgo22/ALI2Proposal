@@ -1,19 +1,24 @@
-//! Thermocouple DAQ firmware - STM32H563RIVx
+//! Thermocouple DAQ firmware — STM32H563RIVx  (ground-station-thermocouples-2A)
 //!
 //! Two MAX31856 chips on SPI1, automatic conversion mode, K-type thermocouples.
-//! Logs cold-junction and thermocouple temperatures via defmt/RTT.
+//! Logs cold-junction and thermocouple raw counts via defmt/RTT.
 //!
-//! Pin map (from thermocouple.ioc):
+//! Pin map (ground-station-thermocouples-2A/thermocouple.ioc):
 //!   SPI1_SCK  = PB3   SPI1_MISO = PB4   SPI1_MOSI = PB5
-//!   TC1_nCS   = PC12  TC1_nDRDY = PB6
-//!   TC2_nCS   = PC0   TC2_nDRDY = PA4
-//!   FDCAN_STDBY = PC10  USER_LED_1 = PB13
+//!   ADC1 nCS   = PC12  ADC1 nDRDY = PB6   ADC1 RESET = PC13
+//!   ADC1 nDONE = PB7   (FAULT out from MAX31856, active-low)
+//!   ADC2 nCS   = PC0   ADC2 nDRDY = PA4   ADC2 nRESET = PA6
+//!   ADC2 nDONE = PA5   (FAULT out from MAX31856, active-low)
+//!   FDCAN1_TX  = PB9   FDCAN1_RX = PE0   FDCAN_STDBY = PC10
+//!   USER_LED_1 = PB13  USER_LED_2 = PB14  USER_LED_3 = PD11
+//!   ETH_nRST   = PA0   (drive HIGH to release PHY reset)
 
 #![no_std]
 #![no_main]
 
 use core::cell::RefCell;
 
+use defmt::*;
 use embassy_executor::Spawner;
 use embassy_stm32::{
     gpio::{Input, Level, Output, Pull, Speed},
@@ -23,7 +28,6 @@ use embassy_stm32::{
 use embassy_time::Timer;
 use embedded_hal_bus::spi::RefCellDevice;
 use max31856::{Config, ConversionMode, Max31856, NoiseFilter, ThermocoupleType};
-use defmt::*;
 use {defmt_rtt as _, panic_probe as _};
 
 // Conversion time for K-type, 1 sample, 60 Hz filter ≈ 143 ms (Table 2).
@@ -34,21 +38,47 @@ const POLL_US: u64 = 5_000;
 async fn main(_spawner: Spawner) {
     let p = embassy_stm32::init(Default::default());
 
-    let _fdcan_stdby = Output::new(p.PC10, Level::Low, Speed::Low);
-    let mut led = Output::new(p.PB13, Level::Low, Speed::Low);
+    // Ethernet PHY reset: release immediately (drive high).
+    let _eth_nrst = Output::new(p.PA0, Level::High, Speed::Low);
 
-    // SPI1: MAX31856 supports Mode 1 or Mode 3; we use Mode 3 (CPOL=1, CPHA=1).
+    // FDCAN standby: drive low to enable transceiver.
+    let _fdcan_stdby = Output::new(p.PC10, Level::Low, Speed::Low);
+
+    let mut led1 = Output::new(p.PB13, Level::Low, Speed::Low); // USER_LED_1
+    let _led2    = Output::new(p.PB14, Level::Low, Speed::Low); // USER_LED_2
+    let _led3    = Output::new(p.PD11, Level::Low, Speed::Low); // USER_LED_3
+
+    // -----------------------------------------------------------------------
+    // Hardware reset both MAX31856 chips via dedicated RESET pins.
+    // Active-low: assert low, wait, then release.
+    // -----------------------------------------------------------------------
+
+    let mut rst1 = Output::new(p.PC13, Level::Low,  Speed::Medium); // ADC1 RESET
+    let mut rst2 = Output::new(p.PA6,  Level::Low,  Speed::Medium); // ADC2 nRESET
+    Timer::after_millis(1).await;
+    rst1.set_high();
+    rst2.set_high();
+    Timer::after_millis(10).await;
+
+    // nDONE = active-low FAULT indicator from MAX31856.
+    let fault1 = Input::new(p.PB7, Pull::Up); // ADC1 nDONE
+    let fault2 = Input::new(p.PA5, Pull::Up); // ADC2 nDONE
+
+    // -----------------------------------------------------------------------
+    // SPI1: MAX31856 Mode 3 (CPOL=1, CPHA=1), 5 MHz.
+    // -----------------------------------------------------------------------
+
     let mut spi_cfg = spi::Config::default();
-    spi_cfg.mode      = spi::MODE_3; // MAX31856 CPOL=1, CPHA=1
+    spi_cfg.mode      = spi::MODE_3;
     spi_cfg.frequency = Hertz(5_000_000);
     let spi_bus = RefCell::new(
         spi::Spi::new_blocking(p.SPI1, p.PB3, p.PB5, p.PB4, spi_cfg)
     );
 
-    let cs1   = Output::new(p.PC12, Level::High, Speed::High);
-    let cs2   = Output::new(p.PC0,  Level::High, Speed::High);
-    let drdy1 = Input::new(p.PB6, Pull::Up); // MAX31856 /DRDY: active low
-    let drdy2 = Input::new(p.PA4, Pull::Up);
+    let cs1   = Output::new(p.PC12, Level::High, Speed::High); // ADC1 nCS
+    let cs2   = Output::new(p.PC0,  Level::High, Speed::High); // ADC2 nCS
+    let drdy1 = Input::new(p.PB6, Pull::Up);                   // ADC1 nDRDY (active-low)
+    let drdy2 = Input::new(p.PA4, Pull::Up);                   // ADC2 nDRDY (active-low)
 
     let tc_cfg = Config::default()
         .thermocouple_type(ThermocoupleType::K)
@@ -61,12 +91,15 @@ async fn main(_spawner: Spawner) {
     tc2.configure(tc_cfg).unwrap();
 
     info!("TC firmware ready");
-    led.set_high();
+    led1.set_high();
 
     loop {
         Timer::after_micros(POLL_US).await;
 
-        // TC1: DRDY asserts (low) when a new result is available.
+        // Check and log hardware fault lines.
+        if fault1.is_low() { warn!("TC1 hardware FAULT asserted"); }
+        if fault2.is_low() { warn!("TC2 hardware FAULT asserted"); }
+
         if drdy1.is_low() {
             match tc1.thermocouple_temp_raw() {
                 Ok(tc) => {
@@ -89,6 +122,6 @@ async fn main(_spawner: Spawner) {
             }
         }
 
-        led.toggle();
+        led1.toggle();
     }
 }

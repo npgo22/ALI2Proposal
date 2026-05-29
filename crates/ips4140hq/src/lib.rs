@@ -1,44 +1,4 @@
-//! Driver for the STMicroelectronics IPS4140HQ quad intelligent high-side switch.
-//!
-//! Datasheet: <https://www.st.com/resource/en/datasheet/ips4140hq.pdf>
-//!
-//! # Interface
-//!
-//! The IPS4140HQ is controlled entirely through GPIO:
-//!
-//! | Pin | Direction | Description |
-//! |-----|-----------|-------------|
-//! | IN[0:3]   | MCU output | HIGH = switch ON, LOW = switch OFF |
-//! | STAT[0:3] | MCU input  | Active-low open-drain fault output. LOW = fault |
-//!
-//! A fault condition (overcurrent, overtemperature, open-load, or under-voltage)
-//! pulls STAT low. The fault is self-clearing once the condition is resolved.
-//!
-//! # Device topology (APRL valve-driver board)
-//!
-//! Three IPS4140HQ chips are used in parallel, giving 12 independently-controlled
-//! high-side channels. One [`Ips4140hq`] instance represents a single chip (4 channels).
-//! The valve-driver firmware holds three instances — one per chip.
-//!
-//! # Quick start
-//!
-//! ```no_run
-//! # use embedded_hal_mock::eh1::digital::{Mock as PinMock, State, Transaction};
-//! # let in0  = PinMock::new(&[Transaction::set(State::High)]);
-//! # let in1  = PinMock::new(&[]);
-//! # let in2  = PinMock::new(&[]);
-//! # let in3  = PinMock::new(&[]);
-//! # let st0  = PinMock::new(&[Transaction::get(State::High)]);
-//! # let st1  = PinMock::new(&[]);
-//! # let st2  = PinMock::new(&[]);
-//! # let st3  = PinMock::new(&[]);
-//! use ips4140hq::{Channel, Ips4140hq};
-//!
-//! let mut sw = Ips4140hq::new([(in0, st0), (in1, st1), (in2, st2), (in3, st3)]);
-//! sw.set(Channel::Ch0, true).unwrap();          // turn channel 0 on
-//! let fault = sw.fault(Channel::Ch0).unwrap();  // true if fault present
-//! ```
-
+#![doc = include_str!("../README.md")]
 #![no_std]
 #![deny(unsafe_code)]
 
@@ -122,7 +82,11 @@ where
     /// `on = true` drives IN high (switch ON); `on = false` drives IN low (switch OFF).
     pub fn set(&mut self, channel: Channel, on: bool) -> Result<(), IN::Error> {
         let pin = &mut self.ch[channel as usize].0;
-        if on { pin.set_high() } else { pin.set_low() }
+        if on {
+            pin.set_high()
+        } else {
+            pin.set_low()
+        }
     }
 
     /// Apply a state to all four channels in index order (Ch0 first).
@@ -131,7 +95,11 @@ where
     pub fn set_all(&mut self, states: [bool; 4]) -> Result<(), IN::Error> {
         for (i, &on) in states.iter().enumerate() {
             let pin = &mut self.ch[i].0;
-            if on { pin.set_high()? } else { pin.set_low()? }
+            if on {
+                pin.set_high()?
+            } else {
+                pin.set_low()?
+            }
         }
         Ok(())
     }
@@ -190,35 +158,35 @@ mod tests {
 
     #[test]
     fn set_channel_on() {
-        let pins = make_pins(
-            [&[T::set(State::High)], &[], &[], &[]],
-            [&[]; 4],
-        );
+        let pins = make_pins([&[T::set(State::High)], &[], &[], &[]], [&[]; 4]);
         let mut sw = Ips4140hq::new(pins);
         sw.set(Channel::Ch0, true).unwrap();
-        sw.release().into_iter().for_each(|(mut i, mut s)| { i.done(); s.done(); });
+        sw.release().into_iter().for_each(|(mut i, mut s)| {
+            i.done();
+            s.done();
+        });
     }
 
     #[test]
     fn fault_detected_when_stat_low() {
-        let pins = make_pins(
-            [&[]; 4],
-            [&[T::get(State::Low)], &[], &[], &[]],
-        );
+        let pins = make_pins([&[]; 4], [&[T::get(State::Low)], &[], &[], &[]]);
         let mut sw = Ips4140hq::new(pins);
         assert!(sw.fault(Channel::Ch0).unwrap());
-        sw.release().into_iter().for_each(|(mut i, mut s)| { i.done(); s.done(); });
+        sw.release().into_iter().for_each(|(mut i, mut s)| {
+            i.done();
+            s.done();
+        });
     }
 
     #[test]
     fn no_fault_when_stat_high() {
-        let pins = make_pins(
-            [&[]; 4],
-            [&[T::get(State::High)], &[], &[], &[]],
-        );
+        let pins = make_pins([&[]; 4], [&[T::get(State::High)], &[], &[], &[]]);
         let mut sw = Ips4140hq::new(pins);
         assert!(!sw.fault(Channel::Ch0).unwrap());
-        sw.release().into_iter().for_each(|(mut i, mut s)| { i.done(); s.done(); });
+        sw.release().into_iter().for_each(|(mut i, mut s)| {
+            i.done();
+            s.done();
+        });
     }
 
     #[test]
@@ -234,7 +202,10 @@ mod tests {
         );
         let mut sw = Ips4140hq::new(pins);
         sw.set_all([true, false, true, false]).unwrap();
-        sw.release().into_iter().for_each(|(mut i, mut s)| { i.done(); s.done(); });
+        sw.release().into_iter().for_each(|(mut i, mut s)| {
+            i.done();
+            s.done();
+        });
     }
 
     #[test]
@@ -250,6 +221,9 @@ mod tests {
         );
         let mut sw = Ips4140hq::new(pins);
         assert!(sw.any_fault().unwrap());
-        sw.release().into_iter().for_each(|(mut i, mut s)| { i.done(); s.done(); });
+        sw.release().into_iter().for_each(|(mut i, mut s)| {
+            i.done();
+            s.done();
+        });
     }
 }

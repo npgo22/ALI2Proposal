@@ -59,21 +59,44 @@ pub struct FlrcPacketParams {
     pub sw_match: SwMatch,
     pub hdr_format: PktFormat,
     pub crc: Crc,
-    pub pld_len: u16
+    pub pld_len: u16,
 }
 
 impl FlrcPacketParams {
-    pub fn new(agc_pbl_len: AgcPblLen, sw_len: SwLen, sw_tx: SwTx, sw_match: SwMatch, hdr_format: PktFormat, crc: Crc, pld_len: u16) -> Self {
-        Self{agc_pbl_len, sw_len, sw_tx, sw_match, hdr_format, crc, pld_len}
+    pub fn new(
+        agc_pbl_len: AgcPblLen,
+        sw_len: SwLen,
+        sw_tx: SwTx,
+        sw_match: SwMatch,
+        hdr_format: PktFormat,
+        crc: Crc,
+        pld_len: u16,
+    ) -> Self {
+        Self {
+            agc_pbl_len,
+            sw_len,
+            sw_tx,
+            sw_match,
+            hdr_format,
+            crc,
+            pld_len,
+        }
     }
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set Modulation parameters: raw bitrate, coding rate and pulse shaping
-    pub async fn set_flrc_modulation(&mut self, bitrate: FlrcBitrate, cr: FlrcCr, pulse_shape: PulseShape) -> Result<(), Lr2021Error> {
+    pub async fn set_flrc_modulation(
+        &mut self,
+        bitrate: FlrcBitrate,
+        cr: FlrcCr,
+        pulse_shape: PulseShape,
+    ) -> Result<(), Lr2021Error> {
         let req = set_flrc_modulation_params_cmd(bitrate, cr, pulse_shape);
         self.cmd_wr(&req).await
     }
@@ -87,15 +110,21 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
             params.sw_match,
             params.hdr_format,
             params.crc,
-            params.pld_len);
+            params.pld_len,
+        );
         self.cmd_wr(&req).await
     }
 
     /// Configure one of the three possible syncword
-    pub async fn set_flrc_syncword(&mut self, sw_num: u8, syncword: u32, is_16b: bool) -> Result<(), Lr2021Error> {
-        let sw = if is_16b {syncword << 16} else {syncword};
+    pub async fn set_flrc_syncword(
+        &mut self,
+        sw_num: u8,
+        syncword: u32,
+        is_16b: bool,
+    ) -> Result<(), Lr2021Error> {
+        let sw = if is_16b { syncword << 16 } else { syncword };
         let req = set_flrc_syncword_cmd(sw_num, sw);
-        let req_s = if is_16b {&req[..5]} else {&req};
+        let req_s = if is_16b { &req[..5] } else { &req };
         self.cmd_wr(req_s).await
     }
 
@@ -114,5 +143,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_rd(&req, rsp.as_mut()).await?;
         Ok(rsp)
     }
-
 }

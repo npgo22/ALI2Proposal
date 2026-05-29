@@ -1,7 +1,7 @@
 // Flrc commands API
 
-use crate::status::Status;
 use super::PulseShape;
+use crate::status::Status;
 
 /// Bitrate and bandwidth combination
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -93,7 +93,11 @@ pub enum Crc {
 }
 
 /// Sets the modulation parameters for FLRC packets. FW configures respective modem registers. Will return CMD_FAIL in the status of the next command, if the packet type is not FLRC
-pub fn set_flrc_modulation_params_cmd(flrc_bitrate: FlrcBitrate, flrc_cr: FlrcCr, pulse_shape: PulseShape) -> [u8; 4] {
+pub fn set_flrc_modulation_params_cmd(
+    flrc_bitrate: FlrcBitrate,
+    flrc_cr: FlrcCr,
+    pulse_shape: PulseShape,
+) -> [u8; 4] {
     let mut cmd = [0u8; 4];
     cmd[0] = 0x02;
     cmd[1] = 0x48;
@@ -105,7 +109,15 @@ pub fn set_flrc_modulation_params_cmd(flrc_bitrate: FlrcBitrate, flrc_cr: FlrcCr
 }
 
 /// Sets the packet parameters for FLRC packets. FW configures respective modem registers
-pub fn set_flrc_packet_params_cmd(agc_pbl_len: AgcPblLen, sw_len: SwLen, sw_tx: SwTx, sw_match: SwMatch, pkt_format: PktFormat, crc: Crc, pld_len: u16) -> [u8; 6] {
+pub fn set_flrc_packet_params_cmd(
+    agc_pbl_len: AgcPblLen,
+    sw_len: SwLen,
+    sw_tx: SwTx,
+    sw_match: SwMatch,
+    pkt_format: PktFormat,
+    crc: Crc,
+    pld_len: u16,
+) -> [u8; 6] {
     let mut cmd = [0u8; 6];
     cmd[0] = 0x02;
     cmd[1] = 0x49;
@@ -164,20 +176,17 @@ impl FlrcRxStatsRsp {
 
     /// Total number of received packets
     pub fn pkt_rx(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Number of received packets with a CRC error
     pub fn crc_error(&self) -> u16 {
-        (self.0[5] as u16) |
-        ((self.0[4] as u16) << 8)
+        (self.0[5] as u16) | ((self.0[4] as u16) << 8)
     }
 
     /// Number of packets with a length error
     pub fn len_error(&self) -> u16 {
-        (self.0[7] as u16) |
-        ((self.0[6] as u16) << 8)
+        (self.0[7] as u16) | ((self.0[6] as u16) << 8)
     }
 }
 
@@ -204,20 +213,17 @@ impl FlrcPacketStatusRsp {
 
     /// Length of the last received packet in bytes
     pub fn pkt_len(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Average over last packet received of RSSI. Actual signal power is –rssi_avg/2 (dBm)
     pub fn rssi_avg(&self) -> u16 {
-        (((self.0[6] >> 2) & 0x1) as u16) |
-        ((self.0[4] as u16) << 1)
+        (((self.0[6] >> 2) & 0x1) as u16) | ((self.0[4] as u16) << 1)
     }
 
     /// Latch RSSI value after syncword detection. Actual signal power is –rssi_sync/2 (dBm)
     pub fn rssi_sync(&self) -> u16 {
-        ((self.0[6] & 0x1) as u16) |
-        ((self.0[5] as u16) << 1)
+        ((self.0[6] & 0x1) as u16) | ((self.0[5] as u16) << 1)
     }
 
     /// Detected syncword number of latest received packet

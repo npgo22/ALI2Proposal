@@ -2,7 +2,7 @@
 //!
 //! An async, no_std Rust driver for the Semtech LR2021 transceiver.
 //!
-//! The LR2021 is a versatile dual band (sub-GHz and 2.4GHz) radio transceiver that supports multiple 
+//! The LR2021 is a versatile dual band (sub-GHz and 2.4GHz) radio transceiver that supports multiple
 //! communication protocols and modulation schemes, making it suitable for a wide
 //! range of IoT and wireless applications.
 //!
@@ -86,34 +86,34 @@
 
 #![no_std]
 
+pub mod ble;
+pub mod bpsk_tx;
+pub mod cmd;
+mod constants;
+pub mod fifo;
+pub mod flrc;
+pub mod fsk;
+pub mod lora;
+pub mod lrfhss;
+pub mod ook;
+pub mod radio;
 pub mod status;
 pub mod system;
-pub mod fifo;
-pub mod cmd;
-pub mod radio;
-pub mod lora;
-pub mod ble;
-pub mod flrc;
-pub mod ook;
-pub mod fsk;
+pub mod wisun;
+pub mod wmbus;
 pub mod zigbee;
 pub mod zwave;
-pub mod lrfhss;
-pub mod wmbus;
-pub mod wisun;
-pub mod bpsk_tx;
-mod constants;
 
 use core::marker::PhantomData;
 
-use embassy_time::{with_timeout, Duration, Instant, Timer};
-use embedded_hal::digital::{OutputPin, InputPin};
+use embassy_time::{Duration, Instant, Timer, with_timeout};
+use embedded_hal::digital::{InputPin, OutputPin};
 use embedded_hal_async::{digital::Wait, spi::SpiBus};
 
-use status::{CmdStatus, Intr, Status};
-pub use cmd::{RxBw, PulseShape}; // Re-export Bandwidth enum as it is used for all packet types
+pub use cmd::{PulseShape, RxBw};
+use status::{CmdStatus, Intr, Status}; // Re-export Bandwidth enum as it is used for all packet types
 
-trait Sealed{}
+trait Sealed {}
 #[allow(private_bounds)]
 /// Sealed trait to implement two flavor of the driver where
 /// the busy pin can be either a simple input or one implemeting the Wait trait
@@ -126,12 +126,12 @@ pub trait BusyPin: Sealed {
 
 /// Zero-Size marker structure for Busy pin supporting only blocking operations (polling)
 pub struct BusyBlocking<I> {
-    _marker: PhantomData<I>
+    _marker: PhantomData<I>,
 }
 
 /// Zero-Size marker structure for Busy pin supporting async operations (implements Wait trait)
 pub struct BusyAsync<I> {
-    _marker: PhantomData<I>
+    _marker: PhantomData<I>,
 }
 impl<I> Sealed for BusyBlocking<I> {}
 impl<I> Sealed for BusyAsync<I> {}
@@ -172,12 +172,12 @@ impl<I: InputPin + Wait> BusyPin for BusyAsync<I> {
 /// Size of an the internal buffer set to the largest command (outside those with variable number of parameters)
 const BUFFER_SIZE: usize = 256;
 /// Command Buffer:
-pub struct CmdBuffer ([u8;BUFFER_SIZE+2]);
+pub struct CmdBuffer([u8; BUFFER_SIZE + 2]);
 
 impl CmdBuffer {
     /// Create a zero initialized buffer
     pub fn new() -> Self {
-        CmdBuffer([0;BUFFER_SIZE+2])
+        CmdBuffer([0; BUFFER_SIZE + 2])
     }
 
     /// Set first two byte to 0 corresponding to the NOP command
@@ -188,15 +188,16 @@ impl CmdBuffer {
 
     /// Return the first two bytes as a status
     pub fn status(&self) -> Status {
-        Status::from_array([self.0[0],self.0[1]])
+        Status::from_array([self.0[0], self.0[1]])
     }
 
     /// Update the status from a slice of bytes
     pub fn updt_status(&mut self, bytes: &[u8]) {
-        self.0.iter_mut()
+        self.0
+            .iter_mut()
             .zip(bytes)
             .take(2)
-            .for_each(|(s,&b)| *s = b);
+            .for_each(|(s, &b)| *s = b);
     }
 
     /// Return the command status (Ok, fail, ...)
@@ -228,9 +229,8 @@ impl AsMut<[u8]> for CmdBuffer {
     }
 }
 
-
 /// LR2021 Device
-pub struct Lr2021<O,SPI, M: BusyPin> {
+pub struct Lr2021<O, SPI, M: BusyPin> {
     /// Reset pin  (active low)
     nreset: O,
     /// Busy pin from the LR2021 indicating if the LR2021 is ready to handle commands
@@ -264,30 +264,49 @@ pub enum Lr2021Error {
 }
 
 // Create driver with busy pin not implementing wait
-impl<I,O,SPI> Lr2021<O,SPI, BusyBlocking<I>> where
-    I: InputPin, O: OutputPin, SPI: SpiBus<u8>
+impl<I, O, SPI> Lr2021<O, SPI, BusyBlocking<I>>
+where
+    I: InputPin,
+    O: OutputPin,
+    SPI: SpiBus<u8>,
 {
     /// Create a LR2021 Device with blocking access on the busy pin
     pub fn new_blocking(nreset: O, busy: I, spi: SPI, nss: O) -> Self {
-        Self { nreset, busy, spi, nss, buffer: CmdBuffer::new()}
+        Self {
+            nreset,
+            busy,
+            spi,
+            nss,
+            buffer: CmdBuffer::new(),
+        }
     }
-
 }
 
 // Create driver with busy pin implementing wait
-impl<I,O,SPI> Lr2021<O,SPI, BusyAsync<I>> where
-    I: InputPin + Wait, O: OutputPin, SPI: SpiBus<u8>
+impl<I, O, SPI> Lr2021<O, SPI, BusyAsync<I>>
+where
+    I: InputPin + Wait,
+    O: OutputPin,
+    SPI: SpiBus<u8>,
 {
     /// Create a LR2021 Device with async busy pin
     pub fn new(nreset: O, busy: I, spi: SPI, nss: O) -> Self {
-        Self { nreset, busy, spi, nss, buffer: CmdBuffer::new()}
+        Self {
+            nreset,
+            busy,
+            spi,
+            nss,
+            buffer: CmdBuffer::new(),
+        }
     }
 }
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Reset the chip
     pub async fn reset(&mut self) -> Result<(), Lr2021Error> {
         self.nreset.set_low().map_err(|_| Lr2021Error::Pin)?;
@@ -337,7 +356,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.nss.set_low().map_err(|_| Lr2021Error::Pin)?;
         let rsp_buf = &mut self.buffer.0[..req.len()];
         self.spi
-            .transfer(rsp_buf, req).await
+            .transfer(rsp_buf, req)
+            .await
             .map_err(|_| Lr2021Error::Spi)?;
         self.buffer.cmd_status().check()
     }
@@ -359,7 +379,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         // Read response by transfering a buffer starting with two 0 and replacing it by the read bytes
         self.nss.set_low().map_err(|_| Lr2021Error::Pin)?;
         self.spi
-            .transfer_in_place(rsp).await
+            .transfer_in_place(rsp)
+            .await
             .map_err(|_| Lr2021Error::Spi)?;
         self.nss.set_high().map_err(|_| Lr2021Error::Pin)?;
         // #[cfg(feature = "defmt")]{defmt::info!("[CMD RD] {:02x} => {:02x}", req, rsp);}
@@ -374,7 +395,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_wr_begin(opcode).await?;
         let rsp = &mut self.buffer.data_mut()[..data.len()];
         self.spi
-            .transfer(rsp, data).await
+            .transfer(rsp, data)
+            .await
             .map_err(|_| Lr2021Error::Spi)?;
         self.nss.set_high().map_err(|_| Lr2021Error::Pin)
     }
@@ -383,7 +405,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     pub async fn cmd_data_rw(&mut self, opcode: &[u8], data: &mut [u8]) -> Result<(), Lr2021Error> {
         self.cmd_wr_begin(opcode).await?;
         self.spi
-            .transfer_in_place(data).await
+            .transfer_in_place(data)
+            .await
             .map_err(|_| Lr2021Error::Spi)?;
         self.nss.set_high().map_err(|_| Lr2021Error::Pin)
     }
@@ -394,7 +417,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.wait_ready(Duration::from_millis(100)).await?;
         self.nss.set_low().map_err(|_| Lr2021Error::Pin)?;
         self.spi
-            .transfer_in_place(&mut self.buffer.as_mut()[..len]).await
+            .transfer_in_place(&mut self.buffer.as_mut()[..len])
+            .await
             .map_err(|_| Lr2021Error::Spi)?;
         self.nss.set_high().map_err(|_| Lr2021Error::Pin)
     }
@@ -408,7 +432,8 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         // Read response by transfering a buffer full of 0 and replacing it by the read bytes
         self.nss.set_low().map_err(|_| Lr2021Error::Pin)?;
         self.spi
-            .transfer_in_place(rsp).await
+            .transfer_in_place(rsp)
+            .await
             .map_err(|_| Lr2021Error::Spi)?;
         self.nss.set_high().map_err(|_| Lr2021Error::Pin)?;
         // Save the first two bytes from the response to keep the command status
@@ -422,5 +447,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.wait_ready(Duration::from_millis(100)).await?;
         self.nss.set_high().map_err(|_| Lr2021Error::Pin)
     }
-
 }

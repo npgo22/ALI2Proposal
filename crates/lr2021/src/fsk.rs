@@ -1,8 +1,8 @@
 //! # API related to FSK operations
 //!
 //! This module provides an API for configuring and operating the LR2021 chip for FSK (Frequency Shift Keying) modulation.
-//! This API is for a generic FSK modulation using a packet structure compatible with previous Semtech chips 
-//! (SX126x, SX127x, LR11xx). It supports fixed or dynamic length packets up to 511 bytes, with configurable 
+//! This API is for a generic FSK modulation using a packet structure compatible with previous Semtech chips
+//! (SX126x, SX127x, LR11xx). It supports fixed or dynamic length packets up to 511 bytes, with configurable
 //! CRC, address filtering, and whitening.
 //!
 //! ## Quick Start
@@ -64,12 +64,20 @@ use embedded_hal_async::spi::SpiBus;
 pub use super::cmd::cmd_fsk::*;
 use super::{BusyPin, Lr2021, Lr2021Error};
 
-impl<O,SPI, M> Lr2021<O,SPI, M> where
-    O: OutputPin, SPI: SpiBus<u8>, M: BusyPin
+impl<O, SPI, M> Lr2021<O, SPI, M>
+where
+    O: OutputPin,
+    SPI: SpiBus<u8>,
+    M: BusyPin,
 {
-
     /// Set Modulation parameters: raw bitrate, pulse shaping, Bandwidth and fdev
-    pub async fn set_fsk_modulation(&mut self, bitrate: u32, pulse_shape: PulseShape, rx_bw: RxBw, fdev: u32) -> Result<(), Lr2021Error> {
+    pub async fn set_fsk_modulation(
+        &mut self,
+        bitrate: u32,
+        pulse_shape: PulseShape,
+        rx_bw: RxBw,
+        fdev: u32,
+    ) -> Result<(), Lr2021Error> {
         let req = set_fsk_modulation_params_cmd(bitrate, pulse_shape, rx_bw, fdev);
         self.cmd_wr(&req).await
     }
@@ -77,20 +85,46 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
     // TODO: add dedicated struct and find a good default set of values
     #[allow(clippy::too_many_arguments)]
     /// Set packet parameters (preamble, length format, CRC, addressing, whitening)
-    pub async fn set_fsk_packet(&mut self, pbl_len_tx: u16, pbl_len_detect: PblLenDetect, pbl_long: bool, pld_len_unit: PldLenUnit, addr_comp: AddrComp, fsk_pkt_format: FskPktFormat, pld_len: u16, crc: Crc, dc_free: bool) -> Result<(), Lr2021Error> {
-        let req = set_fsk_packet_params_cmd(pbl_len_tx, pbl_len_detect, pbl_long, pld_len_unit, addr_comp, fsk_pkt_format, pld_len, crc, dc_free);
+    pub async fn set_fsk_packet(
+        &mut self,
+        pbl_len_tx: u16,
+        pbl_len_detect: PblLenDetect,
+        pbl_long: bool,
+        pld_len_unit: PldLenUnit,
+        addr_comp: AddrComp,
+        fsk_pkt_format: FskPktFormat,
+        pld_len: u16,
+        crc: Crc,
+        dc_free: bool,
+    ) -> Result<(), Lr2021Error> {
+        let req = set_fsk_packet_params_cmd(
+            pbl_len_tx,
+            pbl_len_detect,
+            pbl_long,
+            pld_len_unit,
+            addr_comp,
+            fsk_pkt_format,
+            pld_len,
+            crc,
+            dc_free,
+        );
         self.cmd_wr(&req).await
     }
 
     /// Configure syncword
-    pub async fn set_fsk_syncword(&mut self, syncword: u64, bit_order: BitOrder, nb_bits: u8) -> Result<(), Lr2021Error> {
+    pub async fn set_fsk_syncword(
+        &mut self,
+        syncword: u64,
+        bit_order: BitOrder,
+        nb_bits: u8,
+    ) -> Result<(), Lr2021Error> {
         let req = set_fsk_sync_word_cmd(syncword, bit_order, nb_bits);
         self.cmd_wr(&req).await
     }
 
     /// Enable long preamble support in FSK (more than 2048 symbols)
     pub async fn set_fsk_long_prmb_support(&mut self, en: bool) -> Result<(), Lr2021Error> {
-        self.cmd_wr(&[0x02, 0x04, if en {1} else {0}]).await
+        self.cmd_wr(&[0x02, 0x04, if en { 1 } else { 0 }]).await
     }
 
     /// Return length of last packet received
@@ -108,5 +142,4 @@ impl<O,SPI, M> Lr2021<O,SPI, M> where
         self.cmd_rd(&req, rsp.as_mut()).await?;
         Ok(rsp)
     }
-
 }

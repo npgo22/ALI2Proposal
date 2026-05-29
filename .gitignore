@@ -28,9 +28,7 @@ lcov.info
 # KiBot temporary files
 **/.kibot/
 
-# VSCode user-specific settings (extensions.json is intentionally committed)
-.vscode/settings.json
-.vscode/launch.json
+# VSCode user-specific stuff
 .vscode/*.code-workspace
 
 # Misc

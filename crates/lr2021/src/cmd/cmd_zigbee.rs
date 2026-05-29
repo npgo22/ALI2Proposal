@@ -1,7 +1,7 @@
 // Zigbee commands API
 
-use crate::status::Status;
 use super::RxBw;
+use crate::status::Status;
 
 /// The modulation and data rate to be used for RX and TX
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,7 +23,14 @@ pub enum FcsMode {
 }
 
 /// Sets the parameters for Zigbee packets
-pub fn set_zigbee_params_cmd(zigbee_mode: ZigbeeMode, rx_bw: RxBw, pld_len: u8, pbl_len_tx: u16, addr_filt_en: bool, fcs_mode: FcsMode) -> [u8; 8] {
+pub fn set_zigbee_params_cmd(
+    zigbee_mode: ZigbeeMode,
+    rx_bw: RxBw,
+    pld_len: u8,
+    pbl_len_tx: u16,
+    addr_filt_en: bool,
+    fcs_mode: FcsMode,
+) -> [u8; 8] {
     let mut cmd = [0u8; 8];
     cmd[0] = 0x02;
     cmd[1] = 0x9F;
@@ -33,7 +40,9 @@ pub fn set_zigbee_params_cmd(zigbee_mode: ZigbeeMode, rx_bw: RxBw, pld_len: u8, 
     cmd[4] |= pld_len;
     cmd[5] |= ((pbl_len_tx >> 8) & 0xFF) as u8;
     cmd[6] |= (pbl_len_tx & 0xFF) as u8;
-    if addr_filt_en { cmd[7] |= 4; }
+    if addr_filt_en {
+        cmd[7] |= 4;
+    }
     cmd[7] |= (fcs_mode as u8) & 0x1;
     cmd
 }
@@ -54,7 +63,12 @@ pub fn set_zigbee_packet_len_cmd(pld_len: u8) -> [u8; 3] {
 }
 
 /// Sets the Zigbee addresses for filtering in Rx. Frames that don't match the addresses raise an address error IRQ. When a packet is received, the destination address and PAN ID are both checked. Broadcast addresses are matched as well. Multi-cast is not supported or filtered
-pub fn set_zigbee_address_cmd(long_dest_addr: u64, short_dest_addr: u16, pan_id: u16, trans_id: u8) -> [u8; 15] {
+pub fn set_zigbee_address_cmd(
+    long_dest_addr: u64,
+    short_dest_addr: u16,
+    pan_id: u16,
+    trans_id: u8,
+) -> [u8; 15] {
     let mut cmd = [0u8; 15];
     cmd[0] = 0x02;
     cmd[1] = 0xA3;
@@ -104,20 +118,17 @@ impl ZigbeePacketStatusRsp {
 
     /// Length of the last received packet in bytes (including optional data added in the FIFO, crc, ...)
     pub fn pkt_len(&self) -> u16 {
-        (self.0[4] as u16) |
-        ((self.0[3] as u16) << 8)
+        (self.0[4] as u16) | ((self.0[3] as u16) << 8)
     }
 
     /// RSSI average over the last packet received. Actual signal power is –rssi_pkt/2 (dBm)
     pub fn rssi_avg(&self) -> u16 {
-        (((self.0[7] >> 2) & 0x1) as u16) |
-        ((self.0[5] as u16) << 1)
+        (((self.0[7] >> 2) & 0x1) as u16) | ((self.0[5] as u16) << 1)
     }
 
     /// Latched RSSI value after syncword detection. Actual signal power is –rssi_sync/2 (dBm)
     pub fn rssi_sync(&self) -> u16 {
-        ((self.0[7] & 0x1) as u16) |
-        ((self.0[6] as u16) << 1)
+        ((self.0[7] & 0x1) as u16) | ((self.0[6] as u16) << 1)
     }
 
     /// Link quality indicator (0.25dB)
@@ -149,20 +160,17 @@ impl ZigbeeRxStatsRsp {
 
     /// Total number of received packets
     pub fn pkt_rx(&self) -> u16 {
-        (self.0[3] as u16) |
-        ((self.0[2] as u16) << 8)
+        (self.0[3] as u16) | ((self.0[2] as u16) << 8)
     }
 
     /// Number of received packets with a CRC error
     pub fn crc_error(&self) -> u16 {
-        (self.0[5] as u16) |
-        ((self.0[4] as u16) << 8)
+        (self.0[5] as u16) | ((self.0[4] as u16) << 8)
     }
 
     /// Number of packets with a length error
     pub fn len_error(&self) -> u16 {
-        (self.0[7] as u16) |
-        ((self.0[6] as u16) << 8)
+        (self.0[7] as u16) | ((self.0[6] as u16) << 8)
     }
 }
 
