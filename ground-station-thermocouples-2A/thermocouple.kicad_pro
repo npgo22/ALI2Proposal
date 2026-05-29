@@ -94,11 +94,11 @@
           ""
         ],
         [
-          "clearance|134575000|94637500|662c276b-a61e-45f5-bc16-c7a18f5616e8|a58c16b9-1ff5-4947-99a1-17d2d22e759c",
+          "clearance|134912500|94637500|a58c16b9-1ff5-4947-99a1-17d2d22e759c|ef86ab34-7c2c-4b8e-b338-28ea00bd8d54",
           ""
         ],
         [
-          "clearance|134912500|95437500|08dc71e9-d82d-419d-b110-6c69049d19ac|662c276b-a61e-45f5-bc16-c7a18f5616e8",
+          "clearance|134912500|95437500|08dc71e9-d82d-419d-b110-6c69049d19ac|ef86ab34-7c2c-4b8e-b338-28ea00bd8d54",
           ""
         ],
         [
@@ -110,15 +110,19 @@
           ""
         ],
         [
-          "clearance|139600000|96925000|1184aef9-c72a-4c7a-8b14-b406ea30114e|e780c6ff-806e-4000-b152-6a71d14eccfe",
-          ""
-        ],
-        [
           "clearance|140000000|96125000|2fcf194f-fe0a-4d33-a1a2-8e5d5ab4f85b|e780c6ff-806e-4000-b152-6a71d14eccfe",
           ""
         ],
         [
+          "clearance|140000000|96925000|1184aef9-c72a-4c7a-8b14-b406ea30114e|d7c519b9-2884-4dc7-b4da-6c29a61c4cfa",
+          ""
+        ],
+        [
           "clearance|140000000|97662500|5cc3f52e-82bb-4335-aa80-cb2ef666cfa7|83466103-f6db-4d10-aaeb-3e9faf2a2516",
+          ""
+        ],
+        [
+          "items_not_allowed|127161200|73915000|5831fb1c-a27d-4c58-b546-40b28cc909ae|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
@@ -837,7 +841,7 @@
         "uuid": "0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
       }
     ],
-    "used_designators": "",
+    "used_designators": "SW1,R1-20,H1-4,U1-9,F1-3,D1-5,C1-48,Y1-2,#PWR1-82,J1-16",
     "variants": []
   },
   "sheets": [
