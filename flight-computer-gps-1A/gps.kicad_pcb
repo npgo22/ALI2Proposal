@@ -244,7 +244,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/969fb8e5-b472-4a24-bdf3-086f065f5b25")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.55 -0.9)
@@ -358,7 +358,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/7f2ce057-a654-4dbf-8eea-3e97ba671f18")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.55 -0.9)
@@ -496,7 +496,7 @@
 		(property ki_fp_filters "SOT?23?5*")
 		(path "/73597f9a-6ff4-4be4-99c7-4dfddcf6d14b")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.91 1.56)
@@ -882,7 +882,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/d2980afb-0c61-417b-be42-5bf26d05c972")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -984,7 +984,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/ae59c125-3b03-404a-b47c-421a92d35e6d")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -1098,7 +1098,7 @@
 		(property ki_fp_filters "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*")
 		(path "/e91b0dc9-94bb-4d0b-b770-45c5d55e34aa")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -3.885 0.5)
@@ -1451,7 +1451,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/1ba499e3-221e-479f-9364-1ae2a3933ef6")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.55 -0.9)
@@ -1565,7 +1565,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/8c8adeb5-4582-40e8-a8bc-06d7adc097ae")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -1679,7 +1679,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/daa8fb54-b598-468c-ac58-ba3d8a5e1426")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.55 -0.9)
@@ -1791,7 +1791,7 @@
 		(property ki_fp_filters "*Fuse*")
 		(path "/d7284351-ddfa-44e3-b821-239e4b0715e7")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr smd)
 		(fp_rect
 			(start -1.8 -0.95)
@@ -1942,7 +1942,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/a8723e59-5f3e-4837-9bd2-344ad589eeca")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -2044,7 +2044,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/601ee6bc-58a0-4f04-b22f-bb883505c105")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -2171,7 +2171,7 @@
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/c80a613c-4453-4714-af8c-5f41462fada8")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.2 -0.775)
@@ -2283,7 +2283,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/6aebfc2d-78b3-40c8-bdf4-d9a8ca8f61f3")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -2619,7 +2619,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/938b2ed3-1309-41b5-89c1-9d50ee91c242")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.3 0.75)
@@ -2765,7 +2765,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/a345aa08-8c84-45e4-b996-afdec6dba2f2")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -2879,7 +2879,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/7fb5cb91-9237-4e8e-9baf-719457679705")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -2993,7 +2993,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/d47cb30c-40f9-4ab1-b89c-fcc3fc547f5d")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -3107,7 +3107,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/75195837-46c2-4dc0-aa74-f1b35bd272b7")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -3219,7 +3219,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/0dc5efca-2263-4b88-a878-7a842cbc468f")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.38 1.27)
@@ -3501,7 +3501,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/69b21d72-4773-46fa-bcf8-59faaaf28a84")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -3615,7 +3615,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/5dd3d70a-e63c-44a5-b3c6-bdf930b61a0f")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.55 -0.9)
@@ -3729,7 +3729,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/c078571e-f310-4484-ba4a-3ffd45caf1e0")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -3843,7 +3843,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/9e43b8e7-6395-413a-9687-cc90cb1caeb8")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.25 -0.7)
@@ -3955,7 +3955,7 @@
 		(property ki_fp_filters "*SSOP*4.4x6.5mm*P0.65mm*")
 		(path "/a62ca150-5b86-497f-908d-bff6f45b9351")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.31 -3.385)
@@ -4402,7 +4402,7 @@
 		)
 		(path "/ffaa384a-3a48-4101-b658-85ae50bd2a70")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -6.21 8.11)
@@ -4919,7 +4919,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/0eccf5e2-925e-444a-82f6-667eae7eb3fe")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -1.55 -0.9)
@@ -5031,7 +5031,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/64314d98-eb0a-4f0d-a4e4-3038ed2bd1da")
 		(sheetname "/")
-		(sheetfile "GPS.kicad_sch")
+		(sheetfile "gps.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)

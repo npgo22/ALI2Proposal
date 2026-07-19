@@ -38,3 +38,4 @@ lcov.info
 __pycache__/
 *.pyc
 .python-version
+**/*.venv

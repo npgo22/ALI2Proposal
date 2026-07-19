@@ -3063,7 +3063,7 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
+		(property "Value" "+24V"
 			(at 45.72 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3495,7 +3495,7 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
+		(property "Value" "+24V"
 			(at 55.88 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3814,7 +3814,7 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
+		(property "Value" "+24V"
 			(at 109.22 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4234,7 +4234,7 @@
 				)
 			)
 		)
-		(property "Value" "+12V_SAFE"
+		(property "Value" "+24V_SAFE"
 			(at 99.06 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4469,7 +4469,7 @@
 				)
 			)
 		)
-		(property "Value" "+12V_SAFE"
+		(property "Value" "+24V_SAFE"
 			(at 55.88 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)

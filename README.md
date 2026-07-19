@@ -24,6 +24,9 @@ The ALI itself can continue to be used for years to come and this reworking of t
 
 Therefore, we propose this repository. Each of the modules serve a specific task, and are hooked to a common ethernet-based network which is far more performant than the original layout while simultaneously being easier to understand and expand. If you want more I/O, you can just simply add another board within a few minutes. Likewise, by opting for cutouts in the enclosure over dedicated port holes, it is also far easier to revise significant parts of the design. 
 
+#### Power
+This system is +5V and +24V only, with +3.3V regulated on each board.
+
 ### CANBUS vs Ethernet
 On the ground station, we are planning to use Ethernet instead of CANBUS. While this means our session protocol will not be tested in a real-world hotfire scenario, it does mean we can fully exploit each of the features offered by ethernet:
 - Higher bandwidth (upwards of ~50x) means we don't have to throttle anything including error logging
@@ -41,8 +44,12 @@ Each of the modules will have a CAN transceiver anyway available for testing.
 #### Pending (Awaiting Review, etc.)
 `chickenstick-locator-1A`
 `flight-computer-gps-1A`
-`ground-station-pressure-transducers-1B`
 `injector-accelerometer-1A`
+`ground-station-valve-driver-1A`
+`ground-station-pressure-transducers-1B`
+`ground-station-loadcells-1A`
+`ground-station-io-frontend-1A`
+`flight-level-sensor-1A`
 `ground-station-thermocouples-2A`
 
 #### Under Development
@@ -134,7 +141,7 @@ make changelog
 - Update .ioc files for several projects
 - Import other boards
 - Clean up per-project layouts
-- Standardize kicad layouts
+- Standardize KiCad layouts
 - Import APRLPrints to repo
 - Generally clean things up
 - CAD models for the actual enclosure
@@ -148,3 +155,8 @@ make changelog
 - Old code (incl thermocouple 1A's CubeMX and Embassy variants)
 - Prototypes (pending ordering)
 - ALI ADC hardware (pending import)
+
+## AI Usage
+You may use AI to research. Do *NOT* place AI generated anything in this repo. We evaluated it (as seen previously in this repo) and wasted hours troubleshooting things nobody fully understood because a person did not create it. It still needs about 5-10 years to bake before it can do actual electrical engineering. 
+
+That being said, feel free to use it to automate really crappy, redundant tasks, such as making register maps in firmware and making pin maps to rapidly create symbols in KiCad 10+.

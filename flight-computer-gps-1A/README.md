@@ -5,5 +5,5 @@ Flight computer board with GPS integration.
 ## KiBot
 
 ```sh
-kibot -c flight-computer-gps-v1.kibot.yaml
+kibot -c gps.kibot.yaml
 ```

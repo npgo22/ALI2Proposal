@@ -122,70 +122,6 @@
           ""
         ],
         [
-          "hole_clearance|105037500|103425000|aafff8d4-7b02-498e-b7b9-db5ee896f648|7e615b12-2d9d-484a-9d0d-e7b43ae573ca",
-          ""
-        ],
-        [
-          "hole_clearance|105037500|110125000|a05cf20f-cdba-40fc-928a-79fdbd85a2dd|9a4bbe28-19de-42b1-86da-014579fbc81b",
-          ""
-        ],
-        [
-          "hole_clearance|105037500|116938243|bbd8eec4-fbe1-4d16-bb7d-10c20475bb94|41079738-856e-4083-9415-03765a956103",
-          ""
-        ],
-        [
-          "hole_clearance|105037500|123925000|6b778d9e-0fe8-45e9-8b11-e6ba696c6825|42f57c4d-cd01-4d22-bdc8-195663635a0c",
-          ""
-        ],
-        [
-          "hole_clearance|105037500|82625000|9e246d0d-2cf9-4eaa-a631-f41240056e02|80d42d4a-cb2b-44b7-92dc-edfa5c4de162",
-          ""
-        ],
-        [
-          "hole_clearance|105037500|89438243|a24dd050-2dc8-4c89-94df-42f95d545601|96c97ce9-b8f0-4844-8fdd-bd090e7be830",
-          ""
-        ],
-        [
-          "hole_clearance|105037500|96425000|049dc839-d4ac-47e2-935a-fd3861b2f533|013d5a16-4104-4bfb-82ae-54b96ca8d813",
-          ""
-        ],
-        [
-          "hole_clearance|105062500|75825000|8b608512-ffcb-49a7-ab0c-ad08a1d7f5b6|08df2ae1-cfd7-4fa5-9383-a8a5b247e4c7",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|103425000|aafff8d4-7b02-498e-b7b9-db5ee896f648|1df61b56-1581-48ce-9f03-a0828f7a9591",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|110125000|a05cf20f-cdba-40fc-928a-79fdbd85a2dd|ff961923-b8bb-45ee-bbbf-b74453aa82a9",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|116938243|bbd8eec4-fbe1-4d16-bb7d-10c20475bb94|3f56a131-6075-4c94-b6db-34a562933a9e",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|123925000|6b778d9e-0fe8-45e9-8b11-e6ba696c6825|f477c334-4c87-4786-bcbf-5ede26fe684a",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|82625000|9e246d0d-2cf9-4eaa-a631-f41240056e02|1f0278ef-afea-4572-994e-b6e7ae4045dd",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|89438243|a24dd050-2dc8-4c89-94df-42f95d545601|ec8bb6b8-ee7a-4a7e-a1aa-261d57a242f2",
-          ""
-        ],
-        [
-          "hole_clearance|105537500|96425000|049dc839-d4ac-47e2-935a-fd3861b2f533|84d00bad-b18e-4daa-a547-39b7b8f5d8f5",
-          ""
-        ],
-        [
-          "hole_clearance|105562500|75825000|8b608512-ffcb-49a7-ab0c-ad08a1d7f5b6|3dfe6b12-2f4b-4bdf-ab75-f8eedba03227",
-          ""
-        ],
-        [
           "starved_thermal|120582500|77325000|e5030963-0f1a-454d-a229-a2805cc7cf8a|3e9bb034-3963-4b2d-a551-41c7eb263cd5|B.Cu",
           ""
         ],
@@ -634,7 +570,7 @@
     ]
   },
   "meta": {
-    "filename": "PT.kicad_pro",
+    "filename": "pressure.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -900,8 +836,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "PT.kicad_sch",
-        "name": "PT",
+        "filename": "pressure.kicad_sch",
+        "name": "pressure",
         "uuid": "0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
       }
     ],
@@ -911,7 +847,7 @@
   "sheets": [
     [
       "0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666",
-      "PT"
+      "pressure"
     ],
     [
       "3c5beecf-74b1-48fe-ad8e-ae30f52b972a",

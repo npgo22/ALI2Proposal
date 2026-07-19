@@ -6349,7 +6349,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "07a4c55f-96f5-462b-97ce-ca26cb039099")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR047"
 			(at 158.75 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -6409,7 +6409,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR044")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -6427,7 +6427,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1338db50-82a8-4cf4-9c61-23930d81485a")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR045"
 			(at 43.18 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6487,7 +6487,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR042")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -6782,7 +6782,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "23ecb5bd-0d70-4c9c-ae41-d51486ad2dab")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR061"
 			(at 27.94 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -6843,7 +6843,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR058")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -7077,7 +7077,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "39a8829d-145d-4094-bc21-55c6b0531ced")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR038"
 			(at 71.12 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -7137,7 +7137,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR035")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -7234,7 +7234,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "40c5b92c-7c72-4230-bed0-d8dd350d34dd")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR058"
 			(at 203.2 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -7295,7 +7295,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR055")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -7312,7 +7312,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "41b635f6-b8e4-4b0d-bcc5-c1ea00919c4d")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR042"
 			(at 231.14 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7373,7 +7373,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR039")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -7391,7 +7391,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "431f298f-5a9d-4b81-a974-9b0e1635ced0")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR055"
 			(at 78.74 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7452,7 +7452,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR052")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -7815,7 +7815,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5e1af89c-bbab-403b-a63a-45e8d8966e10")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR050"
 			(at 158.75 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -7876,7 +7876,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR047")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -7894,7 +7894,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6075e943-2ceb-4641-9cfd-b01688f0b584")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR048"
 			(at 231.14 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -7955,7 +7955,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR045")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -8053,7 +8053,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a36c2c3-057d-440c-a2b6-6db3e8179320")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR043"
 			(at 100.33 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -8114,7 +8114,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR040")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -8132,7 +8132,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6aa98b5b-7b01-41e1-83c4-b9f1ece69bc8")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR049"
 			(at 190.5 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8193,7 +8193,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR046")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -8304,7 +8304,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6effe5f9-7bec-4d9d-a00c-f3b9c3182611")
-		(property "Reference" "U4"
+		(property "Reference" "U5"
 			(at 192.6433 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8387,7 +8387,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "U4")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -8591,7 +8591,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7067e3c7-8ee1-4ec3-b2ff-4ac6ea49a800")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR041"
 			(at 179.07 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -8652,7 +8652,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR038")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -9032,7 +9032,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7ee944de-e53a-4082-8b60-726d111ce978")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR059"
 			(at 157.48 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -9093,7 +9093,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR056")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -9110,7 +9110,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "81fd96dc-c964-42c8-b270-9cbc206634ea")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR044"
 			(at 224.79 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -9171,7 +9171,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR041")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -9189,7 +9189,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "83f5cd82-565b-4511-8b5b-718b2273adc8")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR052"
 			(at 119.38 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -9250,7 +9250,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR049")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -9268,7 +9268,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "92b6781c-cfa4-4892-adbd-1f4bda303251")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR053"
 			(at 99.06 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -9329,7 +9329,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR050")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -9533,7 +9533,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "98eb2239-4eac-4dfa-8870-7da994a23d5e")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR039"
 			(at 179.07 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -9593,7 +9593,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR036")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -9704,7 +9704,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fa1daa9-21f7-4135-a81f-c8982b224fe3")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR056"
 			(at 229.87 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -9765,7 +9765,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR053")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -9969,7 +9969,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b440b6c4-9d17-48bf-b401-ee27a67fbefd")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR051"
 			(at 46.99 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -10030,7 +10030,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR048")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -10048,7 +10048,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b4b060cf-b5f1-4f89-8649-4dd133273f98")
-		(property "Reference" "U5"
+		(property "Reference" "U6"
 			(at 80.8833 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10193,7 +10193,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "U5")
+					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -10211,7 +10211,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bafa285d-6890-4a68-af23-aa2d9abbac70")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR060"
 			(at 220.98 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10272,7 +10272,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR057")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -10290,7 +10290,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bc3d4a62-6001-45f9-bac0-8178aff5fa11")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR057"
 			(at 198.12 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -10351,7 +10351,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR054")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -10369,7 +10369,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bc820fc2-2b48-4f7f-b952-660c53eac781")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR054"
 			(at 157.48 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10429,7 +10429,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR051")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -10447,7 +10447,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "be07d9dd-1483-4685-a3ee-8ecd7bb3977d")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR040"
 			(at 19.05 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10508,7 +10508,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR037")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -10712,7 +10712,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e71b64a3-8f81-47a5-9124-fb78c394ceb9")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR046"
 			(at 134.62 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10772,7 +10772,7 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/c277875e-7a4a-49a6-a853-f4b1010be12e"
-					(reference "#PWR043")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)

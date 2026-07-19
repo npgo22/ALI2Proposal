@@ -169,6 +169,363 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:LED_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at -1.27 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "LED_Small"
+				(at -4.445 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pin" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode light-emitting-diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_Small_0_1"
+				(polyline
+					(pts
+						(xy -0.762 -1.016) (xy -0.762 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.762) (xy -0.508 1.27) (xy -0.254 1.27) (xy -0.508 1.27) (xy -0.508 1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.27) (xy 0 1.778) (xy 0.254 1.778) (xy 0 1.778) (xy 0 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.016) (xy -0.762 0) (xy 0.762 1.016) (xy 0.762 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy -0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_Small_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.778)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.778)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R_Small_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0.762 0.508 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "R_Small_US"
+				(at 0.762 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, small US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "r resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Small_US_1_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Sensor_Temperature:MAX31856"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -753,6 +1110,145 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+3.3V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3.3V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3.3V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3.3V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -1031,6 +1527,12 @@
 		(uuid "c0255fa2-f948-46c8-9cc6-b51a24ffd1d2")
 	)
 	(junction
+		(at 170.18 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "02155357-f0ca-422f-a51d-759bf2f9686d")
+	)
+	(junction
 		(at 121.92 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1059,6 +1561,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "86c82d17-f7da-4889-ac06-aa62e0f75963")
+	)
+	(junction
+		(at 179.07 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "975c6a03-97eb-4e84-80df-50348c192001")
 	)
 	(junction
 		(at 148.59 90.17)
@@ -1306,6 +1814,16 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 85.09) (xy 170.18 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74b4a41f-c3ee-4049-ac8b-e68f89f67f12")
+	)
+	(wire
+		(pts
 			(xy 148.59 90.17) (xy 148.59 91.44)
 		)
 		(stroke
@@ -1333,6 +1851,16 @@
 			(type default)
 		)
 		(uuid "7a8f0566-8d1c-4a05-815b-6df16d9805d9")
+	)
+	(wire
+		(pts
+			(xy 170.18 97.79) (xy 170.18 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c5af2d3-75ab-4699-9718-cb01380713a0")
 	)
 	(wire
 		(pts
@@ -1366,13 +1894,23 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 99.06) (xy 166.37 99.06)
+			(xy 163.83 99.06) (xy 179.07 99.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "96a7511c-0edb-458a-a519-834ed0ccf112")
+	)
+	(wire
+		(pts
+			(xy 179.07 99.06) (xy 186.69 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98c36d74-a0d2-405e-9977-2d686aca4d8e")
 	)
 	(wire
 		(pts
@@ -1403,6 +1941,16 @@
 			(type default)
 		)
 		(uuid "a05663ce-59b0-4fde-8c18-e870737cfe2a")
+	)
+	(wire
+		(pts
+			(xy 179.07 97.79) (xy 179.07 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0b8885e-42c4-4f9b-ac2f-ca5a7949d0e8")
 	)
 	(wire
 		(pts
@@ -1456,6 +2004,16 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 101.6) (xy 186.69 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9031216-6719-46b2-a0be-24a20e55b360")
+	)
+	(wire
+		(pts
 			(xy 120.65 109.22) (xy 119.38 109.22)
 		)
 		(stroke
@@ -1463,6 +2021,16 @@
 			(type default)
 		)
 		(uuid "c9d91675-7319-4e19-85ae-d6321255a345")
+	)
+	(wire
+		(pts
+			(xy 179.07 92.71) (xy 179.07 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd2f65cc-07e0-4e68-9c05-c9319a97d44b")
 	)
 	(wire
 		(pts
@@ -1516,6 +2084,16 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 92.71) (xy 170.18 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eea42fe1-703c-48bf-a788-311b636fa26d")
+	)
+	(wire
+		(pts
 			(xy 123.19 101.6) (xy 133.35 101.6)
 		)
 		(stroke
@@ -1526,13 +2104,23 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 101.6) (xy 166.37 101.6)
+			(xy 163.83 101.6) (xy 170.18 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "f2babd72-b399-44a9-b4f4-d17adf469fbf")
+	)
+	(wire
+		(pts
+			(xy 179.07 85.09) (xy 179.07 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6d6d321-b88d-49c0-a706-bf2745352bb0")
 	)
 	(wire
 		(pts
@@ -1577,7 +2165,7 @@
 	)
 	(hierarchical_label "~{FAULT}"
 		(shape output)
-		(at 166.37 101.6 0)
+		(at 186.69 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1610,7 +2198,7 @@
 	)
 	(hierarchical_label "~{DRDY}"
 		(shape input)
-		(at 166.37 99.06 0)
+		(at 186.69 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1642,7 +2230,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2150e812-a45f-4f33-9d24-0d54488595d0")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR068"
 			(at 148.59 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -1703,19 +2291,19 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "#PWR081")
+					(reference "#PWR092")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "#PWR069")
+					(reference "#PWR076")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "#PWR063")
+					(reference "#PWR068")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "#PWR075")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -1838,7 +2426,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2a77a5a7-eb57-4177-9fd3-49c18578d37d")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR067"
 			(at 120.65 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -1899,19 +2487,19 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "#PWR080")
+					(reference "#PWR091")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "#PWR068")
+					(reference "#PWR075")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "#PWR062")
+					(reference "#PWR067")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "#PWR074")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -2023,6 +2611,100 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Small_US")
+		(at 170.18 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "39b8880d-2494-476d-a993-7fca5ef5d68d")
+		(property "Reference" "R21"
+			(at 172.72 87.6299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 172.72 90.1699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:R_0603"
+			(at 170.18 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small US symbol"
+			(at 170.18 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "05750bb9-ef33-4ce0-8fec-6df39bcb6121")
+		)
+		(pin "1"
+			(uuid "e355c2c4-231b-4677-883c-0affce98ef42")
+		)
+		(instances
+			(project "thermocouple"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
+					(reference "R27")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
+					(reference "R23")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
+					(reference "R21")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 153.67 123.19 0)
 		(unit 1)
@@ -2034,7 +2716,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3f58bab2-617a-4317-8cfd-150e27be1634")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR069"
 			(at 153.67 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2095,19 +2777,214 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "#PWR082")
+					(reference "#PWR093")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "#PWR070")
+					(reference "#PWR077")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "#PWR064")
+					(reference "#PWR069")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "#PWR076")
+					(reference "#PWR085")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 170.18 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "50f556c8-467e-449e-92ec-181112923881")
+		(property "Reference" "#PWR063"
+			(at 170.18 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 170.18 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 170.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d227ed2a-16b6-483c-9cb0-5aba61d49a91")
+		)
+		(instances
+			(project "thermocouple"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
+					(reference "#PWR087")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
+					(reference "#PWR071")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
+					(reference "#PWR063")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
+					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED_Small")
+		(at 179.07 95.25 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "55dbb771-79a0-40ae-8db6-b30e70e2816d")
+		(property "Reference" "D7"
+			(at 181.102 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED"
+			(at 181.61 96.4564 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "APRLPrints:LED_0603"
+			(at 179.07 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 179.07 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pin" "1=K 2=A"
+			(at 179.07 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ab94ce2-525d-4d2f-93e1-6eddbe979059")
+		)
+		(pin "2"
+			(uuid "445ad3a1-76a2-4454-a0d4-5a9c2f0afc80")
+		)
+		(instances
+			(project "thermocouple"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
+					(reference "D13")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
+					(reference "D9")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
+					(reference "D7")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
+					(reference "D11")
 					(unit 1)
 				)
 			)
@@ -2125,7 +3002,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "750719b1-8326-4fe9-b926-3e99e9799410")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR066"
 			(at 129.54 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2186,19 +3063,19 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "#PWR079")
+					(reference "#PWR090")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "#PWR067")
+					(reference "#PWR074")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "#PWR061")
+					(reference "#PWR066")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "#PWR073")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -2299,6 +3176,96 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3.3V")
+		(at 179.07 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "83064679-1ab5-48cc-acc0-e7ad8abfff51")
+		(property "Reference" "#PWR064"
+			(at 179.07 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 179.07 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e2f95430-37da-49b5-a3f3-552c508e5186")
+		)
+		(instances
+			(project "thermocouple"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
+					(reference "#PWR088")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
+					(reference "#PWR072")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
+					(reference "#PWR064")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
+					(reference "#PWR080")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 121.92 86.36 0)
 		(unit 1)
@@ -2310,7 +3277,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "883c2bf1-e030-4180-bb56-fa966b85331d")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR065"
 			(at 121.92 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -2371,19 +3338,124 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "#PWR078")
+					(reference "#PWR089")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "#PWR066")
+					(reference "#PWR073")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "#PWR060")
+					(reference "#PWR065")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "#PWR072")
+					(reference "#PWR081")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED_Small")
+		(at 170.18 95.25 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8abd32fe-4079-4fba-893a-29e8b3a0a21e")
+		(property "Reference" "D6"
+			(at 172.212 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED"
+			(at 172.72 96.4564 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "APRLPrints:LED_0603"
+			(at 170.18 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 170.18 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pin" "1=K 2=A"
+			(at 170.18 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0ca7a883-27f8-45d0-81d5-b084ca0c1bc1")
+		)
+		(pin "2"
+			(uuid "f92cbb43-b127-4e15-ac76-63de7e9c870e")
+		)
+		(instances
+			(project "thermocouple"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
+					(reference "D12")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
+					(reference "D8")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
+					(reference "D6")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
+					(reference "D10")
 					(unit 1)
 				)
 			)
@@ -2611,7 +3683,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d4b71cfb-77d1-4d16-88fe-bb94b0dbbfbc")
-		(property "Reference" "U6"
+		(property "Reference" "U7"
 			(at 155.8133 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2712,19 +3784,19 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "U9")
+					(reference "U10")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "U7")
+					(reference "U8")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "U6")
+					(reference "U7")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "U8")
+					(reference "U9")
 					(unit 1)
 				)
 			)
@@ -2742,7 +3814,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d6dd505b-adfb-4f8b-87bc-36b74b4ee5a0")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR062"
 			(at 121.92 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2802,19 +3874,19 @@
 		(instances
 			(project "thermocouple"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
-					(reference "#PWR077")
+					(reference "#PWR086")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
-					(reference "#PWR065")
+					(reference "#PWR070")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
-					(reference "#PWR059")
+					(reference "#PWR062")
 					(unit 1)
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
-					(reference "#PWR071")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -2920,6 +3992,100 @@
 				)
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
 					(reference "C41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small_US")
+		(at 179.07 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f1fb1b17-2cb7-4e97-8133-cee3f5373d7b")
+		(property "Reference" "R22"
+			(at 181.61 87.6299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 181.61 90.1699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:R_0603"
+			(at 179.07 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small US symbol"
+			(at 179.07 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "70b61509-a21e-4d0a-8944-42078e9338ec")
+		)
+		(pin "1"
+			(uuid "60fd6b22-acb5-455a-9e5c-f290607536ca")
+		)
+		(instances
+			(project "thermocouple"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/41bcdb9a-9423-47aa-b157-86ca29dd918e"
+					(reference "R28")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/9569e0c2-9dc8-47a0-8347-dcaf3353a996"
+					(reference "R24")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/de3cef6c-f0bf-43f9-bc77-3e59044b84fe"
+					(reference "R22")
+					(unit 1)
+				)
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666/e08ef5f6-50ce-46ec-944d-d6c2ddd7214f"
+					(reference "R26")
 					(unit 1)
 				)
 			)

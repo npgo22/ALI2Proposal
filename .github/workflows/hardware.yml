@@ -47,8 +47,8 @@ jobs:
 
           - name: gps
             dir:  flight-computer-gps-1A
-            sch:  flight-computer-gps-1A.kicad_sch
-            pcb:  flight-computer-gps-1A.kicad_pcb
+            sch:  gps.kicad_sch
+            pcb:  gps.kicad_pcb
 
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +57,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run KiBot
-        uses: INTI-CMNB/KiBot@v2_k9
+        uses: INTI-CMNB/KiBot@v2_k10
         with:
           config:  kibot.yaml
           schema:  ${{ matrix.dir }}/${{ matrix.sch }}

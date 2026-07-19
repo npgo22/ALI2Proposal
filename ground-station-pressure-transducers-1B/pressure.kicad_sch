@@ -112,6 +112,365 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "libpt:Conn_02x01_MountingPin"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_02x01_MountingPin"
+				(at 2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_2x??-1MP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_02x01_MountingPin_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 3.81 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 0.127)
+					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "Conn_02x01_MountingPin_2_1"
+				(rectangle
+					(start -1.27 0)
+					(end 3.81 -1.27)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 -2.032) (xy 2.286 -2.032)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "Mounting"
+					(at 1.27 -1.651 0)
+					(effects
+						(font
+							(size 0.381 0.381)
+						)
+					)
+				)
+				(pin passive line
+					(at 1.27 -5.08 90)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+24V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+24V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+24V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+24V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+24V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(rectangle
 		(start 17.78 176.53)
@@ -135,6 +494,16 @@
 		)
 		(uuid "1589c517-2ce1-459f-8b94-1a969cf09b1b")
 	)
+	(text "Left floating\nfor solderability"
+		(exclude_from_sim no)
+		(at 250.698 101.854 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "987f5e8e-37e6-4299-b102-6d5973c4d286")
+	)
 	(text "Mounting Holes"
 		(exclude_from_sim no)
 		(at 26.67 175.26 0)
@@ -152,16 +521,90 @@
 		(uuid "0c1b0093-fae4-41f0-9260-c7c16c2cd454")
 	)
 	(junction
+		(at 236.22 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f2cce31-8221-45f4-b115-4584f3e99ffc")
+	)
+	(junction
+		(at 236.22 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1d7731d9-06e4-486d-8016-0e95ba95733a")
+	)
+	(junction
 		(at 173.99 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "79d92752-248e-480c-bcf9-8c148f8e3319")
 	)
 	(junction
+		(at 236.22 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8807e06f-6963-43f7-b9f5-486cf48a0a72")
+	)
+	(junction
+		(at 236.22 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b8b5478-f392-4aac-9c28-a2dccbbaa576")
+	)
+	(junction
 		(at 179.07 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9bb4011c-76cf-4483-a861-37c98ec144a3")
+	)
+	(junction
+		(at 236.22 143.51)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a8eddb12-cde1-4101-bdbc-fb28e7ef4fcb")
+	)
+	(junction
+		(at 236.22 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c0bb3b85-cad2-4ee0-a4c1-5dca2dbdfc9e")
+	)
+	(junction
+		(at 236.22 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c9ac10b8-07d2-448b-811e-03055dc99489")
+	)
+	(no_connect
+		(at 254 114.3)
+		(uuid "1f830f6a-fade-4f36-a2a7-481d1fac79aa")
+	)
+	(no_connect
+		(at 254 139.7)
+		(uuid "37c7d9d5-a4e2-451e-a311-d57870c8ff0e")
+	)
+	(no_connect
+		(at 254 127)
+		(uuid "5e513f72-9508-4b8d-80e5-ea169d66c0f1")
+	)
+	(no_connect
+		(at 254 152.4)
+		(uuid "72b04faa-b5ea-4cde-a14b-2b90c811932d")
+	)
+	(no_connect
+		(at 254 133.35)
+		(uuid "7bf2a86e-e2bf-4d36-af7f-da6154fde3a6")
+	)
+	(no_connect
+		(at 254 107.95)
+		(uuid "81442611-728b-4e64-8ef3-dda1586e1a13")
+	)
+	(no_connect
+		(at 254 146.05)
+		(uuid "919df579-ba05-4a08-ba2d-71803e1c200a")
+	)
+	(no_connect
+		(at 254 120.65)
+		(uuid "b9a98264-ebf0-47a7-b258-8939fc7f68f8")
 	)
 	(wire
 		(pts
@@ -195,6 +638,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 143.51) (xy 236.22 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b90c4f6-a182-4870-a67b-464c226252f6")
+	)
+	(wire
+		(pts
 			(xy 163.83 156.21) (xy 181.61 156.21)
 		)
 		(stroke
@@ -212,6 +665,16 @@
 			(type default)
 		)
 		(uuid "1d06abdd-059a-4436-985c-64f0b2ea04be")
+	)
+	(wire
+		(pts
+			(xy 205.74 120.65) (xy 220.98 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e509b57-f307-47e4-bf33-6425b19a57f3")
 	)
 	(wire
 		(pts
@@ -245,6 +708,46 @@
 	)
 	(wire
 		(pts
+			(xy 205.74 124.46) (xy 220.98 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bdfd9fc-fd59-476f-9557-fdc9fcdfcddd")
+	)
+	(wire
+		(pts
+			(xy 236.22 109.22) (xy 236.22 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d233fe5-9205-4da5-8e16-5ca69d1c85bf")
+	)
+	(wire
+		(pts
+			(xy 220.98 147.32) (xy 205.74 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31a2f37a-89fa-40e6-8b90-d44da5133ce1")
+	)
+	(wire
+		(pts
+			(xy 236.22 116.84) (xy 236.22 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ceba9c6-cfac-4931-8603-5903b6cbf9d0")
+	)
+	(wire
+		(pts
 			(xy 158.75 138.43) (xy 166.37 138.43)
 		)
 		(stroke
@@ -252,6 +755,26 @@
 			(type default)
 		)
 		(uuid "4510edeb-0bb1-46cb-9875-46152435d5dd")
+	)
+	(wire
+		(pts
+			(xy 236.22 139.7) (xy 236.22 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "456d0713-3aae-4070-ac90-e3133225778b")
+	)
+	(wire
+		(pts
+			(xy 236.22 143.51) (xy 233.68 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "461e694a-5609-4520-802c-4173a4001da4")
 	)
 	(wire
 		(pts
@@ -275,6 +798,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 120.65) (xy 236.22 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ac0018d-6673-4b11-bc07-9465cc73f151")
+	)
+	(wire
+		(pts
 			(xy 173.99 144.78) (xy 181.61 144.78)
 		)
 		(stroke
@@ -295,6 +828,26 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 147.32) (xy 233.68 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69f7e649-27a7-4845-b6ce-eeb0a0398d0b")
+	)
+	(wire
+		(pts
+			(xy 236.22 147.32) (xy 236.22 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c524d00-76ae-435c-b682-4e8f32c31aba")
+	)
+	(wire
+		(pts
 			(xy 171.45 148.59) (xy 181.61 148.59)
 		)
 		(stroke
@@ -312,6 +865,36 @@
 			(type default)
 		)
 		(uuid "71fef803-9e67-4524-aab7-bbc9df8d1629")
+	)
+	(wire
+		(pts
+			(xy 236.22 139.7) (xy 233.68 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72fcddcc-19a3-4962-a82e-d963dc423de9")
+	)
+	(wire
+		(pts
+			(xy 236.22 124.46) (xy 236.22 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "756fda6b-069d-44fe-a534-d73bd7fdfdcc")
+	)
+	(wire
+		(pts
+			(xy 205.74 113.03) (xy 220.98 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a43458a-93d8-49a3-b64d-f8bd36101086")
 	)
 	(wire
 		(pts
@@ -355,6 +938,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 116.84) (xy 233.68 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fb890a2-acc9-434a-898d-75ccfed41919")
+	)
+	(wire
+		(pts
 			(xy 176.53 115.57) (xy 176.53 142.24)
 		)
 		(stroke
@@ -395,6 +988,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 113.03) (xy 236.22 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3d90901-13cc-4dcb-9f18-eb8036b87c7a")
+	)
+	(wire
+		(pts
 			(xy 158.75 135.89) (xy 168.91 135.89)
 		)
 		(stroke
@@ -402,6 +1005,16 @@
 			(type default)
 		)
 		(uuid "a6ec070b-f80c-4dd8-ae16-c98cde759f40")
+	)
+	(wire
+		(pts
+			(xy 220.98 139.7) (xy 205.74 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad282589-19a8-446a-a49c-fab42931988b")
 	)
 	(wire
 		(pts
@@ -425,6 +1038,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 151.13) (xy 233.68 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4db30eb-3880-46ab-94fc-035c28e92f11")
+	)
+	(wire
+		(pts
 			(xy 158.75 121.92) (xy 181.61 121.92)
 		)
 		(stroke
@@ -442,6 +1065,16 @@
 			(type default)
 		)
 		(uuid "bcf5074e-b7fe-4c0d-a752-4de97bffe04c")
+	)
+	(wire
+		(pts
+			(xy 220.98 151.13) (xy 205.74 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c173a3e1-9789-4645-a4aa-75c3e433d4e2")
 	)
 	(wire
 		(pts
@@ -482,6 +1115,26 @@
 			(type default)
 		)
 		(uuid "d75a3183-2273-4555-bc95-56b00aeee3f7")
+	)
+	(wire
+		(pts
+			(xy 236.22 124.46) (xy 233.68 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dce2ae26-e182-4730-991c-4ad108f3e56b")
+	)
+	(wire
+		(pts
+			(xy 205.74 116.84) (xy 220.98 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd60dad8-26c1-435e-aea0-ed6c48e8e2ce")
 	)
 	(wire
 		(pts
@@ -535,6 +1188,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 113.03) (xy 233.68 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef7dd42d-bae0-4c89-a7c6-cd42ac6e0405")
+	)
+	(wire
+		(pts
 			(xy 168.91 151.13) (xy 181.61 151.13)
 		)
 		(stroke
@@ -562,6 +1225,26 @@
 			(type default)
 		)
 		(uuid "f8789135-c40e-4499-bfd1-e600adce57c0")
+	)
+	(wire
+		(pts
+			(xy 220.98 143.51) (xy 205.74 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9f304d0-49bc-4bc8-816f-dfd8984a9f1f")
+	)
+	(wire
+		(pts
+			(xy 236.22 120.65) (xy 233.68 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcad1c93-ab69-4157-a476-7ce81fb55a01")
 	)
 	(wire
 		(pts
@@ -20626,6 +21309,590 @@
 		)
 	)
 	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1bba0b26-d1ff-421d-8d5d-4d5105159cee")
+		(property "Reference" "J14"
+			(at 218.694 138.684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3df0101c-1f5c-412e-85fa-f6f02584add5")
+		)
+		(pin "1"
+			(uuid "9eeceb46-a5bc-4162-bb28-ca843c77816f")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2fa")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 140.97 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "23b799c2-96e5-4da0-9edc-ecce80b94bdc")
+		(property "Reference" "J15"
+			(at 245.11 139.192 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "53f481fc-ab7f-424f-9698-2bc7c3a95a2e")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J15")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2c8a0a3c-c708-4c76-b091-400721de6e46")
+		(property "Reference" "J11"
+			(at 218.694 115.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ebdc2f28-cac0-4407-9a2e-1704c5e4ece8")
+		)
+		(pin "1"
+			(uuid "dc04b871-b256-438b-a2b2-6e0035ed2282")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 147.32 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3d30752e-ad3f-472f-906a-1586bdef4080")
+		(property "Reference" "J16"
+			(at 245.11 145.542 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "997e90de-7515-4de0-b910-251e55a7b8fb")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J16")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 128.27 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "433e1578-9c2a-41be-bf75-96cc4cc9c2ec")
+		(property "Reference" "J13"
+			(at 245.11 126.492 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "de73454a-0bdb-48ec-885e-b7720dac3d05")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J13")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "44564fbe-89a9-424b-8834-34879e03dcfb")
+		(property "Reference" "J13"
+			(at 218.694 123.444 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "e492e12b-6c18-4af1-8673-64e768ff4dad")
+		)
+		(pin "1"
+			(uuid "f183499c-dd50-4369-bc6b-db5b95a903cd")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "53fcd81d-2eb3-4020-8b09-02a9ab0c7720")
+		(property "Reference" "J12"
+			(at 218.694 119.634 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "bdb398fe-5980-4b29-9f58-c7cc3781c667")
+		)
+		(pin "1"
+			(uuid "c2fead58-7ce2-4e68-bb25-6d129733791c")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 22.86 180.34 0)
 		(unit 1)
@@ -20693,9 +21960,505 @@
 			)
 		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "672fc823-ac4f-4b0c-809f-477b2b60c626")
+		(property "Reference" "J17"
+			(at 218.694 150.114 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "fa36646a-94c2-4273-9144-1354716df055")
+		)
+		(pin "1"
+			(uuid "ad3e2729-a3f4-4a45-b0c7-4be056014bcb")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f9")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 153.67 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6778529a-2faf-48f3-9cec-40c397e63952")
+		(property "Reference" "J17"
+			(at 245.11 151.892 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "3a91d335-68e2-4840-b6f2-932c7bb06ae2")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J17")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 143.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7bf01ab7-7e00-419d-9ae1-55ff4924b3b7")
+		(property "Reference" "J15"
+			(at 218.694 142.494 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "01466594-01b7-4c8b-9a2c-52dd43e35f64")
+		)
+		(pin "1"
+			(uuid "3632f717-0abb-4ef5-9f38-a6d72f9718b7")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f8")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 109.22 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8ffcd9ee-b212-4aac-9520-2239f8687fec")
+		(property "Reference" "J10"
+			(at 245.11 107.442 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J10")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 134.62 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9d908f31-0ada-43f4-9842-a7ab1d8184b6")
+		(property "Reference" "J14"
+			(at 245.11 132.842 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "02890354-2e18-4331-bc93-3ebd401627f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J14")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+24V")
+		(at 236.22 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a1355aa1-ba5b-4fb4-80b2-78a1a85ea2ee")
+		(property "Reference" "#PWR063"
+			(at 236.22 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+24V"
+			(at 236.22 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 236.22 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "38110266-6d83-4ab0-888e-114634b5801d")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -20769,9 +22532,175 @@
 			)
 		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 113.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bc0a1534-67ca-4971-a328-3936c7f7f33d")
+		(property "Reference" "J10"
+			(at 218.694 112.014 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 226.06 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d690389b-0bde-4362-8d1a-f3461a48b10b")
+		(property "Reference" "J16"
+			(at 218.694 146.304 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 227.33 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 226.06 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "53160351-abf4-407f-b1d9-13c141c2cafa")
+		)
+		(pin "1"
+			(uuid "b2213c09-f36c-4445-887b-0b7961e1090d")
+		)
+		(pin "SH"
+			(uuid "3c68942f-7bfb-4ace-861a-b0b494feb2f7")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J16")
 					(unit 1)
 				)
 			)
@@ -20845,10 +22774,94 @@
 			)
 		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(reference "H4")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 115.57 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec88e38c-c8ed-47d3-8dc6-fbc82e8a11a4")
+		(property "Reference" "J11"
+			(at 245.11 113.792 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "5ff3910a-1e39-48ee-a5e9-7aaac238d3e8")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J11")
+					(unit 2)
 				)
 			)
 		)
@@ -20921,10 +22934,94 @@
 			)
 		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(reference "H2")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "libpt:Conn_02x01_MountingPin")
+		(at 248.92 121.92 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ff213ad8-caed-44e2-ab62-2f9e023804af")
+		(property "Reference" "J12"
+			(at 245.11 120.142 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x01_MountingPin"
+			(at 251.244 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "APRLPrints:CONN_2132250000-SD_02_MOL"
+			(at 248.92 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, double row, 02x01, this symbol is compatible with counter-clockwise, top-bottom and odd-even numbering schemes., script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 248.92 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30188633-33e6-45f5-8f37-8ba3fa48021f")
+		)
+		(pin "1"
+			(uuid "b0d80584-0d97-4f22-8b64-8363c2ea6b70")
+		)
+		(pin "SH"
+			(uuid "e3503ca2-26bc-4475-9912-25c5cf1c4374")
+		)
+		(instances
+			(project "pressure"
+				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
+					(reference "J12")
+					(unit 2)
 				)
 			)
 		)
@@ -21208,7 +23305,7 @@
 			)
 		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(page "2")
 				)
@@ -21323,8 +23420,48 @@
 				(justify left)
 			)
 		)
+		(pin "AIN4_SENSE+" output
+			(at 205.74 151.13 0)
+			(uuid "1a6febdd-1e04-435d-be5e-62483bc2744a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AIN2_SENSE+" output
+			(at 205.74 143.51 0)
+			(uuid "6e771ea9-0085-46de-b428-52b81a120c71")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AIN1_SENSE+" output
+			(at 205.74 139.7 0)
+			(uuid "89c9b37b-b3cf-4b98-86a6-7952c6eeb099")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AIN3_SENSE+" output
+			(at 205.74 147.32 0)
+			(uuid "ada0e02a-70e6-4a2a-b2e7-c06281fdb960")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(page "5")
 				)
@@ -21500,7 +23637,7 @@
 			)
 		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(page "3")
 				)
@@ -21615,8 +23752,48 @@
 				(justify left)
 			)
 		)
+		(pin "AIN4_SENSE+" output
+			(at 205.74 124.46 0)
+			(uuid "d0a87bee-bb09-44f9-8cb1-e85e65ad6534")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AIN2_SENSE+" output
+			(at 205.74 116.84 0)
+			(uuid "59ab9719-a639-4a06-99e6-60d14231cecd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AIN1_SENSE+" output
+			(at 205.74 113.03 0)
+			(uuid "bffba113-f931-44d5-b1e8-6690af6e1c85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AIN3_SENSE+" output
+			(at 205.74 120.65 0)
+			(uuid "351ec84d-c974-4c20-8ff2-7215da2abe9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
-			(project "PT"
+			(project "pressure"
 				(path "/0eb5ae8a-84ea-4b7e-bec4-bb4e0217d666"
 					(page "4")
 				)

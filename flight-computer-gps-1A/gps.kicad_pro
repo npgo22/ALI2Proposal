@@ -224,7 +224,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1A"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -477,7 +477,7 @@
     ]
   },
   "meta": {
-    "filename": "GPS.kicad_pro",
+    "filename": "gps.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -706,9 +706,9 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "GPS.kicad_sch",
+        "filename": "gps.kicad_sch",
         "name": "GPS",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "cac3dfec-a6cf-4da7-9832-02bad379b889"
       }
     ],
     "used_designators": "",
@@ -717,7 +717,7 @@
   "sheets": [
     [
       "cac3dfec-a6cf-4da7-9832-02bad379b889",
-      "Root"
+      "GPS"
     ]
   ],
   "text_variables": {},
