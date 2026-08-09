@@ -125,7 +125,7 @@
 		)
 		(uuid "c7c97173-434c-4335-85f7-943c41577678")
 	)
-	(text "PRESSURE TRANSDUCER\nDATA ACQUISITION BOARD"
+	(text "LOAD CELL\nDATA ACQUISITION BOARD"
 		(exclude_from_sim no)
 		(at 134.62 30.48 0)
 		(effects
