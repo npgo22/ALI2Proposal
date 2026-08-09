@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Script to process KiCad footprint files by removing courtyards and/or designators.
+Generate courtyard-free mirrors of the APRL footprint libraries.
 
-This script processes .kicad_mod files and can:
-  - Remove courtyard layers (F.CrtYd and B.CrtYd) - saves to APRLPrints-noct.pretty
-  - Remove designator (reference) fields - saves to APRLPrints-nod.pretty
-  - Remove both courtyards and designators - saves to APRLPrints-nodnofp.pretty
+For every hand-maintained APRL_<class>.pretty in this directory, writes an
+APRL_<class>-noct.pretty holding the same footprints with the F.CrtYd/B.CrtYd
+geometry stripped and '-noct' appended to each footprint name. Generated
+directories are disposable - never edit them by hand, run this instead:
 
-Output files are saved with appropriate suffixes:
-  - '-noct' for footprints without courtyards
-  - '-nod' for footprints without designators
-  - '-nodnofp' for footprints without both designators and courtyards
+    python3 strip.py
+
+CI runs this and fails if the result differs from what is committed.
 """
 
 import os
@@ -228,70 +227,53 @@ def process_file(input_path: Path, output_path: Path, strip_courtyard: bool = Tr
         return False
 
 
+SUFFIX = '-noct'
+
+
+def source_libs(root: Path) -> list:
+    """Every hand-maintained APRL_*.pretty library (skipping generated mirrors)."""
+    return sorted(d for d in root.glob('APRL_*.pretty')
+                  if not d.name.endswith(f'{SUFFIX}.pretty'))
+
+
 def main():
-    """Main function to process all KiCad footprint files."""
-    # Define paths
+    """Regenerate the -noct mirror of every APRL_*.pretty library."""
     script_dir = Path(__file__).parent
-    input_dir = script_dir / 'APRLPrints.pretty'
-    
-    # Check if input directory exists
-    if not input_dir.exists():
-        logger.error(f"Input directory not found: {input_dir}")
+    inputs = source_libs(script_dir)
+
+    if not inputs:
+        logger.error(f"No APRL_*.pretty libraries found in {script_dir}")
         sys.exit(1)
-    
-    # Find all .kicad_mod files
-    kicad_files = list(input_dir.glob('*.kicad_mod'))
-    
-    if not kicad_files:
-        logger.warning(f"No .kicad_mod files found in {input_dir}")
-        sys.exit(0)
-    
-    logger.info(f"Found {len(kicad_files)} .kicad_mod file(s) to process")
-    
-    # Define processing configurations
-    # Each config is a tuple of (suffix, output_dir_name, strip_courtyard, strip_designator)
-    configs = [
-        ('-noct', 'APRLPrints-noct.pretty', True, False),       # No courtyard
-        # ('-nod', 'APRLPrints-nod.pretty', False, True),         # No designator
-        # ('-nodnofp', 'APRLPrints-nodnofp.pretty', True, True),  # No designator and no footprint
-    ]
-    
+
     overall_success = True
-    
-    for suffix, output_dir_name, strip_courtyard, strip_designator in configs:
-        output_dir = script_dir / output_dir_name
-        
-        # Create output directory if it doesn't exist
+
+    for input_dir in inputs:
+        kicad_files = sorted(input_dir.glob('*.kicad_mod'))
+        output_dir = script_dir / f'{input_dir.stem}{SUFFIX}.pretty'
         output_dir.mkdir(exist_ok=True)
-        
+
         logger.info(f"\n{'='*50}")
-        logger.info(f"Processing files for {output_dir_name}")
-        logger.info(f"  Strip courtyards: {strip_courtyard}")
-        # logger.info(f"  Strip designators: {strip_designator}")
+        logger.info(f"{input_dir.name} -> {output_dir.name} "
+                    f"({len(kicad_files)} footprint(s))")
         logger.info(f"{'='*50}")
-        
-        # Process each file
+
+        expected = set()
         success_count = 0
-        for input_file in sorted(kicad_files):
-            # Create output filename with suffix appended
-            base_name = input_file.stem  # filename without extension
-            output_filename = f"{base_name}{suffix}.kicad_mod"
-            output_file = output_dir / output_filename
-            
-            if process_file(input_file, output_file, strip_courtyard, strip_designator, suffix):
+        for input_file in kicad_files:
+            output_file = output_dir / f'{input_file.stem}{SUFFIX}.kicad_mod'
+            expected.add(output_file.name)
+            if process_file(input_file, output_file, True, False, SUFFIX):
                 success_count += 1
-        
-        # Print summary for this configuration
-        logger.info(f"\nProcessing complete for {output_dir_name}: {success_count}/{len(kicad_files)} files processed successfully")
-        
+
+        # A mirror is only a mirror if deletions propagate too, otherwise CI
+        # cannot tell a stale generated file from a real one.
+        for stale in sorted({p.name for p in output_dir.glob('*.kicad_mod')} - expected):
+            logger.info(f"  Removing stale {stale}")
+            (output_dir / stale).unlink()
+
         if success_count < len(kicad_files):
             overall_success = False
-    
-    # Print overall summary
-    logger.info(f"\n{'='*50}")
-    logger.info(f"All processing complete")
-    logger.info(f"{'='*50}")
-    
+
     if not overall_success:
         sys.exit(1)
 
