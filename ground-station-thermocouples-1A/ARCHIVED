@@ -1,0 +1,5 @@
+This board is frozen. It is the one that was actually fabbed and is currently
+hot glued into the ALI, so the files here have to keep matching the physical
+hardware - do not "fix" them.
+
+CI skips any board directory containing this file (see .github/workflows/hardware.yml).

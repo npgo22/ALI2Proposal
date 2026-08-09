@@ -3,11 +3,8 @@
 # Usage (from repo root):
 #   cd <board-dir> && kibot -c ../kibot.yaml -e <board>.kicad_sch -b <board>.kicad_pcb
 #
-# Or via the Makefile:
-#   make kibot-pressure   make kibot-thermocouple   etc.
-#
-# The chickenstick-locator-v1 and ground-station-thermocouples-v1 subtrees keep
-# their own configs; do not use this file for them.
+# CI (.github/workflows/hardware.yml) runs this against every board directory
+# that does not contain an ARCHIVED file.
 
 kibot:
   version: 1

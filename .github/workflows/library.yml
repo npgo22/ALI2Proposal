@@ -1,0 +1,81 @@
+name: Library
+
+on:
+  push:
+    paths:
+      - 'library/**'
+      - '.github/workflows/library.yml'
+  pull_request:
+    paths:
+      - 'library/**'
+      - '.github/workflows/library.yml'
+  workflow_dispatch:
+
+jobs:
+  footprints:
+    name: Footprint libraries
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to push regenerated -noct mirrors
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      # Strips F.CrtYd/B.CrtYd out of every APRL_<class>.pretty into the
+      # matching APRL_<class>-noct.pretty.
+      - name: Strip courtyards
+        working-directory: library
+        run: python3 strip.py
+
+      - name: Commit regenerated mirrors
+        if: github.event_name == 'push'
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add library
+          if git diff --staged --quiet; then
+            echo "mirrors already up to date"
+          else
+            git commit -m 'chore(library): regenerate -noct mirrors'
+            git push
+          fi
+
+      - name: Mirrors must match strip.py output
+        if: github.event_name != 'push'
+        run: |
+          git diff --exit-code -- library \
+            || { echo "::error::stale -noct output; run 'python3 library/strip.py' and commit it"; exit 1; }
+
+      # Footprints point at ${KIPRJMOD}/../library/3dmodels/<file>.step, which
+      # only resolves if the .step is actually committed. A typo here shows up
+      # as a silently empty 3D render months later.
+      - name: 3D models referenced by footprints must exist
+        run: |
+          missing=0
+          for model in $(grep -ho '3dmodels/[^"]*' library/APRL_*.pretty/*.kicad_mod | sort -u); do
+            if [ ! -f "library/$model" ]; then
+              echo "::error::missing 3D model: library/$model"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      # A footprint only reachable from a -noct mirror, or a mirror with no
+      # source, means someone edited a generated directory by hand.
+      - name: Every library is registered and named consistently
+        run: |
+          bad=0
+          for lib in library/*.pretty; do
+            case "$(basename "$lib")" in
+              APRL_*-noct.pretty)
+                src="${lib%-noct.pretty}.pretty"
+                [ -d "$src" ] || { echo "::error::$lib has no source library $src"; bad=1; } ;;
+              APRL_*.pretty) ;;
+              *) echo "::error::$lib does not follow the APRL_<class>.pretty naming"; bad=1 ;;
+            esac
+          done
+          exit $bad

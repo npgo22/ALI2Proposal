@@ -38,121 +38,73 @@ On the ground station, we are planning to use Ethernet instead of CANBUS. While 
 Each of the modules will have a CAN transceiver anyway available for testing.
 
 ### Board Statuses
-#### Built
-<!-- oh no -->
+#### On ALI
+`ground-station-thermocouples-1A` - Currently hot glued. Frozen, see its `ARCHIVED` file.
 
-#### Pending (Awaiting Review, etc.)
-`chickenstick-locator-1A`
-`flight-computer-gps-1A`
-`injector-accelerometer-1A`
-`ground-station-valve-driver-1A`
-`ground-station-pressure-transducers-1B`
-`ground-station-loadcells-1A`
-`ground-station-io-frontend-1A`
-`flight-level-sensor-1A`
+#### Removed from the tree
+Every board that was never fabbed has been deleted. None of them were good
+enough to keep iterating on and they were all carrying duplicated copies of the
+footprint library. They are still in git; pull one back with:
+
+```sh
+git checkout 4d6d08a -- <board-dir>
+```
+
+Deleted: `chickenstick-locator-1A`, `flight-computer-gps-1A`,
+`injector-accelerometer-1A`, `ground-station-valve-driver-1A`,
+`ground-station-pressure-transducers-1A`, `ground-station-pressure-transducers-1B`,
+`ground-station-loadcells-1A`, `ground-station-thermocouples-1B`,
 `ground-station-thermocouples-2A`
 
-#### Under Development
-`flight-BMS-1A`
-`flight-accelerometer-1A`
-
-#### On ALI
-`ground-station-thermocouples-1A` - Currently hot glued
-
-#### Will Not Be Manufactured
-`ground-station-thermocouples-1B` - Not cost effective/superseded by `ground-station-thermocouples-2A`
-`ground-station-pressure-transducers-1A` - 4 PT design for testing was unsuitable. Superseded by `ground-station-pressure-transducers-1B`
+#### Still wanted
+`ground-station-thermocouples-2A`, `ground-station-pressure-transducers-1B`,
+`ground-station-loadcells-1A`, `ground-station-valve-driver-1A`,
+`ground-station-io-frontend-1A`, `flight-level-sensor-1A`, `flight-BMS-1A`,
+`flight-accelerometer-1A` - to be redone on top of `library/`.
 
 ## Repository layout
 
 ```
-crates/                                     Rust workspace (no_std drivers + firmware stubs)
-  valve-fsm/                                  Moore FSM for the valve driver
-  valve-driver/                               VD firmware binary
-  thermocouple/                               TC firmware binary
-  load-cell/                                  LC firmware binary
-  pressure/                                   PT firmware binary
-  max31856/                                   MAX31856 SPI driver library
-  ads131a04/                                  ADS131A04 SPI driver library
-  ads124s08/                                  ADS124S08 SPI driver library
-
-ground-station-valve-driver-1A/             IPS4140HQ valve driver board
-ground-station-thermocouples-1A/            Legacy TC board (the hot glued one)
-ground-station-thermocouples-2A/            TC board
-ground-station-loadcells-1A/               Load cell DAQ
-ground-station-pressure-transducers-1B/    Pressure transducer DAQ
-flight-computer-gps-1A/                    FC GPS add-on board
-chickenstick-locator-1A/                   Early LoRa locator prototype
-injector-accelerometer-1A/                 Accelerometer / vibration board (incomplete)
-
-documents/                                 Datasheets and application notes
+library/                                   Shared KiCad footprints and symbols (APRLPrints subtree)
+ground-station-thermocouples-1A/           Legacy TC board (the hot glued one), frozen
+doc/                                       Component choice rationale
+kibot.yaml                                 Shared KiBot config, used by every board
 ```
 
 ## Quick start
 
 ```sh
-# Rust checks and tests
-make check
-make test
+# Regenerate the courtyard-free footprint mirrors after editing the library
+python3 library/strip.py
 
-# KiBot gerber/BOM output for one board
-make kibot-valve-driver
-
-# Run all KiBot jobs
-make kibot-all
-
-# Generate rustdocs with mermaid diagram rendering
-make doc
-
-# Fuzz test the valve FSM
-make fuzz
+# KiBot outputs for a board (run from the board directory)
+cd <board-dir> && kibot -c ../kibot.yaml -e <board>.kicad_sch -b <board>.kicad_pcb
 
 # Generate CHANGELOG.md (requires: cargo install git-cliff)
-make changelog
+git cliff -o CHANGELOG.md
 ```
 
-## Firmware / driver crates
+## CI
 
-All crates are `#![no_std]` and use `embedded-hal` 1.0 (`SpiDevice` trait).
-Binary crates target the STM32H563RIV6 (Cortex-M33, 250 MHz) and are stubs
-pending HAL bringup.
-
-| Crate | Type | Purpose |
+| Workflow | Runs on | What it does |
 |---|---|---|
-| `valve-fsm` | library | Moore FSM - valve sequencing and safety interlocks |
-| `max31856` | library | MAX31856 thermocouple-to-digital converter driver |
-| `ads131a04` | library | ADS131A04 4-ch simultaneous ADC driver |
-| `ads124s08` | library | ADS124S08 12-ch precision ADC driver |
-| `valve-driver` | binary | Valve driver firmware |
-| `thermocouple` | binary | Thermocouple DAQ firmware |
-| `load-cell` | binary | Load cell DAQ firmware |
-| `pressure` | binary | Pressure transducer DAQ firmware |
+| `hardware` | any `.kicad_*` change | Finds every board on disk and runs KiBot (ERC, DRC, gerbers, BOM, iBOM, boardview). Skips directories holding an `ARCHIVED` file, so a new board is picked up with no workflow edit. |
+| `library` | `library/**` | Regenerates the `-noct` mirrors with `strip.py` and commits them on push / fails a PR if they are stale. Also checks that every referenced 3D model exists and that library names follow `APRL_<class>.pretty`. |
 
-## Changelog
-
-Generated with [git-cliff](https://git-cliff.org/) from conventional commits.
-
-```sh
-cargo install git-cliff
-make changelog
-```
-
-## TODO
-- Update .ioc files for several projects
-- Import other boards
-- Clean up per-project layouts
-- Standardize KiCad layouts
-- Import APRLPrints to repo
-- Generally clean things up
-- CAD models for the actual enclosure
-- Calculations (especially regarding caps)
-- Documentation for standard components
-- Documentation in general for each part
-- Fixing the Moore FSM (is way too complex atm) for the valve drivers
-- Import prototype sources
+## Next
+1. Board template: an `fp-lib-table`/`sym-lib-table`/`.kicad_dru` pair pointing at
+   `library/`, so a new board starts JLC-compliant instead of copying the last one.
+2. Redo `ground-station-thermocouples-2A` on that template - it was the closest to done.
+3. Then PT-1B, LC-1A, VD-1A, in that order.
+4. Firmware: `crates/` was deleted as AI slop. Needs a hand-written driver set, not a port.
+5. `doc/README.md`'s Design Documents table links to files that now live in
+   [ALI2ProposalDocs](https://github.com/npgo22/ALI2ProposalDocs). Fix or drop it.
+6. Renovate PR #1 is still open.
 
 ## What's not in this repo
-- Old code (incl thermocouple 1A's CubeMX and Embassy variants)
+- Firmware (removed, see above)
+- Datasheets and design documents (moved to ALI2ProposalDocs)
+- Every unmanufactured board (removed, see Board Statuses)
 - Prototypes (pending ordering)
 - ALI ADC hardware (pending import)
 
