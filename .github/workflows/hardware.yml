@@ -66,7 +66,7 @@ jobs:
           verbose: 0
 
       - name: Upload outputs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()   # upload even on ERC/DRC failure so errors are visible
         with:
           name: kibot-${{ matrix.name }}
