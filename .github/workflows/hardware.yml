@@ -51,7 +51,7 @@ jobs:
             pcb:  flight-computer-gps-1A.kicad_pcb
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history so `git log` in set_text_variables works
           fetch-depth: 0
